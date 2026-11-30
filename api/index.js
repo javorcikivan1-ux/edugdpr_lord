@@ -28,6 +28,7 @@ const publicRoutes = new Set([
   '/aml',
   '/aml_dotaznik_uctovna_kancelaria',
   '/aml_dotaznik_realitna_kancelaria',
+  '/aml_cenova_ponuka',
   '/blog',
   '/trainings-info',
   '/skolenia',

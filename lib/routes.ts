@@ -5,6 +5,7 @@ export const appRoutes = new Set([
   '/vop',
   '/aml',
   '/aml_dotaznik_realitna_kancelaria',
+  '/aml_cenova_ponuka',
   '/blog',
   '/trainings-info',
   '/skolenia',
