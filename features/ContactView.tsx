@@ -1,3 +1,4 @@
+import { ServiceMenuLabel } from '../common/ServiceMenuLabel';
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   ShieldCheck, 
@@ -233,7 +234,7 @@ export const ContactView: React.FC<{
                       <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 p-4 min-w-[240px] flex flex-col gap-1 overflow-hidden">
                         {link.items?.map(item => (
                           <a key={item.name} href={item.href || '#'} onClick={(e) => { if(item.action) { e.preventDefault(); item.action(); } }} className={NAV_CSS_CLASSES.DROPDOWN_ITEM} style={{ fontFamily: NAV_FONT_FAMILY }}>
-                            {item.name}
+                            <ServiceMenuLabel item={item} />
                           </a>
                         ))}
                       </div>
@@ -284,7 +285,7 @@ export const ContactView: React.FC<{
                             }} 
                             className="block w-full text-left px-3 py-2 text-white/80 hover:text-white hover:bg-white/10 rounded-xl transition-all cursor-pointer text-sm"
                           >
-                            {item.name}
+                            <ServiceMenuLabel item={item} />
                           </a>
                         ))}
                       </div>

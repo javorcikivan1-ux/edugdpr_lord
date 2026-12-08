@@ -1,3 +1,18 @@
+export const productServiceLinks = (onNavigate: (view: string, path: string) => void) => [
+  {
+    name: 'Complyo',
+    href: '/skolenia',
+    logo: '/complyo-logo.png',
+    action: () => onNavigate('trainings_info', '/skolenia'),
+  },
+  {
+    name: 'LegalSync',
+    href: '/legalsync-info',
+    logo: '/legalsync-logo.png',
+    action: () => window.location.assign('/legalsync-info'),
+  },
+];
+
 // Spoločné konštanty pre navigation
 export const COMMON_NAV_LINKS = {
   // Pre landing a info stránky (s href)
@@ -10,7 +25,8 @@ export const COMMON_NAV_LINKS = {
       items: [
         { name: 'GDPR dokumentácia', action: () => onNavigate('gdpr', '/gdpr'), href: '/gdpr', active: activeView === 'gdpr' },
         { name: 'Obchodné podmienky', action: () => onNavigate('vop', '/vop'), href: '/vop', active: activeView === 'vop' },
-        { name: 'AML dokumentácia', action: () => onNavigate('aml', '/aml'), href: '/aml', active: activeView === 'aml' }
+        { name: 'AML dokumentácia', action: () => onNavigate('aml', '/aml'), href: '/aml', active: activeView === 'aml' },
+        ...productServiceLinks(onNavigate),
       ]
     },
     { name: 'Registrácia', href: '/#platforma', type: 'link', action: onRegister },
@@ -28,7 +44,8 @@ export const COMMON_NAV_LINKS = {
       items: [
         { name: 'GDPR dokumentácia', action: () => onNavigate('gdpr', '/gdpr'), active: activeView === 'gdpr' },
         { name: 'Obchodné podmienky', action: () => onNavigate('vop', '/vop'), active: activeView === 'vop' },
-        { name: 'AML dokumentácia', action: () => onNavigate('aml', '/aml'), active: activeView === 'aml' }
+        { name: 'AML dokumentácia', action: () => onNavigate('aml', '/aml'), active: activeView === 'aml' },
+        ...productServiceLinks(onNavigate),
       ]
     },
     { name: 'Registrácia', action: onRegister },

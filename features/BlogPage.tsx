@@ -1,3 +1,5 @@
+import { privacyLawArticle, type ArticleBlock } from '../lib/privacyLawArticle';
+import { ServiceMenuLabel } from '../common/ServiceMenuLabel';
 ﻿import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { 
@@ -32,7 +34,23 @@ interface NavItem {
   items?: { name: string; href?: string; action?: () => void; active?: boolean }[];
 }
 
+function blogImageVariant(path: string, width: 640 | 1100) {
+  return path.replace(/\.png$/, `-${width}.webp`);
+}
+
+function blogImageSources(path: string) {
+  return `${blogImageVariant(path, 640)} 640w, ${blogImageVariant(path, 1100)} 1100w`;
+}
+
 const posts = [
+  {
+    kind: 'detail' as const,
+    slug: privacyLawArticle.slug,
+    title: privacyLawArticle.title,
+    excerpt: privacyLawArticle.excerpt,
+    meta: `${privacyLawArticle.date} • ${privacyLawArticle.readTime}`,
+    thumbnail: privacyLawArticle.image,
+  },
   {
     kind: 'detail' as const,
     slug: 'aml-od-1-juna-2026-goaml-kuv',
@@ -96,6 +114,7 @@ const posts = [
 ];
 
 const relatedPreviewBySlug: Record<string, string> = {
+  [privacyLawArticle.slug]: privacyLawArticle.description,
   'aml-od-1-juna-2026-goaml-kuv': 'Novela zákona AML od 1. júna 2026 mení goAML registráciu, overovanie KÚV aj úpravu AML dokumentácie.',
   'online-odstupenie-od-zmluvy': 'Od 19. júna 2026 budú musieť e-shopy sprístupniť spotrebiteľom jednoduchú online funkciu na odstúpenie od zmluvy.',
   'novela-zakona-108-2024-z-z': 'Od 19. júna 2026 nadobúda účinnosť novela zákona 108/2024 Z. z., ktorá prináša ďalšie nové povinnosti pre e-shopy.',
@@ -838,7 +857,64 @@ const amlArticle = {
   conclusion: 'Novela účinná od 1. júna 2026 neposudzuje kvalitu AML systému podľa hmotnosti šanónu.\n\nPovinná osoba musí byť registrovaná v goAML, musí vedieť podať elektronické hlásenie, musí zisťovať členov riadiaceho orgánu klienta a pri overovaní KÚV sa už nemôže spoliehať iba na verejný register.\n\nNajväčšie riziko preto nepredstavuje chýbajúca veta v programe vlastnej činnosti. Najväčšie riziko predstavuje situácia, keď dokumentácia opisuje dokonalý proces, ale v klientskom spise nie je žiadny dôkaz, že sa tento proces niekedy skutočne vykonal.'
 } as const;
 
+const renderHighlightedText = (text: string) => {
+  const boldPattern = /\*\*(.*?)\*\*/g;
+  const normalized = text.replace(boldPattern, (_match, group) => `<b>${group}</b>`);
+  const matches = normalized.match(/„odstúpiť od zmluvy tu“|„potvrdiť odstúpenie od zmluvy“|<b>.*?<\/b>/g);
+  if (!matches) return text;
+  const parts = normalized.split(/(„odstúpiť od zmluvy tu“|„potvrdiť odstúpenie od zmluvy“|<b>.*?<\/b>)/g);
+  return parts.map((part, idx) => (
+    part === '„odstúpiť od zmluvy tu“' || part === '„potvrdiť odstúpenie od zmluvy“'
+      ? <strong key={`hl-${idx}`} className="font-bold text-[#002b4e]">{part}</strong>
+      : part.startsWith('<b>') && part.endsWith('</b>')
+        ? <strong key={`md-${idx}`} className="font-bold">{part.replace(/^<b>|<\/b>$/g, '')}</strong>
+        : <React.Fragment key={`tx-${idx}`}>{part}</React.Fragment>
+  ));
+};
+
+function StructuredArticleBlock({ block }: { block: ArticleBlock }) {
+  if (typeof block === 'string') {
+    return <p className="leading-7">{renderHighlightedText(block)}</p>;
+  }
+  if (Array.isArray(block)) {
+    return (
+      <ul className="list-disc space-y-2 pl-6 leading-7 marker:text-brand-orange">
+        {block.map(item => <li key={item}>{renderHighlightedText(item)}</li>)}
+      </ul>
+    );
+  }
+  if ('example' in block) {
+    return (
+      <aside className="rounded-r-xl border-l-4 border-brand-orange bg-slate-50 px-5 py-4">
+        <p className="font-bold text-[#002b4e]">Príklad z e-shopu</p>
+        <p className="mt-2 leading-7">{renderHighlightedText(block.example)}</p>
+      </aside>
+    );
+  }
+  if ('subheading' in block) {
+    return <h3 className="text-lg font-bold text-[#002b4e]">{block.subheading}</h3>;
+  }
+  return (
+    <div className="overflow-x-auto rounded-xl border border-slate-200">
+      <table className="w-full text-left tabular-nums">
+        <thead className="bg-slate-100 text-[#002b4e]">
+          <tr>{block.columns.map(column => <th key={column} scope="col" className="px-4 py-3">{column}</th>)}</tr>
+        </thead>
+        <tbody>
+          {block.rows.map(([turnover, limit]) => (
+            <tr key={turnover} className="border-t border-slate-200">
+              <td className="px-4 py-3">{turnover}</td>
+              <td className="px-4 py-3">{limit}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 const articlesBySlug = {
+  [privacyLawArticle.slug]: { ...privacyLawArticle, lawCitation: [] },
   [amlArticle.slug]: amlArticle,
   [featuredArticle.slug]: featuredArticle,
   [secondArticle.slug]: secondArticle,
@@ -864,6 +940,7 @@ export const BlogPage: React.FC<{
   const [slideDirection, setSlideDirection] = useState<'next' | 'prev'>('next');
   const particlesInitRef = useRef(false);
   const activeArticleData = activeArticle ? articlesBySlug[activeArticle as keyof typeof articlesBySlug] : null;
+  const isPrivacyLawArticle = activeArticle === privacyLawArticle.slug;
   const relatedPosts = posts.filter((post) => post.slug && post.slug !== activeArticle).slice(0, 4);
   const visibleCards = 2;
   const maxPostsOffset = Math.max(0, (Math.ceil(posts.length / visibleCards) - 1) * visibleCards);
@@ -889,21 +966,6 @@ export const BlogPage: React.FC<{
       setSlideDirection('next');
       return Math.min(maxPostsOffset, prev + visibleCards);
     });
-  };
-
-  const renderHighlightedText = (text: string) => {
-    const boldPattern = /\*\*(.*?)\*\*/g;
-    const normalized = text.replace(boldPattern, (_match, group) => `<b>${group}</b>`);
-    const matches = normalized.match(/„odstúpiť od zmluvy tu“|„potvrdiť odstúpenie od zmluvy“|<b>.*?<\/b>/g);
-    if (!matches) return text;
-    const parts = normalized.split(/(„odstúpiť od zmluvy tu“|„potvrdiť odstúpenie od zmluvy“|<b>.*?<\/b>)/g);
-    return parts.map((part, idx) => (
-      part === '„odstúpiť od zmluvy tu“' || part === '„potvrdiť odstúpenie od zmluvy“'
-        ? <strong key={`hl-${idx}`} className="font-bold text-[#002b4e]">{part}</strong>
-        : part.startsWith('<b>') && part.endsWith('</b>')
-          ? <strong key={`md-${idx}`} className="font-bold">{part.replace(/^<b>|<\/b>$/g, '')}</strong>
-          : <React.Fragment key={`tx-${idx}`}>{part}</React.Fragment>
-    ));
   };
 
   const renderIntroText = (text: string) => (
@@ -1052,7 +1114,7 @@ export const BlogPage: React.FC<{
                             className={NAV_CSS_CLASSES.DROPDOWN_ITEM}
                             style={{ fontFamily: NAV_FONT_FAMILY }}
                           >
-                            {item.name}
+                            <ServiceMenuLabel item={item} />
                           </a>
                         ))}
                       </div>
@@ -1095,7 +1157,7 @@ export const BlogPage: React.FC<{
                             }}
                             className="block w-full text-left px-3 py-2 text-white/80 hover:text-white hover:bg-white/10 rounded-xl transition-all cursor-pointer text-sm"
                           >
-                            {item.name}
+                            <ServiceMenuLabel item={item} />
                           </a>
                         ))}
                       </div>
@@ -1148,20 +1210,20 @@ export const BlogPage: React.FC<{
                     {activeArticleData.title}
                   </h1>
 
-                  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700">
-                      <Calendar size={14} />
-                      Dátum pridania: {activeArticleData.date}
-                    </span>
-                    <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700">
-                      <Clock size={14} />
-                      Čas čítania: {activeArticleData.readTime}
-                    </span>
-                    <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700">
-                      <User size={14} />
-                      Autor: {activeArticleData.author}
-                    </span>
-                  </div>
+                    <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                      <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700">
+                        <Calendar size={14} />
+                        Dátum pridania: {activeArticleData.date}
+                      </span>
+                      <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700">
+                        <Clock size={14} />
+                        Čas čítania: {activeArticleData.readTime}
+                      </span>
+                      <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700">
+                        <User size={14} />
+                        Autor: {activeArticleData.author}
+                      </span>
+                    </div>
 
                   <p className="mt-8 max-w-4xl mx-auto text-[16px] md:text-[18px] leading-8 text-slate-600">
                     {activeArticleData.excerpt}
@@ -1170,7 +1232,13 @@ export const BlogPage: React.FC<{
 
                 <div className="px-6 md:px-12 py-8 md:py-10">
                   <div className="max-w-4xl mx-auto rounded-[1.5rem] bg-slate-50 border border-slate-100 px-5 md:px-7 py-6">
-                    {renderIntroText(activeArticleData.intro)}
+                    {isPrivacyLawArticle ? (
+                      <ul className="list-disc space-y-3 pl-5 text-[15px] leading-7 text-slate-700 marker:text-brand-orange md:text-[16px]">
+                        {activeArticleData.intro.split(/\n{2,}/).map(item => (
+                          <li key={item}>{renderHighlightedText(item)}</li>
+                        ))}
+                      </ul>
+                    ) : renderIntroText(activeArticleData.intro)}
                   </div>
 
                   {activeArticleData.lawCitation.length > 0 && (
@@ -1193,7 +1261,9 @@ export const BlogPage: React.FC<{
                           {section.heading}
                         </h2>
                         <div className="mt-4 space-y-4 text-[15px] md:text-[16px] text-slate-700">
-                          {section.paragraphs.map((paragraph, paragraphIndex, paragraphLines) => (
+                          {'blocks' in section ? section.blocks.map((block, index) => (
+                            <StructuredArticleBlock key={index} block={block} />
+                          )) : section.paragraphs.map((paragraph, paragraphIndex, paragraphLines) => (
                             isBulletLine(paragraph, paragraphIndex, paragraphLines) ? (
                               <p key={paragraph} className="leading-6 flex items-start gap-3">
                                 <span className="text-brand-orange mt-[2px] leading-none">◆</span>
@@ -1214,17 +1284,18 @@ export const BlogPage: React.FC<{
                         <h2 className="text-[12px] md:text-[13px] font-extrabold tracking-[0.08em] uppercase">Záver</h2>
                       </div>
                       <p className="mt-5 leading-8 text-[15px] md:text-[16px] text-slate-700 whitespace-pre-line">
-                        {activeArticleData.conclusion}
+                        {isPrivacyLawArticle ? renderHighlightedText(activeArticleData.conclusion) : activeArticleData.conclusion}
                       </p>
                     </div>
                   )}
 
                   <div className="mt-8 max-w-4xl mx-auto rounded-[1.5rem] border border-[#002b4e]/20 bg-[#f7fbff] px-6 md:px-8 py-7">
-                    <h3 className="text-[20px] md:text-[24px] font-black tracking-tight text-[#002b4e]">Potrebujete pomoc s e-shop povinnosťami?</h3>
-                    <p className="mt-3 text-[15px] md:text-[16px] leading-8 text-slate-700">
-                      Vieme vám pomôcť s úpravou obchodných podmienok aj reklamačného poriadku podľa zákona č. 108/2024 Z. z.
-                      Zároveň môžete využiť našu bezplatnú kontrolu povinností e-shopu v roku 2026.
-                    </p>
+                    <h3 className="text-[20px] md:text-[24px] font-black tracking-tight text-[#002b4e]">{isPrivacyLawArticle ? privacyLawArticle.ctaTitle : 'Potrebujete pomoc s e-shop povinnosťami?'}</h3>
+                    {(isPrivacyLawArticle ? privacyLawArticle.ctaParagraphs : [
+                      'Vieme vám pomôcť s úpravou obchodných podmienok aj reklamačného poriadku podľa zákona č. 108/2024 Z. z. Zároveň môžete využiť našu bezplatnú kontrolu povinností e-shopu v roku 2026.',
+                    ]).map(paragraph => (
+                      <p key={paragraph} className="mt-3 text-[15px] md:text-[16px] leading-8 text-slate-700">{paragraph}</p>
+                    ))}
                     <button
                       type="button"
                       onClick={() => onNavigate('contact', '/kontakt')}
@@ -1234,6 +1305,10 @@ export const BlogPage: React.FC<{
                       <ChevronRight size={14} />
                     </button>
                   </div>
+
+                  {isPrivacyLawArticle && (
+                    <p className="mx-auto mt-6 max-w-4xl text-sm italic text-slate-600">{privacyLawArticle.sourceNote}</p>
+                  )}
 
                   {relatedPosts.length > 0 && (
                     <section className="mt-10 max-w-4xl mx-auto">
@@ -1246,11 +1321,7 @@ export const BlogPage: React.FC<{
                             onClick={() => post.slug && openArticle(post.slug)}
                             className="group text-left rounded-[1.4rem] border border-slate-200/80 bg-white overflow-hidden shadow-[0_10px_28px_rgba(15,23,42,0.07)] hover:shadow-[0_16px_40px_rgba(15,23,42,0.12)] hover:-translate-y-0.5 transition-all"
                           >
-                            <img
-                              src={post.thumbnail}
-                              alt={post.title}
-                              className="w-full h-[129px] object-cover"
-                            />
+                            <img src={blogImageVariant(post.thumbnail, 640)} alt="" loading="lazy" decoding="async" className="w-full h-[129px] object-cover" />
                             <div className="p-4 md:p-5">
                               <p className="text-[17px] font-black leading-tight text-[#002b4e] group-hover:text-brand-orange transition-colors">
                                 {post.title}
@@ -1317,8 +1388,14 @@ export const BlogPage: React.FC<{
                         aria-label={`Otvoriť článok: ${post.title}`}
                       >
                         <img
-                          src={post.thumbnail}
-                          alt="Nová povinnosť pre e-shopy od 19.06.2026"
+                          src={blogImageVariant(post.thumbnail, 640)}
+                          srcSet={blogImageSources(post.thumbnail)}
+                          sizes="calc(100vw - 32px)"
+                          alt=""
+                          width={1672}
+                          height={941}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-auto object-contain"
                         />
                       </button>
@@ -1372,8 +1449,14 @@ export const BlogPage: React.FC<{
                         aria-label={`Otvoriť článok: ${post.title}`}
                       >
                         <img
-                          src={post.thumbnail}
-                          alt="Nová povinnosť pre e-shopy od 19.06.2026"
+                          src={blogImageVariant(post.thumbnail, 640)}
+                          srcSet={blogImageSources(post.thumbnail)}
+                          sizes="(min-width: 1360px) 624px, calc(50vw - 56px)"
+                          alt=""
+                          width={1672}
+                          height={941}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-auto object-contain"
                         />
                       </button>

@@ -1,3 +1,4 @@
+import { ServiceMenuLabel } from '../common/ServiceMenuLabel';
 import React, { useState, useEffect, useRef } from 'react';
 import { getPublishedTrainings } from '../lib/supabase';
 import { 
@@ -344,7 +345,7 @@ export const TrainingsInfoView: React.FC<{
                       <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 p-4 min-w-[240px] flex flex-col gap-1 overflow-hidden">
                         {link.items?.map(item => (
                           <button key={item.name} onClick={item.action} className={NAV_CSS_CLASSES.DROPDOWN_ITEM}>
-                            {item.name}
+                            <ServiceMenuLabel item={item} />
                           </button>
                         ))}
                       </div>
@@ -393,7 +394,7 @@ export const TrainingsInfoView: React.FC<{
                             }} 
                             className="block w-full text-left px-3 py-2 text-white/80 hover:text-white hover:bg-white/10 rounded-xl transition-all cursor-pointer text-sm"
                           >
-                            {item.name}
+                            <ServiceMenuLabel item={item} />
                           </button>
                         ))}
                       </div>
@@ -460,7 +461,22 @@ jednoducho, digitálne a preukázateľne.
             </div>
             <div className="relative group perspective-1000 hidden lg:block">
               <div className="bg-white rounded-[2.25rem] shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-700 border border-white/10 overflow-hidden">
-                <img src="/complyo/complyo-konzultacia.png" alt="Complyo konzultácia a digitálna GDPR legislatíva" className="w-full h-full object-cover" />
+                <picture>
+                  <source
+                    media="(min-width: 1024px)"
+                    srcSet="/complyo/complyo-konzultacia-640.webp 640w, /complyo/complyo-konzultacia-1100.webp 1100w"
+                    sizes="(min-width: 1280px) 550px, calc(50vw - 56px)"
+                  />
+                  <img
+                    src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                    alt="Complyo konzultácia a digitálna GDPR legislatíva"
+                    width={1672}
+                    height={941}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="block h-auto w-full object-cover"
+                  />
+                </picture>
               </div>
             </div>
           </div>

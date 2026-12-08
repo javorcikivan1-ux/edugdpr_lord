@@ -1,6 +1,9 @@
+import { ServiceMenuLabel } from '../common/ServiceMenuLabel';
 import React, { useState, useEffect, useRef } from 'react';
+import { useFormSpotlight } from '../lib/useFormSpotlight';
 import { 
   ShieldCheck, 
+  CalendarDays,
   Phone, 
   Mail, 
   ChevronRight, 
@@ -14,7 +17,6 @@ import {
   Menu, 
   Zap, 
   AlertCircle, 
-  Lightbulb,
   Search,
   RefreshCw,
   MousePointer2,
@@ -32,8 +34,6 @@ import {
   Banknote,
   Dice1,
   Dice6,
-  Megaphone,
-  CircleHelp
 } from 'lucide-react';
 import { COMMON_NAV_LINKS, NAV_CSS_CLASSES, AUTH_BUTTON_TEXT, NAV_FONT_FAMILY } from '../common/navigation';
 import CookieConsent from './CookieConsent';
@@ -102,8 +102,13 @@ const SlidingHeaderAML: React.FC = () => {
   }, []);
 
   return (
-    <div className="overflow-hidden py-6 flex justify-center w-full">
+    <div className="w-full space-y-3 overflow-hidden py-2">
       <style>{`@keyframes vopPulse { 0%, 100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(1.06); filter: brightness(1.05); } }`}</style>
+      <p className="flex items-center justify-center gap-3 text-center text-xs font-bold uppercase tracking-[.19em] text-slate-600 sm:gap-4 sm:text-sm">
+        <span aria-hidden="true" className="h-px w-8 shrink-0 bg-brand-orange sm:w-16" />
+        Ako prebieha spolupráca
+        <span aria-hidden="true" className="h-px w-8 shrink-0 bg-brand-orange sm:w-16" />
+      </p>
       <h2 
         ref={headerRef}
         className="text-3xl md:text-5xl font-extrabold font-sans text-[#002b4e] tracking-tighter text-center"
@@ -134,7 +139,11 @@ export const AMLView: React.FC<{
     website: ''
   });
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
-  const [showAmlNotice, setShowAmlNotice] = useState(true);
+  const amlNoticeRef = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const notice = amlNoticeRef.current;
+    if (notice && !notice.open) notice.showModal();
+  }, []);
   const particlesInitRef = useRef(false);
 
   useEffect(() => {
@@ -230,6 +239,7 @@ export const AMLView: React.FC<{
     }
   };
 
+  const spotlightForm = useFormSpotlight('aml-consultation-card');
   const scrollToForm = () => {
     const el = document.getElementById('aml-formular');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -299,7 +309,7 @@ export const AMLView: React.FC<{
                       <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 p-4 min-w-[240px] flex flex-col gap-1 overflow-hidden">
                         {link.items?.map(item => (
                           <a key={item.name} href={item.href || '#'} onClick={(e) => { if(item.action) { e.preventDefault(); item.action(); } }} className={NAV_CSS_CLASSES.DROPDOWN_ITEM} style={{ fontFamily: NAV_FONT_FAMILY }}>
-                            {item.name}
+                            <ServiceMenuLabel item={item} />
                           </a>
                         ))}
                       </div>
@@ -345,7 +355,7 @@ export const AMLView: React.FC<{
                             }} 
                             className="block w-full text-left px-3 py-2 text-white/80 hover:text-white hover:bg-white/10 rounded-xl transition-all cursor-pointer text-sm"
                           >
-                            {item.name}
+                            <ServiceMenuLabel item={item} />
                           </a>
                         ))}
                       </div>
@@ -387,66 +397,48 @@ export const AMLView: React.FC<{
         </div>
       </div>
 
-      {showAmlNotice && (
-        <div className="fixed inset-0 z-[1900] flex items-center justify-center py-10 sm:px-4 sm:py-20 md:py-24">
-          <button
-            type="button"
-            onClick={() => setShowAmlNotice(false)}
-            className="absolute inset-0 bg-[#002b4e]/45 backdrop-blur-[5px]"
-            aria-label="Zavrieť upozornenie"
-          />
-          <div className="relative w-[calc(100%_-_2.5rem)] max-w-[390px] max-h-[calc(100vh-3rem)] overflow-hidden overflow-y-auto rounded-[18px] border border-[#cbddeb] bg-white shadow-[0_24px_70px_rgba(0,32,59,0.32)] sm:w-full">
-            <div className="pointer-events-none absolute -right-12 -top-14 h-40 w-40 rounded-full border-[14px] border-[#f3f8fb]" />
-            <div className="pointer-events-none absolute -right-5 -top-9 h-28 w-28 rounded-full border-[9px] border-[#f8fafc]" />
+          <dialog ref={amlNoticeRef} aria-labelledby="aml-notice-title" className="m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-xl overflow-y-auto rounded-3xl border border-white/15 bg-white p-0 shadow-2xl backdrop:bg-[#001d35]/65 backdrop:backdrop-blur-sm">
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#001d35] via-[#002b4e] to-[#075274] px-6 pb-7 pt-7 text-white sm:px-8">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border-[28px] border-white/5 ring-1 ring-white/10" />
             <button
               type="button"
-              onClick={() => setShowAmlNotice(false)}
-              className="absolute right-4 top-4 z-10 rounded-full p-1 text-brand-navy/80 transition-colors hover:bg-slate-100 hover:text-brand-navy"
+              onClick={() => amlNoticeRef.current?.close()}
+              className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-white/10 hover:bg-white/20"
               aria-label="Zavrieť upozornenie"
             >
               <X size={19} strokeWidth={2.2} />
             </button>
-            <div className="relative z-[1] px-6 pb-4 pt-5 sm:px-7 sm:pt-5">
-              <div className="mb-3 flex items-center gap-3 text-brand-orange">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-orange-50">
-                  <Megaphone size={20} strokeWidth={2} />
-                </span>
-                <div className="text-[11px] font-black uppercase tracking-[0.18em]">Dôležité od 1. 6. 2026</div>
-              </div>
+              <p className="inline-flex rounded-full border border-orange-300/35 bg-orange-300/10 px-3 py-1 text-sm font-medium leading-snug text-orange-100">Dôležitá legislatívna zmena</p>
+              <h2 id="aml-notice-title" className="relative mt-4 max-w-md text-3xl font-black leading-tight tracking-tight sm:text-4xl">Novela AML zákona mení povinnosti v praxi</h2>
+              <p className="relative mt-2 text-sm font-bold text-orange-200">Od 1. júna 2026</p>
+            </div>
+            <div className="px-6 pb-6 pt-5 sm:px-8 sm:pb-8">
               <div className="space-y-2">
-                <h3 className="max-w-[310px] text-[25px] font-black leading-[1.02] tracking-[-0.035em] text-brand-navy">Novela AML zákona mení povinnosti v praxi</h3>
-                <p className="text-[12px] font-medium leading-[1.55] text-slate-600">
-                  Od 1. júna 2026 je účinná novela AML zákona. Povinné osoby sa musia zaregistrovať v portáli goAML a neobvyklé obchodné operácie sa už štandardne neoznamujú písomne, ale elektronicky cez goAML.
+                <p className="text-sm leading-relaxed text-slate-700">
+                  Od 1. júna 2026 je účinná novela AML zákona. <strong className="font-bold text-brand-navy">Povinné osoby sa musia zaregistrovať v portáli goAML</strong> a neobvyklé obchodné operácie sa už štandardne neoznamujú písomne, ale elektronicky cez goAML.
                 </p>
-                <p className="text-[12px] font-medium leading-[1.55] text-slate-600">
+                <p className="text-sm leading-relaxed text-slate-700">
                   Zmien je viac - radi vám bezplatne preveríme, čo sa týka vašej firmy, a navrhneme riešenie na mieru.
                 </p>
               </div>
-              <div className="mt-3 flex items-center gap-3 rounded-xl bg-gradient-to-r from-orange-50 to-[#fff7eb] px-4 py-2.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center border-r border-brand-orange/50 pr-3 text-brand-orange">
-                  <CircleHelp size={23} strokeWidth={1.9} />
-                </span>
-                <div>
-                  <p className="text-[11px] font-extrabold text-brand-orange">Týka sa novela aj vašej firmy?</p>
-                  <p className="mt-0.5 text-[10px] font-medium leading-snug text-slate-500">Zistíte, aké kroky sú potrebné a vyhnete sa rizikám.</p>
-                </div>
-              </div>
+              <p className="mt-4 border-l-2 border-brand-orange pl-3 text-sm leading-relaxed text-slate-700">
+                <strong className="mb-1 block text-base text-brand-navy">Týka sa novela aj vašej firmy?</strong>
+                Zistíte, aké kroky sú potrebné a vyhnete sa rizikám.
+              </p>
               <button
                 type="button"
                 onClick={() => {
-                  setShowAmlNotice(false);
-                  scrollToForm();
+                  amlNoticeRef.current?.close();
+                  spotlightForm();
                 }}
                 className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-orange px-5 py-3.5 text-xs font-black uppercase tracking-wide text-white shadow-[0_10px_22px_rgba(255,145,20,0.28)] transition-all hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-[0_14px_28px_rgba(255,145,20,0.34)]"
                 style={{ fontFamily: NAV_FONT_FAMILY }}
               >
                 Dohodnúť konzultáciu <ArrowUpRight size={16} />
               </button>
-              <p className="mt-2 text-center text-[9px] font-medium text-slate-400">Konzultácia je bezplatná a nezáväzná.</p>
+              <p className="mt-3 text-center text-xs text-slate-600">Konzultácia je bezplatná a nezáväzná.</p>
             </div>
-          </div>
-        </div>
-      )}
+          </dialog>
 
       {/* Hero Section */}
       <section className="relative min-h-[100svh] overflow-hidden bg-[#002b4e] pt-24 lg:pt-28">
@@ -499,7 +491,7 @@ export const AMLView: React.FC<{
                   { icon: FileText, title: 'Kompletné podklady', text: 'Získate program, poučenia, súhlasy aj potrebné formuláre.' },
                   { icon: HandCoins, title: 'Platba po dodaní', text: 'Za dokumentáciu platíte až po jej kompletnom odovzdaní.' }
                 ].map(({ icon: Icon, title, text }) => (
-                  <div key={title} className="min-h-[175px] rounded-xl border border-white/20 bg-[#073a5d]/20 p-4 shadow-[0_14px_38px_rgba(0,0,0,.08)] transition-transform duration-300 hover:-translate-y-1">
+                  <div key={title} className="min-h-[175px] rounded-xl border border-white/20 bg-[#002b4e]/40 p-4 shadow-[0_14px_38px_rgba(0,0,0,.08)] transition-transform duration-300 hover:-translate-y-1">
                     <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-brand-orange">
                       <Icon size={26} strokeWidth={1.8} />
                     </div>
@@ -525,9 +517,56 @@ export const AMLView: React.FC<{
       `}</style>
 
       {/* 2. PROCES */}
-      <section className="bg-white py-16 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-10 relative z-10 text-left">
-          <div className="mb-12">
+      <section className="aml-process relative isolate overflow-hidden pt-16 pb-24 md:pb-28">
+        <span className="service-dark-transition" aria-hidden="true" />
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 relative z-10 text-left">
+          <section id="registracia-goaml" aria-labelledby="goaml-title" className="scroll-mt-24 text-slate-700">
+            <p className="text-sm font-bold uppercase tracking-wider text-orange-700">Aktuálne legislatívne zmeny | AML 2026/2027</p>
+            <h2 id="goaml-title" className="mt-3 text-3xl font-black tracking-tight text-brand-navy md:text-4xl">Povinná registrácia do goAML a novela AML zákona</h2>
+            <p className="mt-5 max-w-4xl leading-relaxed">Novela AML zákona č. 297/2008 Z. z. priniesla od 1. júna 2026 nové povinnosti pre účtovníkov, realitné kancelárie a ďalšie povinné osoby. Jednou z najvýznamnejších zmien je povinná registrácia v informačnom systéme goAML.</p>
+            <div className="mt-7 grid gap-4 lg:grid-cols-2">
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+                <div className="flex items-center gap-3">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-orange-50 text-orange-700"><CalendarDays size={22} aria-hidden="true" /></span>
+                  <h3 className="text-xl font-bold text-brand-navy">Ešte nie ste registrovaní v goAML?</h3>
+                </div>
+                <div className="mt-5 rounded-xl bg-slate-100 p-4">
+                  <p className="text-sm">Zákonná lehota pre existujúce povinné osoby</p>
+                  <time dateTime="2026-11-30" className="mt-1 block text-lg font-bold line-through">30. november 2026</time>
+                  <p className="mt-1 text-sm font-medium text-red-700">Lehota uplynula</p>
+                </div>
+                <div className="mt-3 rounded-xl bg-orange-50 p-4 text-orange-800">
+                  <p className="text-sm">Nový predĺžený termín</p>
+                  <time dateTime="2027-01-31" className="mt-1 block text-2xl font-bold">31. január 2027</time>
+                </div>
+                <p className="mt-4 leading-relaxed">Finančná spravodajská jednotka oznámila, že pri podaní žiadosti najneskôr do <strong>31. januára 2027</strong> nebude ukladať pokutu výlučne za oneskorenú registráciu.</p>
+                <p className="mt-5 flex items-start gap-2 border-t border-slate-200 pt-4 leading-relaxed"><Info size={18} className="mt-1 shrink-0 text-brand-navy" aria-hidden="true" />Nové povinné osoby sa musia registrovať do 30 dní od vzniku tohto postavenia.</p>
+                <a className="mt-4 inline-block font-semibold text-orange-800 underline" href="https://www.minv.sk/?financna-policia=" target="_blank" rel="noopener noreferrer">Oficiálny oznam finančnej polície</a>
+              </div>
+              <div className="flex flex-col items-start rounded-2xl bg-[#082c46] p-5 text-slate-100 sm:p-6">
+                <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-brand-orange"><ShieldCheck size={24} aria-hidden="true" /></span>
+                <h3 className="text-2xl font-bold text-white">Máte AML dokumentáciu v súlade s aktuálnou legislatívou?</h3>
+                <p className="mt-4 leading-relaxed">Samotnou registráciou do goAML sa vaše AML povinnosti nekončia.</p>
+                <p className="mt-3 leading-relaxed">Zabezpečíme vypracovanie alebo aktualizáciu AML dokumentácie na mieru vášmu podnikaniu, najmä:</p>
+                <ul className="mt-4 space-y-3">
+                  {[
+                    'Program vlastnej činnosti povinnej osoby.',
+                    'Identifikáciu a hodnotenie rizík.',
+                    'Postupy identifikácie a kontroly klientov.',
+                    'Pravidlá zisťovania a ohlasovania neobvyklých obchodných operácií.',
+                  ].map(item => (
+                    <li key={item} className="flex items-start gap-2"><CheckCircle2 size={18} className="mt-1 shrink-0 text-brand-orange" aria-hidden="true" />{item}</li>
+                  ))}
+                </ul>
+                <p className="mb-5 mt-5 border-t border-white/20 pt-4 font-bold text-white">Nespoliehajte sa na neaktuálne vzory. Pripravte svoje podnikanie na plnenie AML povinností.</p>
+                <button type="button" onClick={scrollToForm} className="mt-auto w-full rounded-xl bg-brand-orange px-5 py-3 text-sm font-bold text-white hover:bg-orange-600">Chcem vyriešiť svoje AML povinnosti →</button>
+              </div>
+            </div>
+          </section>
+          <div aria-hidden="true" className="relative mb-7 mt-12 h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent lg:mb-9 lg:mt-16">
+            <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[1px] bg-brand-orange ring-4 ring-white" />
+          </div>
+          <div className="mb-6">
             <SlidingHeaderAML />
           </div>
 
@@ -538,8 +577,8 @@ export const AMLView: React.FC<{
               { n: "3", t: "Implementácia", d: "Pomôžeme s reálnym nasadením do praxe a postupmi pri neobvyklých operáciách a hláseniach FSJ", i: <Zap /> },
               { n: "4", t: "Platba po dodaní", d: "U nás platíte až po úplnom dodaní diela a vašej 100% spokojnosti s našou prácou. Ideme na to?", i: <HandCoins /> }
             ].map((step, i) => (
-              <div key={i} className="bg-slate-50 border border-slate-100 p-10 rounded-[2.5rem] hover:bg-white hover:shadow-xl transition-all text-left relative group overflow-hidden">
-                <div className="text-7xl font-black text-slate-200 absolute top-4 right-6 group-hover:text-brand-orange/5 transition-colors pointer-events-none">{step.n}</div>
+              <div key={i} className="bg-white/75 border border-[#e4ebf3] p-6 lg:p-8 rounded-[2rem] hover:bg-white hover:shadow-xl transition-all text-left relative group overflow-hidden">
+                <div className="text-7xl font-black text-slate-100 absolute top-4 right-6 group-hover:text-brand-orange/5 transition-colors pointer-events-none">{step.n}</div>
                 <div className="w-12 h-12 bg-brand-orange/10 rounded-xl flex items-center justify-center text-brand-orange mb-6 group-hover:bg-brand-orange group-hover:text-white transition-all">{step.i}</div>
                 <h4 className="text-lg font-bold text-brand-navy mb-3">{step.t}</h4>
                 <p className="text-slate-400 text-sm leading-relaxed">{step.d}</p>
@@ -549,40 +588,40 @@ export const AMLView: React.FC<{
         </div>
       </section>
 
-      {/* 3. KTO POTREBUJE AML? + TMAVÁ SEKCIA SIKMY VSTUP */}
-      <div className="bg-[#002b4e] relative overflow-hidden pt-24 pb-20">
+      {/* 3. KTO POTREBUJE AML? */}
+      <div className="service-dark-background relative -mt-px overflow-hidden py-12 sm:py-14">
         {/* Particles v tmavej sekcii */}
         <div id="aml-dark-zone-particles" className="absolute inset-0 z-0"></div>
-        <div className="absolute inset-0 bg-gradient-to-br from-[#003d6d]/40 to-brand-navy/60 pointer-events-none"></div>
 
-        {/* Miernejsi sikmy vstup */}
-        <div className="absolute top-0 left-0 w-full h-12 bg-white z-20 -mt-px" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%)' }}></div>
-        
         <div className="max-w-7xl mx-auto px-10 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-start">
-            <div className="space-y-8 text-left">
+          <div className="grid lg:grid-cols-2 gap-9 lg:gap-16 items-start">
+            <div className="space-y-5 text-left sm:space-y-6">
               <div className="space-y-4">
-                <div className="text-brand-orange font-black text-[10px] uppercase tracking-[0.4em]">Povinné osoby</div>
+                <div className="service-section-label text-brand-orange font-black text-[10px] uppercase tracking-[0.4em]">Povinné osoby</div>
                 <h2 className="text-3xl md:text-5xl font-black text-white tracking-tighter leading-tight">Účtovníci & realitky, <br/><span className="text-brand-orange italic">zbystrite pozornosť!</span></h2>
                 <p className="text-lg text-white/50 font-medium leading-relaxed">
                   AML zákon sa týka širokého spektra subjektov – bez ohľadu na veľkosť podniku či počet klientov. Najviac kontrolovaných subjektov avšak nájdeme práve medzi realitnými kanceláriami a účtovnými spoloťnosťami. Podstatou AML je okrem iného najmä odhaľovanie neobvyklých obchodných operácií a prania špinavých peňazí.
                 </p>
               </div>
 
-              <div className="bg-white/5 border border-white/10 p-6 md:p-10 rounded-[2.5rem] relative overflow-hidden group shadow-2xl">
-                 <div className="absolute top-0 right-0 p-6 opacity-5"><Lightbulb size={60} className="text-brand-orange"/></div>
-                 <h4 className="text-brand-orange font-black text-[10px] md:text-[11px] uppercase tracking-widest mb-3 md:mb-4 flex items-center gap-2"><AlertCircle size={14}/> Vedeli ste, že?</h4>
-                 <p className="text-white/70 text-xs md:text-sm leading-relaxed font-medium">
-                   Zákon definuje tzv. <span className="text-brand-orange font-bold">povinné osoby</span>. Ide o subjekty vykonávajúce činnosť, pri ktorej je zvýšené riziko 
-                   zneužitia na legalizáciu príjmov z trestnej činnosti. Okrem bánk či poisťovní sem patria najmä <span className="text-brand-orange font-bold">účtovníci, realitky, záložne či audítori</span>.                 </p>
-              </div>
-              
-              <button onClick={scrollToForm} className="bg-brand-orange text-white px-6 py-3 sm:px-10 sm:py-5 rounded-2xl font-bold uppercase text-xs tracking-wider shadow-xl shadow-orange-500/20 hover:bg-white hover:text-[#002b4e] transition-all active:scale-95 flex items-center gap-3" style={{ fontFamily: NAV_FONT_FAMILY }}>
-                 Požiadať o bezplatnú konzultáciu <ArrowUpRight size={18}/>
-              </button>
+              <aside className="rounded-2xl border border-white/10 bg-white/[.055] p-4 sm:p-5" aria-labelledby="aml-audience-note-title">
+                <h3 id="aml-audience-note-title" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-orange">
+                  <AlertCircle size={16} aria-hidden="true" />
+                  Vedeli ste, že?
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/80">
+                  Zákon definuje tzv. <strong className="font-semibold text-white">povinné osoby</strong>. Ide o subjekty vykonávajúce činnosť, pri ktorej je zvýšené riziko zneužitia na legalizáciu príjmov z trestnej činnosti. Okrem bánk či poisťovní sem patria najmä <strong className="font-semibold text-white">účtovníci, realitky, záložne či audítori</strong>.
+                </p>
+                <div className="mt-3 border-t border-white/10 pt-3">
+                  <button type="button" onClick={scrollToForm} className="group inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg bg-brand-orange px-4 py-2 text-left text-sm font-bold text-white transition-colors hover:bg-orange-600">
+                    Chcem cenovú ponuku AML
+                    <ArrowUpRight size={16} className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </aside>
             </div>
 
-            <div className="grid gap-4">
+            <div className="grid w-full max-w-[500px] gap-2.5 lg:justify-self-end">
                {[
                  { t: "Banky a poisťovne", d: "...ale aj leasingové či investičné spoločnosti", i: <Building2 /> },
                  { t: "Účtovníci a audítori", d: "Daňoví, ekonomickí a organizační poradcovia", i: <HandCoins /> },
@@ -591,11 +630,11 @@ export const AMLView: React.FC<{
                  { t: "Hazardné hry", d: "Prevádzkovatelia lotérií, herní a záložní", i: <Dice6 /> },
                  { t: "Vysoké hotovostné obchody", d: "Hotovostné obchody vo výške ≥ 15 000 €", i: <Banknote /> }
                ].map((item, idx) => (
-                 <div key={idx} className="flex items-center gap-6 p-6 bg-white/5 border border-white/10 rounded-3xl hover:bg-white/10 transition-all group">
-                    <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center text-brand-orange shadow-sm group-hover:bg-brand-orange group-hover:text-white transition-all">{item.i}</div>
+                 <div key={idx} className="flex items-center gap-3 px-3.5 py-2.5 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 transition-colors group sm:px-4">
+                    <div className="w-9 h-9 shrink-0 [&>svg]:h-[18px] [&>svg]:w-[18px] bg-white/10 rounded-xl flex items-center justify-center text-brand-orange shadow-sm group-hover:bg-brand-orange group-hover:text-white transition-all">{item.i}</div>
                     <div className="text-left">
                        <h4 className="font-bold text-white text-base">{item.t}</h4>
-                       <p className="text-white/40 text-xs mt-0.5">{item.d}</p>
+                       <p className="text-white/65 text-xs mt-0.5">{item.d}</p>
                     </div>
                  </div>
                ))}
@@ -610,8 +649,8 @@ export const AMLView: React.FC<{
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-start">
              <div className="space-y-8 text-left">
                 <div className="space-y-4">
-                  <div className="text-brand-orange font-black text-[10px] uppercase tracking-[0.4em]">Legislatívne požiadavky</div>
-                  <h2 className="text-2xl md:text-4xl font-black text-brand-navy tracking-tighter leading-tight">Čo musí obsahovať program vlastnej činnosti <br/><span className="text-brand-orange italic">a súvisiaca AML dokumentácia?</span></h2>
+                  <div className="service-section-label text-brand-orange font-black text-[10px] uppercase tracking-[0.4em]">Legislatívne požiadavky</div>
+                  <h2 className="text-2xl md:text-4xl font-black text-brand-navy tracking-tight leading-tight [text-wrap:balance]">Čo musí obsahovať program vlastnej činnosti <span className="text-brand-orange italic">a súvisiaca AML dokumentácia?</span></h2>
                 </div>
                 
                 <div className="space-y-3">
@@ -634,14 +673,11 @@ export const AMLView: React.FC<{
                   ))}
                 </div>
 
-                <div className="rounded-3xl border border-brand-orange/20 bg-brand-orange/5 p-5 text-sm font-semibold text-slate-600 leading-relaxed">
-                  <span className="font-black text-brand-orange">Novinka od 1. júna 2026:</span> Každá povinná osoba sa musí zaregistrovať do systému goAML. Existujúce povinné osoby musia registráciu vykonať najneskôr do 30. novembra 2026.
-                </div>
              </div>
 
              <div className="space-y-8 text-left">
                 <div className="space-y-4">
-                  <div className="text-brand-orange font-black text-[10px] uppercase tracking-[0.4em]">Legislatívny rámec</div>
+                  <div className="service-section-label text-brand-orange font-black text-[10px] uppercase tracking-[0.4em]">Legislatívny rámec</div>
                   <h2 className="text-2xl md:text-4xl font-black text-brand-navy tracking-tighter leading-tight">Program vlastnej <br/><span className="text-brand-orange italic">činnosti (§ 20)</span></h2>
                   <p className="text-lg text-slate-500 font-medium leading-relaxed">
   Každá povinná osoba musí mať <span className="font-bold text-brand-orange">písomne vypracovaný</span> Program vlastnej činnosti. Tento dokument definuje vaše interné procesy a preventívne opatrenia.
@@ -668,31 +704,38 @@ export const AMLView: React.FC<{
       <div className="w-full h-0.5 bg-gradient-to-r from-brand-orange to-transparent"></div>
 
       {/* 5. FORMULÁR */}
-      <section id="aml-formular" className="py-10 md:py-12 bg-white relative overflow-hidden">
-         <div className="max-w-7xl mx-auto px-10 relative z-10 pt-0 pb-4 md:pb-6">
-            <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-               <div className="space-y-6 text-left lg:pt-12">
+      <section id="aml-formular" className="service-contact">
+         <span className="service-contact__waves" aria-hidden="true" />
+         <div className="service-contact__wrap">
+            <div className="service-contact__grid">
+               <div className="service-contact__intro">
                   <div className="space-y-4">
-                    <div className="text-brand-orange font-black text-[10px] uppercase tracking-[0.4em]">Ozvite sa nám</div>
+                    <p className="service-contact__label">Ozvite sa nám</p>
                     <h2 className="text-3xl md:text-5xl font-black text-brand-navy tracking-tighter leading-tight">Nezáväzná cenová <br/>ponuka <span className="text-brand-orange italic">AML</span></h2>
-                    <p className="text-lg text-slate-500 font-medium leading-relaxed max-w-md">
+                    <p className="service-contact__description">
                       Vyplňte nám formulár, prípadne sa ozvite e-mailom alebo telefonicky. Ozveme sa vám v čo najkratšom čase.
                     </p>
                   </div>
                   
-                  <div className="flex flex-col gap-5">
-                    <div className="group cursor-pointer" onClick={() => window.location.href="tel:+421948225713"}>
-                      <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">telefónne číslo</p>
-                      <p className="text-xl font-black text-brand-navy group-hover:text-brand-orange transition-colors">+421 948 225 713</p>
-                    </div>
-                    <div className="group cursor-pointer" onClick={() => window.location.href="mailto:sluzby@lordsbenison.eu"}>
-                      <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">e-mail</p>
-                      <p className="text-xl font-black text-brand-navy group-hover:text-brand-orange transition-colors">sluzby@lordsbenison.eu</p>
-                    </div>
+                  <div className="service-contact__channels">
+                    <a href="tel:+421948225713" className="service-contact__channel">
+                      <span className="service-contact__icon"><Phone size={24} aria-hidden="true" /></span>
+                      <span>
+                        <span className="service-contact__channel-label">Telefónne číslo</span>
+                        <strong>+421 948 225 713</strong>
+                      </span>
+                    </a>
+                    <a href="mailto:sluzby@lordsbenison.eu" className="service-contact__channel">
+                      <span className="service-contact__icon"><Mail size={24} aria-hidden="true" /></span>
+                      <span>
+                        <span className="service-contact__channel-label">E-mail</span>
+                        <strong>sluzby@lordsbenison.eu</strong>
+                      </span>
+                    </a>
                   </div>
                </div>
 
-               <div className="bg-white p-4 md:p-12 rounded-[4rem] shadow-[0_40px_100px_-20px_rgba(0,43,78,0.12)] border border-slate-50 relative overflow-hidden">
+               <div id="aml-consultation-card" className="scroll-mt-24 relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_30px_80px_-30px_rgba(0,43,78,0.28)] md:p-10">
                   <form className="space-y-4 font-sans" onSubmit={handleSubmit}>
                     <input
                       type="text"

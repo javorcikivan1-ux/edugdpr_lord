@@ -1,5 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import { LatestArticles } from './LatestArticles';
+import { ServiceMenuLabel } from '../common/ServiceMenuLabel';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
+  Pause,
+  Play,
+  Bell,
+  Handshake,
+  Headset,
+  RefreshCw,
+  Target,
   ShieldCheck, 
   ChevronRight, 
   CheckCircle2, 
@@ -38,7 +47,7 @@ import {
   MapPin,
   Building2,
 } from 'lucide-react';
-import { COMMON_NAV_LINKS, NAV_CSS_CLASSES, AUTH_BUTTON_TEXT, NAV_FONT_FAMILY } from '../common/navigation';
+import { productServiceLinks, NAV_CSS_CLASSES, AUTH_BUTTON_TEXT, NAV_FONT_FAMILY } from '../common/navigation';
 import CookieConsent from './CookieConsent';
 
 const LOGO_WHITE = "/biele.png";
@@ -54,89 +63,6 @@ interface NavItem {
   items?: { name: string; href?: string; action?: () => void; active?: boolean }[];
 }
 
-// Modal komponent pre galériu obrázkov
-const ImageGalleryModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const images = [
-    "/obrazok1.png",
-    "/obrazok2.png",
-    "/obrazok3.png",
-    "/obrazok4.png",
-    "/obrazok5.png",
-    "/obrazok6.png"
-  ];
-
-  if (!isOpen) return null;
-
-  const next = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setCurrentIndex((prev) => (prev + 1) % images.length);
-  };
-
-  const prev = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
-  };
-
-  return (
-    <div 
-      className="fixed inset-0 z-[5000] flex items-center justify-center p-4 md:p-10 bg-slate-950/90 backdrop-blur-xl animate-in fade-in duration-300"
-      onClick={onClose}
-    >
-      <button 
-        onClick={onClose}
-        className="absolute top-6 right-6 p-4 text-white/50 hover:text-white hover:bg-white/10 rounded-full transition-all z-[5001]"
-      >
-        <X size={32} />
-      </button>
-
-      <div className="relative w-full max-w-6xl aspect-video flex items-center justify-center group" onClick={e => e.stopPropagation()}>
-        {/* Šípka vľavo */}
-        <button 
-          onClick={prev}
-          className="absolute left-4 md:-left-20 p-4 bg-black/60 hover:bg-brand-orange text-white rounded-2xl transition-all shadow-2xl backdrop-blur-sm"
-        >
-          <ChevronLeft size={32} />
-        </button>
-
-        {/* Hlavný obrázok */}
-        <div className="w-full h-full bg-slate-900 rounded-xl overflow-hidden border border-white/10 shadow-2xl relative flex items-center justify-center">
-          <img
-            src={images[currentIndex]}
-            alt={`Náhľad ${currentIndex + 1}`}
-            className="max-w-full max-h-full w-auto h-auto object-contain animate-in zoom-in-95 fade-in duration-500"
-            onError={(e) => {
-               (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80";
-            }}
-          />
-        </div>
-
-        {/* Šípka vpravo */}
-        <button 
-          onClick={next}
-          className="absolute right-4 md:-right-20 p-4 bg-black/60 hover:bg-brand-orange text-white rounded-2xl transition-all shadow-2xl backdrop-blur-sm"
-        >
-          <ChevronRight size={32} />
-        </button>
-      </div>
-
-      {/* Bodky / Miniatúry */}
-      <div className="absolute bottom-[30px] flex items-center gap-4">
-        <div className="flex gap-3">
-          {images.map((_, i) => (
-            <button
-              key={i}
-              onClick={(e) => { e.stopPropagation(); setCurrentIndex(i); }}
-              className={`h-1.5 rounded-full transition-all duration-500 ${currentIndex === i ? 'w-10 bg-brand-orange' : 'w-2 bg-white/20 hover:bg-white/40'}`}
-            />
-          ))}
-        </div>
-        <span className="text-[11px] font-medium text-white/70">{currentIndex + 1} z {images.length}</span>
-      </div>
-    </div>
-  );
-};
-
 const isMobileViewport = () => typeof window !== 'undefined' && window.innerWidth < 768;
 
 export const LandingPage: React.FC<{ 
@@ -147,11 +73,36 @@ export const LandingPage: React.FC<{
   const [expandedTestimonials, setExpandedTestimonials] = useState<{[key: number]: boolean}>({});
   const [activeSlide, setActiveSlide] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
-  const [showVedeliSteModal, setShowVedeliSteModal] = useState(false);
   const [slideProgress, setSlideProgress] = useState(0);
+  const [slidesPaused, setSlidesPaused] = useState(false);
+  const slideElapsed = useRef(0);
+  const complyoScreenRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const screen = complyoScreenRef.current;
+    if (!screen) return;
+
+    // Homography from a 540 × 365 plane to the measured screen corners in
+    // the 1920 × 819 artwork: TL (746, 253), TR (1281.3, 231.7),
+    // BR (1244.2, 612), BL (698.2, 595). CSS positioning supplies TL.
+    const fitScreen = (width: number) => {
+      if (width <= 0) return;
+      const scale = width / 540;
+      screen.style.transform = `matrix3d(
+        0.8926309623615486, -0.035518474683917424, 0, ${-0.00018431782913272486 / scale},
+        -0.1275068121933523, 0.9122872336846555, 0, ${-0.00007221949615557751 / scale},
+        0, 0, 1, 0,
+        0, 0, 0, 1
+      )`;
+    };
+
+    fitScreen(parseFloat(getComputedStyle(screen).width));
+    const observer = new ResizeObserver(([entry]) => fitScreen(entry.contentRect.width));
+    observer.observe(screen);
+    return () => observer.disconnect();
+  }, []);
   
   const toggleTestimonial = (index: number) => {
     setExpandedTestimonials(prev => ({
@@ -177,6 +128,7 @@ export const LandingPage: React.FC<{
   };
 
   const goToSlide = (index: number) => {
+    slideElapsed.current = 0;
     setActiveSlide(index);
     setSlideProgress(0); // Reset progress when manually changing slide
   };
@@ -210,24 +162,30 @@ export const LandingPage: React.FC<{
   
   const heroSlides = [
     {
+      title: "Neprehliadnite nový zákon o ochrane osobných údajov",
+      highlight: "GDPR",
+      mobileTitle: "Nový zákon o ochrane osobných údajov",
+      mobileDescription: "Od 1. januára 2027 má nahradiť zákon č. 18/2018 Z. z. Preverte si GDPR dokumentáciu včas.",
+      subtitle: "Preverte si GDPR dokumentáciu včas",
+      description: "Od 1. januára 2027 má nadobudnúť účinnosť nový zákon o ochrane osobných údajov, ktorý v plnom rozsahu nahradí doterajší zákon č.\u00a018/2018\u00a0Z.\u00a0z.\nPripravte svoje podnikanie na nové zákonné požiadavky včas.",
+      target: { view: 'gdpr', path: '/gdpr' }
+    },
+    {
       title: "Školenia zamestnancov — v oblasti GDPR",
       highlight: "GDPR",
+      mobileTitle: "GDPR školenia pre zamestnancov",
+      mobileDescription: "S platformou Complyo splníte povinné oboznamovanie online a preukázateľne.",
       subtitle: "Školenia sú dôležitou súčasťou GDPR",
       description: "Vďaka našej školiacej platforme budete mať kompletný prehľad o stave vzdelávania Vašich zamestnancov.",
       target: { view: 'trainings_info', path: '/skolenia' }
     },
     {
-      title: "GDPR dokumentácia na mieru — za rozumnú cenu",
-      highlight: "GDPR",
-      subtitle: "Využite teraz našu bezplatnú konzultáciu",
-      description: "S nami zistíte, nakoľko sa Vás GDPR reálne týka a ako sa chrániť pred zbytočnými pokutami.",
-      target: { view: 'gdpr', path: '/gdpr' }
-    },
-    {
-      title: "Obchodné podmienky podľa — zák. 108/2024 Z. z.",
-      highlight: "108/2024",
+      title: "Chráňte svoj e-shop s novými VOP na mieru",
+      highlight: "VOP na mieru",
+      mobileTitle: "VOP na mieru pre váš\ne‑shop",
+      mobileDescription: "Pripravíme obchodné podmienky podľa aktuálnej legislatívy a potrieb vášho e-shopu.",
       subtitle: "Máte e-shop, alebo uzatvárate zmluvy na diaľku?",
-      description: "Vypracujeme Vám na mieru šité Obchodné podmienky, ktoré budú chrániť nielen kupujúceho, ale aj Váš e-shop.",
+      description: "Nespoliehajte sa na univerzálne vzory obchodných podmienok. Pripravíme vám obchodné podmienky na mieru v súlade s aktuálnou legislatívou, ktoré zohľadnia potreby vášho podnikania a pomôžu minimalizovať právne riziká.",
       target: { view: 'vop', path: '/vop' }
     }
   ];
@@ -335,28 +293,23 @@ export const LandingPage: React.FC<{
   
   ];
 
+  const slideCount = heroSlides.length;
+  useEffect(() => {
+    if (slidesPaused) return;
+    const timer = window.setInterval(() => {
+      slideElapsed.current += 100;
+      if (slideElapsed.current >= 8000) {
+        slideElapsed.current = 0;
+        setActiveSlide(previous => (previous + 1) % slideCount);
+      }
+      setSlideProgress(slideElapsed.current / 80);
+    }, 100);
+    return () => window.clearInterval(timer);
+  }, [slidesPaused, slideCount]);
+
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', handleScroll);
-    
-    // Reset progress when slide changes
-    setSlideProgress(0);
-    
-    // Progress bar animation - update every 100ms for smooth animation
-    const progressInterval = setInterval(() => {
-      setSlideProgress(prev => {
-        if (prev >= 100) {
-          return 0; // Reset when reaching 100%
-        }
-        return prev + (100 / 80); // 8000ms / 100ms = 80 steps, so 100/80 = 1.25% per step
-      });
-    }, 100);
-    
-    // Slide change interval
-    const slideInterval = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % heroSlides.length);
-      setSlideProgress(0); // Reset progress when slide changes
-    }, 8000);
 
     if ((window as any).tsParticles) {
       // HEADER PARTICLES KONFIGURÁCIA
@@ -458,21 +411,20 @@ export const LandingPage: React.FC<{
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      clearInterval(progressInterval);
-      clearInterval(slideInterval);
     };
   }, [heroSlides.length]);
 
   const navLinks: NavItem[] = [
-    { name: 'Školenia', action: () => onNavigate('trainings_info', '/skolenia'), type: 'link' },
+    { name: 'Školenia', href: '/skolenia', action: () => onNavigate('trainings_info', '/skolenia'), type: 'link' },
     { 
       name: 'Služby', 
       href: '#', 
       type: 'dropdown',
       items: [
-        { name: 'GDPR dokumentácia', action: () => onNavigate('gdpr', '/gdpr') },
-        { name: 'Obchodné podmienky', action: () => onNavigate('vop', '/vop') },
-        { name: 'AML dokumentácia', action: () => onNavigate('aml', '/aml') }
+        { name: 'GDPR dokumentácia', href: '/gdpr', action: () => onNavigate('gdpr', '/gdpr') },
+        { name: 'Obchodné podmienky', href: '/vop', action: () => onNavigate('vop', '/vop') },
+        { name: 'AML dokumentácia', href: '/aml', action: () => onNavigate('aml', '/aml') },
+        ...productServiceLinks(onNavigate),
       ]
     },
     { name: 'Registrácia', href: '#', type: 'link', action: onRegister },
@@ -516,7 +468,6 @@ export const LandingPage: React.FC<{
 
   return (
     <div className="marketing-page min-h-screen font-sans overflow-x-hidden scroll-smooth bg-white text-left">
-      <ImageGalleryModal isOpen={isGalleryOpen} onClose={() => setIsGalleryOpen(false)} />
 
       {/* Navigation */}
       <div className={`fixed inset-x-0 z-[2000] flex justify-center transition-all duration-700 ${scrolled ? 'lg:top-4 lg:px-6 top-0 px-0' : 'top-0 px-0'}`}>
@@ -595,7 +546,7 @@ export const LandingPage: React.FC<{
                       <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 p-4 min-w-[240px] flex flex-col gap-1 overflow-hidden">
                         {link.items?.map(item => (
                           <a key={item.name} href={item.href || '#'} onClick={(e) => { if(item.action) { e.preventDefault(); item.action(); } }} className={NAV_CSS_CLASSES.DROPDOWN_ITEM} style={{ fontFamily: NAV_FONT_FAMILY }}>
-                            {item.name}
+                            <ServiceMenuLabel item={item} />
                           </a>
                         ))}
                       </div>
@@ -646,7 +597,7 @@ export const LandingPage: React.FC<{
                             }} 
                             className="block w-full text-left px-3 py-2 text-white/80 hover:text-white hover:bg-white/10 rounded-xl transition-all cursor-pointer text-sm"
                           >
-                            {item.name}
+                            <ServiceMenuLabel item={item} />
                           </a>
                         ))}
                       </div>
@@ -691,7 +642,7 @@ export const LandingPage: React.FC<{
 
       {/* Hero Section */}
       {/* Reversible hero experiment: remove the next background layer and restore particle opacity to return to the original. */}
-      <section className="landing-hero landing-hero-legal-experiment relative h-[100svh] min-h-[800px] lg:min-h-[640px] w-full flex items-center bg-[#002b4e] overflow-hidden">
+      <section className="landing-hero landing-hero-legal-experiment relative w-full overflow-hidden bg-[#002b4e] lg:flex lg:h-[100svh] lg:min-h-[640px] lg:items-center">
         <div
           className="hero-legal-experiment-bg absolute inset-0 z-0 bg-cover bg-center bg-no-repeat pointer-events-none"
           style={{ backgroundImage: "url('/hero-legal-experiment-v5.png')" }}
@@ -699,68 +650,81 @@ export const LandingPage: React.FC<{
         <div className="absolute inset-0 z-[1] bg-[linear-gradient(90deg,rgba(0,43,78,.58)_0%,rgba(0,43,78,.36)_45%,rgba(0,31,57,.18)_72%,rgba(0,31,57,.08)_100%)] pointer-events-none"></div>
         <div id="hero-particles" className="absolute inset-0 z-[2] w-full h-full opacity-35"></div>
         <div className="absolute inset-0 z-[3] bg-gradient-to-b from-[#003d6d]/15 via-transparent to-[#002b4e]/45 pointer-events-none"></div>
+        <div className="pointer-events-none absolute inset-0 z-[4] bg-gradient-to-b from-[#002b4e]/90 via-[#002b4e]/70 to-[#002b4e]/95 lg:hidden" />
         
-        <div className="relative z-10 max-w-7xl mx-auto px-6 w-full h-full flex lg:items-center pt-24 lg:pt-0">
-          <div className="max-w-4xl h-[400px] relative w-full text-left">
-            {heroSlides.map((slide, idx) => (
-              <div key={idx} className={`absolute inset-0 flex flex-col justify-start pt-4 transition-all duration-1000 transform ${activeSlide === idx ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-12 scale-95 pointer-events-none'}`}>
-                {idx === 0 && (
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col px-5 pb-12 pt-24 sm:px-6 lg:h-full lg:flex-row lg:items-center lg:py-0">
+          <div className="order-2 relative w-full max-w-4xl text-left lg:top-[5px] lg:h-[400px]">
+            <div className="min-h-[10rem] lg:hidden">
+              <h1 className="max-w-md whitespace-pre-line text-[clamp(1.7rem,7.6vw,2.4rem)] font-black leading-[1.08] tracking-tight text-white">
+                {heroSlides[activeSlide].mobileTitle}
+              </h1>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-white/85">
+                {heroSlides[activeSlide].mobileDescription}
+              </p>
+            </div>
+            {heroSlides.map((slide, idx) => {
+              const Heading = activeSlide === idx ? 'h1' : 'h2';
+
+              return (
+              <div key={idx} aria-hidden={activeSlide !== idx} className={`absolute inset-0 hidden flex-col justify-start pt-4 transition-all duration-1000 transform lg:flex ${activeSlide === idx ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-12 scale-95 pointer-events-none'}`}>
+                {slide.target.view === 'trainings_info' && (
                   <>
-                    <h2 className="landing-hero-title text-[28px] sm:text-4xl md:text-7xl font-black text-white leading-[1.05] tracking-tighter mb-6 drop-shadow-2xl">
+                    <Heading className="landing-hero-title text-[28px] sm:text-4xl md:text-7xl font-black text-white leading-[1.05] tracking-tighter mb-6 drop-shadow-2xl">
                        <span className="sm:hidden">
-                         <span className="block">Školenia <span className="text-brand-orange">GDPR</span> pre Vašich</span>
-                         <span className="block">zamestnancov cez</span>
-                         <span className="block">online platformu</span>
+                         <span className="block text-brand-orange">Školenia zamestnancov</span>
+                         <span className="block">v oblasti <span className="text-brand-orange">GDPR</span></span>
                        </span>
                        <span className="hidden sm:block">
-                         <span className="block bg-clip-text text-transparent bg-gradient-to-r from-white to-white/70">Školenia zamestnancov</span>
-                         <span className="block bg-clip-text text-transparent bg-gradient-to-r from-white to-white/70">v oblasti <span className="text-brand-orange [-webkit-text-fill-color:#f7941d]">GDPR</span></span>
+                         <span className="block text-brand-orange">Školenia zamestnancov</span>
+                         <span className="block">v oblasti <span className="text-brand-orange">GDPR</span></span>
                        </span>
-                    </h2>
-                    <p className="text-sm sm:text-base md:text-lg text-white/40 font-medium mb-10 max-w-xl text-left border-l-[3px] border-brand-orange/30 pl-3">
-                      <span className="sm:hidden">Vďaka našej platforme <span className="text-brand-orange text-sm italic font-bold">Complyo</span> vyriešite legislatívne požiadavky GDPR rýchlo, efektívne a preukázateľne.</span>
-                      <span className="hidden sm:inline">Vďaka našej platforme <span className="text-brand-orange text-xl italic font-bold">Complyo</span> vyriešite legislatívne požiadavky GDPR rýchlo, efektívne a preukázateľne.</span>
+                    </Heading>
+                    <p className="mb-10 max-w-xl border-l-[3px] border-brand-orange/50 pl-3 text-left text-sm font-medium text-white/80 sm:text-base md:text-lg lg:max-w-[46rem]">
+                      Ak ste ešte neriešili povinné oboznamovanie zamestnancov,{' '}
+                      <br className="hidden lg:block" />
+                      určite neprehliadnite našu jedinečnú platformu <em className="font-bold text-brand-orange">Complyo</em>.{' '}
+                      <br className="hidden lg:block" />
+                      Vďaka nám vyriešite <strong>legislatívne požiadavky GDPR rýchlo, efektívne a preukázateľne.</strong>
                     </p>
                   </>
                 )}
-                {idx === 1 && (
+                {slide.target.view === 'gdpr' && (
                   <>
-                    <h2 className="landing-hero-title text-3xl sm:text-4xl md:text-7xl font-black text-white leading-[1.05] tracking-tighter mb-6 drop-shadow-2xl">
-                       <span className="block"><span className="text-brand-orange">GDPR</span> dokumentácia na mieru</span>
-                       <span className="block bg-clip-text text-transparent bg-gradient-to-r from-white to-white/70">za rozumnú cenu</span>
-                    </h2>
-                    <p className="text-sm sm:text-base md:text-lg text-white/40 font-medium mb-10 max-w-xl text-left border-l-[3px] border-brand-orange/30 pl-3">
-                      <span className="sm:hidden">S nami zistíte, nakoľko sa Vás GDPR reálne týka a ako sa chrániť pred zbytočnými pokutami.</span>
-                      <span className="hidden sm:inline">S nami zistíte, nakoľko sa Vás GDPR reálne týka a ako sa chrániť pred zbytočnými pokutami.</span>
+                    <Heading className="landing-hero-title mb-6 text-[clamp(1.3rem,5.6vw,2.1rem)] font-black leading-[1.12] tracking-tight text-white drop-shadow-2xl sm:text-[2.5rem] lg:text-[3.25rem]">
+                      <span className="block text-brand-orange">Neprehliadnite nový zákon</span>
+                      <span className="block">o ochrane osobných údajov</span>
+                    </Heading>
+                    <p className="whitespace-pre-line text-sm sm:text-base md:text-lg text-white/80 font-medium mb-10 max-w-xl lg:max-w-[42rem] text-left border-l-[3px] border-brand-orange/50 pl-3">
+                      {slide.description}
                     </p>
                   </>
                 )}
-                {idx === 2 && (
+                {slide.target.view === 'vop' && (
                   <>
-                    <h2 className="landing-hero-title text-3xl sm:text-4xl md:text-7xl font-black text-white leading-[1.05] tracking-tighter mb-6 drop-shadow-2xl">
-                       <span className="block bg-clip-text text-transparent bg-gradient-to-r from-white to-white/70">Obchodné podmienky podľa</span>
-                       <span className="block"><span className="text-brand-orange">zák. 108/2024</span> Z. z.</span>
-                    </h2>
-                    <p className="text-sm sm:text-base md:text-lg text-white/40 font-medium mb-10 max-w-xl text-left border-l-[3px] border-brand-orange/30 pl-3">
-                      <span className="sm:hidden">Vypracujeme Vám na mieru šité Obchodné podmienky, ktoré budú chrániť nielen kupujúceho, ale aj Váš e-shop.</span>
-                      <span className="hidden sm:inline">Vypracujeme Vám na mieru šité Obchodné podmienky, ktoré budú chrániť nielen kupujúceho, ale aj Váš e-shop.</span>
+                    <Heading className="landing-hero-title mb-6 text-[clamp(1.3rem,5.6vw,2.1rem)] font-black leading-[1.12] tracking-tight text-white drop-shadow-2xl sm:text-[2.5rem] lg:text-[3.25rem]">
+                      <span className="block text-brand-orange">Chráňte svoj e-shop</span>
+                      <span className="block">s novými VOP na mieru</span>
+                    </Heading>
+                    <p className="mb-10 max-w-xl border-l-[3px] border-brand-orange/50 pl-3 text-left text-sm font-medium text-white/80 sm:text-base md:text-lg lg:max-w-[46rem]">
+                      {slide.description}
                     </p>
                   </>
                 )}
               </div>
-            ))}
+              );
+            })}
             
             {/* Tlačidlá mimo slide kontajnera s fixnou pozíciou */}
-            <div className="absolute top-[15.5rem] left-0 right-0 flex flex-row justify-center gap-3 sm:top-[17.25rem] sm:justify-start sm:gap-5 pointer-events-none px-0">
+            <div className="mt-4 grid grid-cols-2 gap-3 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:top-[17.25rem] lg:mt-0 lg:flex lg:gap-5">
               <button 
                 onClick={() => onNavigate(heroSlides[activeSlide].target.view, heroSlides[activeSlide].target.path)} 
-                className="bg-white text-[#002b4e] px-8 py-3 sm:px-8 sm:py-4 rounded-xl font-bold uppercase text-xs tracking-wider shadow-lg hover:bg-brand-orange hover:text-white transition-all transform hover:-translate-y-1 pointer-events-auto whitespace-nowrap"
+                className="rounded-xl bg-white px-2 py-3.5 text-xs font-bold uppercase tracking-wider text-[#002b4e] shadow-lg transition-all hover:bg-brand-orange hover:text-white lg:pointer-events-auto lg:px-8 lg:py-4"
               >
                 Pozrieť viac
               </button>
               <button 
                 onClick={() => onNavigate('contact', '/kontakt')} 
-                className="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-3 sm:px-8 sm:py-4 rounded-xl font-bold uppercase text-xs tracking-wider hover:bg-white/20 transition-all transform hover:-translate-y-1 pointer-events-auto whitespace-nowrap"
+                className="rounded-xl border border-white/20 bg-white/10 px-2 py-3.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md transition-all hover:bg-white/20 lg:pointer-events-auto lg:px-8 lg:py-4"
               >
                 Konzultácia
               </button>
@@ -768,8 +732,8 @@ export const LandingPage: React.FC<{
           </div>
           
           {/* Mobilné service bubliny - mimo slide mapovania */}
-          <div className="lg:hidden absolute top-[26.5rem] left-0 right-0">
-            <div className="space-y-2 max-w-sm mx-auto px-6">
+          <div className="order-3 mt-7 border-t border-white/15 pt-5 lg:hidden">
+            <div className="grid gap-2 sm:grid-cols-2">
               {/* GDPR bublina */}
               <div>
                 <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-2.5 sm:p-3 shadow-lg hover:shadow-blue-500/25 hover:border-blue-500/30 transition-all cursor-pointer group hover:scale-102 hover:bg-white/10 animate-breathing" onClick={() => onNavigate('gdpr', '/gdpr')}>
@@ -838,7 +802,7 @@ export const LandingPage: React.FC<{
           </div>
           
           {/* Mobile progress bar with 3 segments - positioned above title */}
-          <div className="lg:hidden absolute top-20 left-6 right-6 flex justify-center">
+          <div className="relative z-20 order-1 mb-10 flex h-8 items-center lg:hidden">
             <div className="flex gap-1">
               {heroSlides.map((_, i) => (
                 <button 
@@ -861,6 +825,12 @@ export const LandingPage: React.FC<{
                 </button>
               ))}
             </div>
+            <button type="button" onClick={() => setSlidesPaused(paused => !paused)} className="group absolute left-0 top-[calc(50%+0.875rem)] inline-flex w-max flex-row-reverse max-w-[calc(100vw-2.5rem)] items-center gap-2 text-left text-xs font-normal text-white/70 hover:text-white">
+              <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/30 transition-colors group-hover:border-brand-orange group-hover:bg-white/10">
+                {slidesPaused ? <Play size={14} fill="currentColor" /> : <Pause size={15} strokeWidth={2.75} />}
+              </span>
+              <span>{slidesPaused ? 'Pokračovať v automatickom prepínaní' : 'Pozastaviť automatické prepínanie'}</span>
+            </button>
           </div>
           
           {/* Plávajúce bubliny na pravej strane */}
@@ -949,7 +919,7 @@ export const LandingPage: React.FC<{
           `}</style>
 
            {/* Progress bar with 3 segments */}
-          <div className="hidden lg:flex absolute lg:bottom-[10.5rem] lg:left-8 flex items-center gap-1">
+          <div className="absolute z-20 hidden h-8 items-center lg:bottom-[10.5rem] lg:left-8 lg:flex">
             <div className="flex gap-1">
               {heroSlides.map((_, i) => (
                 <button 
@@ -972,393 +942,341 @@ export const LandingPage: React.FC<{
                 </button>
               ))}
             </div>
+            <button type="button" onClick={() => setSlidesPaused(paused => !paused)} className="group absolute left-0 top-[calc(50%+0.875rem)] inline-flex w-max flex-row-reverse max-w-[calc(100vw-2.5rem)] items-center gap-2 text-left text-xs font-normal text-white/70 hover:text-white">
+              <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/30 transition-colors group-hover:border-brand-orange group-hover:bg-white/10">
+                {slidesPaused ? <Play size={14} fill="currentColor" /> : <Pause size={15} strokeWidth={2.75} />}
+              </span>
+              <span>{slidesPaused ? 'Pokračovať v automatickom prepínaní' : 'Pozastaviť automatické prepínanie'}</span>
+            </button>
           </div>
         </div>
 
       </section>
 
       {/* Section 1: Školenia (formerly Platforma) */}
-      <section id="platforma" className="bg-white relative overflow-hidden text-slate-900 pt-6 pb-28">
+      <section id="platforma" className="bg-white relative overflow-hidden text-slate-900 pt-6 pb-10 sm:pb-12">
         <div id="light-particles-platform" className="absolute inset-0 z-0"></div>
         <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-20 items-center">
-            <div className="space-y-10 text-left">
-              <div className="space-y-4">
-                <div className="flex items-center gap-3 mb-6">
-                <div className="w-1 h-8 bg-gradient-to-b from-brand-orange to-orange-400 rounded-full"></div>
-                <div className="flex-1">
-                  <span className="text-brand-orange font-medium text-sm uppercase tracking-wider block leading-tight">riešenia pre váš biznis</span>
-                </div>
-              </div>
-                {/* Skrytý H1 tag pre SEO */}
-                <h1 className="sr-only">GDPR služby pre firmy a živnostníkov</h1>
-                
-                {/* Vizuálny nadpis pre používateľa */}
-                <h2 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-black text-[#002b4e] leading-[1.05] tracking-tighter text-left">
-                  GDPR povinnosti <span className="text-brand-orange italic">rýchlo a efektívne</span>
-                </h2>
-                <p className="text-base md:text-xl text-slate-500 font-medium leading-relaxed text-left">
-                  Pridajte svojich zamestnancov, priraďte im <a href="/skolenia" className="text-brand-orange hover:text-brand-orange/80 font-semibold">školenia</a>, sledujte priebeh a exportujte certifikáty na zopár klikov. Splňte si povinnosti podľa <a href="/gdpr" className="text-brand-orange hover:text-brand-orange/80 font-semibold transition-all duration-300">GDPR</a> rýchlo a jednoducho.
-                </p>
-              </div>
-              
-              <div className="grid sm:grid-cols-2 gap-x-10 gap-y-0">
-                {[
-                  { t: "GDPR školenia", d: "(nielen) pre zamestnávateľov", Icon: GraduationCap },
-                  { t: "Správa školení", d: "Intuitívne rozhranie systému", Icon: Layout },
-                  { t: "Automatizácia", d: "Notifikácie a prehľad", Icon: Zap },
-                  { t: "5000+ klientov", d: "Dôvera lídrov na trhu", Icon: Users },
-                  { t: "10+ rokov praxe", d: "Odbornosť v compliance", Icon: Trophy }
-                ].map((item, i) => (
-                  <div key={i} className="group flex items-center gap-4 py-5 border-t border-slate-200/80 transition-colors hover:border-brand-orange/40">
-                    <div className="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center border border-[#002b4e]/10 bg-[#002b4e]/[0.035] text-[#002b4e]/70 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-brand-orange/30 group-hover:bg-brand-orange/[0.06] group-hover:text-brand-orange">
-                      <item.Icon size={19} strokeWidth={1.7} aria-hidden="true" />
-                    </div>
-                    <div className="min-w-0 text-left">
-                      <h4 className="font-bold text-[#002b4e] text-[0.95rem] leading-snug">{item.t}</h4>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-400">{item.d}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              
-              {/* Mobilné tlačidlá */}
-              <div className="flex flex-col sm:flex-row gap-3 pt-4 lg:hidden">
-                <button onClick={() => onNavigate('trainings_info', '/skolenia#trainings-list')} className="flex-1 bg-[#002b4e] text-white px-6 py-3 sm:px-10 sm:py-5 rounded-2xl font-bold uppercase text-xs tracking-wider shadow-xl hover:bg-brand-orange transition-all transform hover:-translate-y-1">Prehľad školení</button>
-                <button onClick={() => onNavigate('trainings_info', '/skolenia#pricing')} className="flex-1 bg-slate-100 text-[#002b4e] border border-slate-200 px-6 py-3 sm:px-10 sm:py-5 rounded-2xl font-bold uppercase text-xs tracking-wider hover:bg-slate-200 transition-all transform hover:-translate-y-1">Cenník</button>
-              </div>
-            </div>
-
-            <div className="relative group hidden lg:block">
-              <div className="absolute -inset-12 bg-gradient-to-br from-brand-orange/5 to-blue-500/5 rounded-[4rem] rotate-2 scale-105 blur-2xl -z-10"></div>
-              <div 
-                onClick={() => setIsGalleryOpen(true)}
-                className="bg-[#eef3f8] rounded-[2rem] shadow-2xl overflow-hidden aspect-[2/1] border border-slate-200/70 relative group cursor-pointer active:scale-95 transition-transform"
-              >
-                <img src="/complyo-platform-preview.webp" className="absolute inset-0 w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.015]" alt="Náhľad školiacej platformy Complyo – detail GDPR školenia" />
-                <div className="absolute bottom-8 right-8">
-                   <span className="bg-[#002b4e]/85 backdrop-blur-md text-white px-5 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-wider border border-white/15 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity">Otvoriť galériu</span>
-                </div>
-              </div>
-              
-              {/* Tlačidlá pod obrázkom */}
-              <div className="flex flex-row gap-4 mt-12">
-                <button onClick={() => onNavigate('trainings_info', '/skolenia#trainings-list')} className="flex-1 bg-[#002b4e] hover:bg-[#001a3a] hover:scale-105 text-white px-6 py-3 sm:px-10 sm:py-5 rounded-2xl font-bold uppercase text-xs tracking-wider shadow-xl transition-all duration-150">Prehľad školení</button>
-                <button onClick={() => onNavigate('trainings_info', '/skolenia#pricing')} className="flex-1 bg-brand-orange hover:bg-orange-600 hover:scale-105 text-white px-6 py-3 sm:px-10 sm:py-5 rounded-2xl font-bold uppercase text-xs tracking-wider shadow-xl transition-all duration-150">Cenník</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="absolute bottom-[-2px] left-0 right-0 h-20 z-20 pointer-events-none">
-          <div className="absolute inset-0 bg-[#002b4e]" style={{ clipPath: 'polygon(0 100%, 100% 100%, 0 45%)' }}></div>
-        </div>
-      </section>
-
-      {/* Section 2: Why our platform? */}
-      <section className="bg-[#002b4e] relative overflow-hidden text-white pt-2 sm:pt-6 pb-28">
-        <div id="dark-particles-why" className="absolute inset-0 z-0"></div>
-        <div className="max-w-7xl mx-auto px-6 relative z-10 pt-6 sm:pt-10">
-          <div className="text-left">
-            <div className="max-w-4xl mb-10 sm:mb-14">
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter leading-tight">
-                <span className="block">Prečo si vybrať</span>
-                <span className="block text-brand-orange italic">Complyo?</span>
+          <section aria-labelledby="legislativa-title" className="py-9 sm:py-12">
+            <div className="mx-auto max-w-5xl text-center">
+              <p className="mb-2 flex items-center justify-center gap-3 text-[10px] font-bold uppercase tracking-[.27em] text-slate-600 sm:gap-5 sm:text-xs">
+                <span aria-hidden="true" className="h-px w-8 bg-brand-orange sm:w-16" />
+                Aktuálne legislatívne zmeny
+                <span aria-hidden="true" className="h-px w-8 bg-brand-orange sm:w-16" />
+              </p>
+              <h2 id="legislativa-title" className="text-3xl font-black leading-tight tracking-tight text-brand-navy sm:text-4xl lg:text-5xl">
+                Pripravte sa na dôležité <span className="text-brand-orange">legislatívne zmeny</span>
               </h2>
-              <p className="mt-5 text-base sm:text-lg text-white/55 leading-relaxed font-medium max-w-3xl">
-                Jedinečný spôsob, ako si zamestnávateľ môže splniť povinnosti podľa GDPR a zákona č. 18/2018 Z. z. jednoducho, preukázateľne a online.
+              <p className="mx-auto mt-3 max-w-4xl text-sm leading-relaxed text-slate-600 sm:text-base lg:text-lg">
+                Nový zákon o ochrane osobných údajov, povinná registrácia do goAML a ďalšie aktuálne zmeny prinášajú nové povinnosti pre mnohé firmy. Pomôžeme vám splniť ich efektívne a bez zbytočných rizík.
               </p>
             </div>
-
-            <div className="grid md:grid-cols-2 gap-x-12 lg:gap-x-20">
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
               {[
-                { title: "Prehľadné prostredie", description: "Správa GDPR povinností podnikateľa na jednom mieste.", icon: "/why-icons/prostredie.png" },
-                { title: "Certifikáty a história školení", description: "Doklady o absolvovaní máte vždy poruke pre prípad kontroly.", icon: "/why-icons/certifikaty.png" },
-                { title: "Automatické pripomienky", description: "Pomáhajú udržiavať vaše GDPR povinnosti vždy aktuálne.", icon: "/why-icons/pripomienky.png" },
-                { title: "Elektronické oboznamovanie", description: "Školenia, testy a smernice jednoducho a preukázateľne.", icon: "/why-icons/oboznamovanie.png" },
-                { title: "Aktuálne školenia", description: "Vždy podľa GDPR a zákona č. 18/2018 Z. z.", icon: "/why-icons/skolenia.png" },
-                { title: "Preukázateľné plnenie povinností", description: "Podľa článkov 13 a 14 nariadenia GDPR.", icon: "/why-icons/plnenie.png" }
-              ].map((item, i) => (
-                <div key={item.title} className={`group flex gap-4 py-5 border-b border-white/10 ${i < 4 ? '' : 'md:border-b-0'}`}>
-                  <div className="w-14 h-14 flex items-center justify-center shrink-0">
-                    <img src={item.icon} alt="" aria-hidden="true" className="w-16 h-16 max-w-none object-contain transition-transform duration-300 group-hover:scale-105" />
+                {
+                  label: 'OD 1. JANUÁRA 2027', title: 'Nový zákon o ochrane osobných údajov',
+                  text: 'Národná rada SR schválila nový zákon o ochrane osobných údajov, ktorý má v plnom rozsahu nahradiť zákon č. 18/2018 Z. z. Zistite, ako sa nová legislatíva dotkne vášho podnikania a s čím vám dokážeme pomôcť pri aktualizácii GDPR dokumentácie.',
+                  link: 'Zistiť viac o novom zákone', href: '/gdpr', view: 'gdpr', warm: false,
+                },
+                {
+                  label: 'NOVELA AML ZÁKONA', title: 'Povinná registrácia do goAML',
+                  text: 'Novela AML zákona priniesla povinnú registráciu do systému goAML, rozšírené požiadavky na starostlivosť o klienta a ďalšie povinnosti. Pomôžeme vám nastaviť AML procesy a vypracovať alebo aktualizovať AML dokumentáciu na mieru vášmu podnikaniu.',
+                  link: 'Zistiť viac o AML povinnostiach', href: '/aml', view: 'aml', warm: true,
+                },
+              ].map(({ label, title, text, link, href, view, warm }) => (
+                <article key={href} className={`relative grid items-center overflow-hidden rounded-[20px] border p-5 shadow-sm sm:grid-cols-[3fr_2fr] md:grid-cols-1 lg:grid-cols-[3fr_2fr] lg:py-6 lg:pl-8 lg:pr-3 ${warm ? 'border-orange-100 bg-gradient-to-br from-white to-[#fff2e1]' : 'border-blue-100 bg-gradient-to-br from-[#fafcfe] to-[#e9f2fc]'}`}>
+                  <div className="relative z-10 flex h-full flex-col items-start">
+                  <p className={`inline-flex items-center gap-2 rounded-full border bg-white/70 px-3 py-1.5 text-[0.6875rem] font-semibold leading-none tracking-[0.12em] ${warm ? 'border-orange-200 text-orange-800' : 'border-blue-200 text-brand-navy'}`}>
+                    <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${warm ? 'bg-brand-orange' : 'bg-[#356a9c]'}`} />
+                    {label}
+                  </p>
+                  <h3 className="mt-2 text-2xl font-black leading-[1.12] tracking-tight text-[#0d2944] xl:text-[1.75rem]">{title}</h3>
+                  <p className="mb-5 mt-3 text-sm leading-relaxed text-slate-600">{text}</p>
+                  <a
+                    href={href}
+                    onClick={event => {
+                      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                      event.preventDefault();
+                      onNavigate(view, href);
+                    }}
+                    className="group mt-auto inline-flex items-center gap-3 rounded-[18px] bg-[#fa8c00] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-orange-600"
+                  >
+                    {link}<ArrowRight size={17} className="shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </a>
                   </div>
-                  <div className="pt-0.5">
-                    <h3 className="text-base sm:text-lg font-bold text-white/90 group-hover:text-white transition-colors">{item.title}</h3>
-                    <p className="mt-1 text-sm sm:text-base text-white/45 leading-relaxed">{item.description}</p>
-                  </div>
-                </div>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none mx-auto mt-3 w-full max-w-[190px] bg-no-repeat [mask-image:radial-gradient(ellipse_at_center,black_52%,transparent_77%)] sm:mt-0 lg:max-w-none"
+                    style={{
+                      aspectRatio: warm ? '270 / 290' : '245 / 290',
+                      backgroundImage: "url('/legislativa-ilustracie.png')",
+                      backgroundSize: warm ? '563.7% auto' : '621.22% auto',
+                      backgroundPosition: warm ? '95.45% 85.9%' : '39.15% 85.9%',
+                    }}
+                  />
+                </article>
               ))}
             </div>
-
-            <div className="mt-12 sm:mt-16 relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.045] shadow-[0_20px_60px_rgba(0,0,0,0.14)]">
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-brand-orange/[0.08] pointer-events-none"></div>
-              <div className="relative grid lg:grid-cols-2">
-                <div className="p-6 sm:p-8 lg:p-10">
-                  <div className="flex items-start gap-4 sm:gap-5">
-                    <img src="/question-icon.png" alt="" aria-hidden="true" className="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0 drop-shadow-md" />
-                    <div>
-                      <p className="text-brand-orange text-xs font-black uppercase tracking-[0.16em]">Vedeli ste, že?</p>
-                      <p className="mt-3 text-sm sm:text-base text-white/65 leading-relaxed">
-                        Väčšina firiem nedokáže pri kontrole preukázať riadne preškolenie zamestnancov a splnenie informačných povinností.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="relative border-t border-white/10 lg:border-t-0 lg:border-l p-6 sm:p-8 lg:p-10">
-                  <div className="absolute left-0 top-1/2 hidden lg:block h-16 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-orange"></div>
-                  <div className="flex items-start gap-4 sm:gap-5">
-                    <img src="/solution-lightbulb.png" alt="" aria-hidden="true" className="w-14 h-14 sm:w-16 sm:h-16 object-contain shrink-0 drop-shadow-lg" />
-                    <div>
-                      <p className="text-brand-orange text-xs font-black uppercase tracking-[0.16em]">Riešenie Complyo</p>
-                      <h3 className="mt-2 text-xl sm:text-2xl font-black text-white">Majte všetko pod kontrolou</h3>
-                      <p className="mt-2 text-sm sm:text-base text-white/60 leading-relaxed">
-                        Efektívne a preukázateľné plnenie GDPR povinností na jednom mieste.
-                      </p>
-                      <button onClick={() => onNavigate('contact', '/kontakt')} className="mt-5 inline-flex items-center gap-2 text-brand-orange font-bold text-sm hover:text-white transition-colors">
-                        Získať riešenie <ArrowRight size={17} />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          </section>
+          <div aria-hidden="true" className="relative mb-12 mt-3 h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent lg:mb-16">
+            <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[1px] bg-brand-orange ring-4 ring-white" />
           </div>
-        </div>
-
-        <div className="absolute bottom-[-2px] left-0 right-0 h-20 z-20 pointer-events-none">
-          <div className="absolute inset-0 bg-[#f8fafc]" style={{ clipPath: 'polygon(0 100%, 100% 100%, 100% 45%)' }}></div>
+          <div className="mx-auto max-w-6xl text-center">
+            <p className="flex items-center justify-center gap-4 text-xs font-bold uppercase tracking-[.19em] text-slate-600 sm:text-sm">
+              <span aria-hidden="true" className="h-px w-10 bg-brand-orange sm:w-16" />
+              Naše služby
+              <span aria-hidden="true" className="h-px w-10 bg-brand-orange sm:w-16" />
+            </p>
+            <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight text-[#0a1930] sm:text-4xl lg:text-5xl">Vyberte si službu, <span className="text-brand-orange">ktorá vás zaujíma</span></h2>
+            <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">Komplexné riešenia v oblasti GDPR, AML, obchodných podmienok a školení zamestnancov.</p>
+          </div>
+          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-7 xl:gap-8">
+            {[
+              { illustrationX: 130, title: 'GDPR dokumentácia', text: 'Ochrana osobných údajov a dokumentácia na mieru podľa aktuálnej legislatívy.', link: 'GDPR služby', path: '/gdpr', view: 'gdpr' },
+              { illustrationX: 575, title: 'AML dokumentácia', text: 'Program vlastnej činnosti a nastavenie AML povinností vo vašej firme.', link: 'AML služby', path: '/aml', view: 'aml' },
+              { illustrationX: 1020, title: 'Obchodné podmienky', text: 'VOP a súvisiaca dokumentácia pre e-shopy podľa aktuálneho zákona.', link: 'Riešenia pre e-shopy', path: '/vop', view: 'vop' },
+              { illustrationX: 1460, title: 'Školenia zamestnancov', text: 'Online školenia, evidencia a certifikáty v platforme Complyo.', link: 'GDPR školenia', path: '/skolenia', view: 'trainings_info' },
+            ].map(({ illustrationX, title, text, link, path, view }, index) => (
+              <a key={path} href={path} onClick={event => {
+                if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                onNavigate(view, path);
+              }} className={`group relative isolate flex flex-col overflow-hidden rounded-[28px] border p-5 transition-shadow xl:p-7 ${index % 2 ? 'border-orange-100 bg-gradient-to-br from-[#fcf4e8] to-[#fdfaf6] shadow-[0_16px_32px_-18px_#d4ad86] hover:shadow-[0_20px_40px_-18px_#d4ad86]' : 'border-blue-100 bg-gradient-to-br from-[#ebf3fc] to-[#f7fafc] shadow-[0_16px_32px_-18px_#90a9cc] hover:shadow-[0_20px_40px_-18px_#90a9cc]'}`}>
+                <span aria-hidden="true" className={`pointer-events-none absolute -bottom-12 -right-10 -z-10 h-24 w-40 -rotate-[28deg] rounded-full ${index % 2 ? 'bg-orange-100/70' : 'bg-blue-100/70'}`} />
+                <div aria-hidden="true" className="mx-auto aspect-[33/20] w-full max-w-[330px] bg-no-repeat [mask-image:radial-gradient(ellipse_at_center,#000_52%,transparent_77%)]" style={{
+                  backgroundImage: "url('/sluzby-ilustracie.png')",
+                  backgroundSize: '581.82% auto',
+                  backgroundPosition: `${illustrationX / 15.9}% 46.04%`,
+                }} />
+                <h3 className="mt-3 text-xl font-black leading-tight tracking-tight text-[#0a1930] xl:text-[1.4rem]">{title}</h3>
+                <p className="mb-5 mt-2 text-sm leading-snug text-slate-600 xl:text-base">{text}</p>
+                <span className={`mt-auto inline-flex items-center gap-2 self-start rounded-full border bg-white/40 px-4 py-2 text-sm font-black text-[#0a1930] group-hover:bg-white ${index % 2 ? 'border-orange-400' : 'border-[#7e98bb]'}`}>{link}<ArrowRight size={17} className="shrink-0 text-brand-orange transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Section 3: GDPR Dokumentácia */}
-      <section id="gdpr" className="bg-[#f8fafc] relative overflow-hidden text-slate-900 pt-6 pb-28">
-        <div id="light-particles-gdpr" className="absolute inset-0 z-0"></div>
-        <div className="max-w-7xl mx-auto px-6 relative z-10 pt-10">
-          <div className="grid lg:grid-cols-2 gap-20 items-start">
-            <div className="space-y-12 text-left">
-              <div className="space-y-5 text-left">
-                <div className="flex items-center gap-3 mb-6">
-                <div className="w-1 h-8 bg-gradient-to-b from-brand-orange to-orange-400 rounded-full"></div>
-                <div className="flex-1">
-                  <span className="text-brand-orange font-medium text-sm uppercase tracking-wider block leading-tight">Ochrana osobných údajov</span>
-                </div>
-              </div>
-                <h2 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-black text-[#002b4e] leading-none tracking-tighter text-left">
-                  GDPR dokumentácia <br/>
-                  <span className="text-brand-orange">na mieru</span>
-                </h2>
-                <p className="text-base sm:text-xl text-slate-500 font-medium leading-relaxed text-left break-words [overflow-wrap:anywhere] hyphens-auto sm:hyphens-none">
-                   Očakávate precíznosť, individuálny prístup a „veci“ dotiahnuté do konca? V tom prípade sme možno práve my tá správna voľba. 
-                </p>
-              </div>
+      <section aria-labelledby="home-complyo-desktop-title" className="relative hidden w-full overflow-hidden bg-[#fbfcfd] [container-type:inline-size] lg:block">
+        <div className="relative aspect-[1920/819]">
+          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_54%_85%,#dcebf7,transparent_39%)]" />
+          <svg aria-hidden="true" viewBox="0 0 1920 819" className="pointer-events-none absolute inset-0 h-full w-full">
+            <defs>
+              <linearGradient id="complyo-panel-fill" x2="1" y2=".6">
+                <stop stopColor="#002746" /><stop offset=".65" stopColor="#073553" /><stop offset="1" stopColor="#244d68" />
+              </linearGradient>
+              <linearGradient id="complyo-corner-fill" x2=".7" y2="1">
+                <stop stopColor="#f8e6d3" stopOpacity=".6" /><stop offset="1" stopColor="#fff8ef" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path d="M1920 0H1892L1640 201C1714 188 1827 178 1920 181Z" fill="url(#complyo-corner-fill)" />
+            <path d="M1195 819C1324 730 1417 670 1535 686C1665 703 1780 789 1920 763V819Z" fill="#fff7ed" />
+            <path d="M0 75L810 91C871 92 915 143 911 207C907 269 859 334 834 413L747 625C729 665 704 689 658 695L0 746Z" fill="url(#complyo-panel-fill)" />
+            <path d="M0 626C37 670 81 713 119 735L0 746Z" fill="#99c0de" opacity=".08" />
+          </svg>
+          <div aria-hidden="true" className="absolute left-[42.5%] top-[21%] w-[18%] aspect-square rounded-full bg-gradient-to-br from-[#ffb358]/90 to-[#ff9016]/75" />
+          <div aria-hidden="true" className="absolute left-[55.5%] top-[15%] h-[15%] w-[10.6%] bg-[radial-gradient(circle,#d7dee6_20%,transparent_24%)] bg-[length:1.26cqw_1.38cqw] opacity-75 [mask-image:radial-gradient(ellipse_at_55%_55%,black_22%,rgba(0,0,0,.65)_48%,transparent_78%)]" />
+          <div aria-hidden="true" className="absolute left-[28%] top-[62%] h-[16%] w-[10%] bg-[radial-gradient(circle,#66839a_20%,transparent_24%)] bg-[length:1.3cqw_1.38cqw] opacity-40 [mask-image:radial-gradient(ellipse_at_55%_55%,black_24%,rgba(0,0,0,.65)_48%,transparent_79%)]" />
 
-              <div className="space-y-4 sm:space-y-6">
-                {[
-                  "Pravidelné aktualizácie pri legislatívnych zmenách",
-                  "Odborné poradenstvo a konzultácie",
-                  "Individuálny prístup a dokumenty tvorené na mieru",
-                  "Implementácia a zavedenie GDPR do praxe",
-                  "Ľudský a férový prístup je našou prioritou",
-                  "rýchle dodanie a rozumné ceny"
-                ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-3 sm:gap-4 group">
-                    <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-brand-orange/20 flex items-center justify-center text-brand-orange shrink-0">
-                      <CheckCircle2 size={12} className="sm:size-[14px]" />
-                    </div>
-                    <span className="font-bold text-[#002b4e] group-hover:text-brand-orange transition-colors text-left text-sm sm:text-base">{item}</span>
-                  </div>
-                ))}
-              </div>
+          <div className="absolute left-[6.6%] top-[20%] z-10 w-[27%] text-white">
+            <p className="border-l-[3px] border-brand-orange pl-[.8cqw] text-[1.05cqw] font-bold uppercase tracking-[.15em]">Naša platforma</p>
+            <h2 id="home-complyo-desktop-title" className="mt-[.75cqw] text-[4.15cqw] font-black italic leading-none tracking-tight text-brand-orange">Complyo</h2>
+            <p className="mt-[1.25cqw] text-[2.24cqw] font-black leading-[1.1] tracking-tight">Školenia a evidencia povinností bez zbytočnej administratívy.</p>
+            <p className="mt-[1.2cqw] text-[1.26cqw] leading-[1.42] text-[#c5d6e5]">Online platforma pre školenia a elektronické oboznamovanie zamestnancov.</p>
+            <button type="button" onClick={() => onNavigate('trainings_info', '/skolenia')} className="mt-[1.6cqw] inline-flex items-center gap-[.75cqw] rounded-[.85cqw] bg-brand-orange px-[1.4cqw] py-[.68cqw] text-[.98cqw] font-bold text-white hover:bg-orange-600">
+              Spoznať Complyo <ArrowRight className="h-[1.05cqw] w-[1.05cqw]" aria-hidden="true" />
+            </button>
+          </div>
 
-              <div className="pt-8 space-y-4">
-                <p className="text-slate-600 text-sm font-medium leading-relaxed">
-                  Zaujala vás naša ponuka GDPR služieb? Radi vám pripravíme detailnú cenovú ponuku na mieru.
-                </p>
-                <p className="text-slate-600 text-sm font-medium leading-relaxed">
-                  Napíšte nám a dohodnite si s nami nezáväznú konzultáciu za účelom vypracovania bezplatnej&nbsp; 
-                  <button 
-                    onClick={() => {
-                      onNavigate('gdpr', '/gdpr');
-                      setTimeout(() => {
-                        const formElement = document.getElementById('kontaktny-formular');
-                        if (formElement) {
-                          formElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        }
-                      }, 100);
-                    }} 
-                    className="text-brand-orange font-bold hover:text-brand-orange/80 transition-colors underline underline-offset-2"
-                  >
-                     cenovej ponuky
-                  </button>
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-8">
-              <div className="bg-[#002b4e] rounded-[3.5rem] p-10 md:p-14 text-white relative overflow-hidden shadow-2xl text-left">
-                <div className="relative z-10 space-y-10">
-                  <h3 className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-left">Naozaj ste v súlade s <span className="text-brand-orange">GDPR?</span></h3>
-                  <p className="text-white/50 font-medium italic text-left">Využite náš bezplatný online audit a uistite sa o aktuálnosti vašej dokumentácie.</p>
-                  
-                  <div className="space-y-4">
+          <img
+            src="/complyo-sekcia-predloha.png"
+            alt=""
+            width={1920}
+            height={819}
+            loading="lazy"
+            className="pointer-events-none absolute inset-0 z-[5] h-full w-full object-contain"
+            style={{ clipPath: 'polygon(29% 76.6%, 35.4% 74.9%, 38% 30%, 38.6% 28.7%, 66.6% 25.8%, 67.7% 26.4%, 67.7% 28.3%, 65.6% 78%, 64.9% 80.1%, 61.5% 82.4%, 55% 83%, 44% 82.4%, 32.5% 80.9%, 29% 79%)' }}
+          />
+          <div ref={complyoScreenRef} aria-hidden="true" className="pointer-events-none absolute left-[38.8541667%] top-[30.8913309%] z-10 aspect-[540/365] w-[28.125%] origin-top-left overflow-hidden rounded-[.25cqw] bg-[#edf2f7]">
+              <div className="absolute left-[8%] right-[8%] top-[12%] grid grid-cols-[26%_minmax(0,1fr)] items-start gap-[.65cqw] text-left text-[#102b44]">
+                <div className="rounded-[.55cqw] bg-white px-[.55cqw] pb-[.55cqw] pt-[.5cqw]">
+                  <div className="mb-[.8cqw] pr-[.2cqw] text-[1.02cqw] font-black italic tracking-tight text-brand-orange">Complyo</div>
+                  <ul className="space-y-[.36cqw] text-[.62cqw] font-semibold">
                     {[
-                      "Kontrola dokumentácie a procesov",
-                      "Identifikácia spracovateľských operácií",
-                      "Traffic-light report priorít",
-                      "Protokol s návrhmi riešení",
-                      "Nezáväzná cenová ponuka"
-                    ].map((txt, i) => (
-                      <div key={i} className="flex items-center gap-4 text-sm font-bold text-white/80 text-left">
-                        <div className="w-6 h-6 bg-brand-orange/20 rounded-lg flex items-center justify-center text-brand-orange shrink-0">✓</div>
-                        {txt}
+                      { label: 'Prehľad', Icon: Layout },
+                      { label: 'Školenia', Icon: GraduationCap },
+                      { label: 'Zamestnanci', Icon: Users },
+                      { label: 'Certifikáty', Icon: FileCheck2 },
+                      { label: 'Dokumenty', Icon: FileText },
+                    ].map(({ label, Icon }, index) => (
+                      <li key={label} className={`flex items-center gap-[.35cqw] rounded-[.25cqw] px-[.25cqw] py-[.22cqw] ${index === 0 ? 'bg-slate-100' : ''}`}>
+                        <Icon className={`h-[.72cqw] w-[.72cqw] shrink-0 ${index === 0 ? 'text-brand-orange' : ''}`} />
+                        {label}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="min-w-0 pt-[.6cqw]">
+                  <p className="text-[1cqw] font-black">Prehľad školení</p>
+                  <div className="mt-[.4cqw] grid grid-cols-2 gap-[.4cqw]">
+                    {[['Zamestnanci', '48'], ['Absolvované školenia', '92 %']].map(([label, value]) => (
+                      <div key={label} className="rounded-[.55cqw] bg-white p-[.55cqw]">
+                        <p className="text-[.57cqw] font-semibold">{label}</p><p className="text-[1.58cqw] font-black leading-tight text-emerald-600">{value}</p>
                       </div>
                     ))}
                   </div>
-
-                  <button onClick={() => {
-  onNavigate('gdpr', '/gdpr');
-  setTimeout(() => {
-    const formElement = document.getElementById('kontaktny-formular');
-    if (formElement) {
-      formElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  }, 100);
-}} className="w-full bg-brand-orange text-white py-6 rounded-2xl font-bold uppercase text-xs tracking-wider shadow-xl shadow-orange-500/20 hover:bg-white hover:text-[#002b4e] transition-all">VYŽIADAŤ AUDIT ZDARMA</button>
+                  <div className="mt-[.65cqw] space-y-[.65cqw] rounded-[.55cqw] bg-white p-[.65cqw]">
+                    {[
+                      { label: 'Manipulácia s osobnými údajmi', value: 92 },
+                      { label: 'Bezpečnosť osobných údajov', value: 78 },
+                      { label: 'Elektronické oboznamovanie', value: 70 },
+                    ].map(({ label, value }) => (
+                      <div key={label}>
+                        <div className="mb-[.16cqw] flex justify-between gap-[.3cqw] text-[.65cqw] font-black"><span>{label}</span><span>{value} %</span></div>
+                        <div className="h-[.48cqw] overflow-hidden rounded-full bg-[#eaf0f5]"><div className="h-full rounded-full bg-gradient-to-r from-[#ff8c00] to-[#ffab53]" style={{ width: `${value}%` }} /></div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
-
-              {/* Vedeli ste, že Card */}
-              <div 
-                 className="group relative bg-brand-orange/5 border border-brand-orange/20 rounded-[2.5rem] p-6 md:p-10 overflow-hidden shadow-sm hover:shadow-lg transition-all cursor-pointer"
-                 onClick={() => setShowVedeliSteModal(true)}
-              >
-                 <div className="absolute -top-10 -right-10 w-40 h-40 bg-brand-orange/10 rounded-full blur-3xl group-hover:bg-brand-orange/20 transition-colors"></div>
-                 <div className="relative z-10 space-y-4">
-                    <div className="flex items-center gap-3">
-                       <img src="/question-icon.png" alt="" aria-hidden="true" className="w-10 h-10 object-contain drop-shadow-md" />
-                       <span className="text-brand-orange font-black text-sm uppercase">Vedeli ste, že?</span>
-                    </div>
-                    <p className="text-slate-500 text-sm leading-relaxed font-medium">
-                       Každý prevádzkovateľ je podľa zákona č. 18/2018 Z. z. povinný aspoň raz ročne vykonať internú kontrolu spracúvania osobných údajov na každom organizačnom úseku a vyhotoviť o tom protokol o bezpečnosti? Táto kontrolná činnosť nie je len formalita – 
-                       predstavuje základný zmysel celej dokumentácie. Ak sa nevykonáva, dokumentácia neplní svoj primárny účel a to preukázať 
-                       <span> zákonné spracúvanie osobných údajov.</span>
-                    </p>
-                    <div className="flex items-center gap-2 text-brand-orange text-sm font-medium">
-                       <span className="underline decoration-brand-orange/30 underline-offset-4">Kliknite pre viac informácií</span>
-                       <ChevronRight size={16} />
-                    </div>
-                 </div>
-              </div>
-            </div>
           </div>
-        </div>
 
-        <div className="absolute bottom-[-2px] left-0 right-0 h-20 z-20 pointer-events-none">
-          <div className="absolute inset-0 bg-[#002b4e]" style={{ clipPath: 'polygon(0 100%, 100% 100%, 0 45%)' }}></div>
+          <ul className="absolute left-[70.8%] right-[2.7%] top-[21.4%] z-10">
+            {[
+              { Icon: GraduationCap, title: 'Online školenia', text: 'Dostupné kedykoľvek a odkiaľkoľvek.' },
+              { Icon: Bell, title: 'Automatické pripomienky', text: 'Prehľad termínov na jednom mieste.' },
+              { Icon: FileCheck2, title: 'Certifikáty a evidencia', text: 'Doklady o absolvovaní vždy poruke.' },
+              { Icon: Users, title: 'Správa zamestnancov', text: 'Školenia celého tímu v jednom systéme.' },
+            ].map(({ Icon, title, text }) => (
+              <li key={title} className="relative flex min-h-[6.35cqw] items-start gap-[2.1cqw] pt-[1cqw] first:min-h-[5.45cqw] first:pt-0 not-first:before:absolute not-first:before:left-[6.5cqw] not-first:before:right-0 not-first:before:top-0 not-first:before:h-px not-first:before:bg-slate-200/90">
+                <span className="grid h-[4cqw] w-[4cqw] shrink-0 place-items-center rounded-[1.1cqw] bg-[#fff8f1] text-brand-orange shadow-[0_.6cqw_1.4cqw_-0.65cqw_#92abc4]"><Icon className="h-[2.3cqw] w-[2.3cqw]" strokeWidth={2.2} aria-hidden="true" /></span>
+                <div className="pt-[.35cqw]"><h3 className="text-[1.27cqw] font-black leading-tight tracking-tight text-brand-navy">{title}</h3><p className="mt-[.24cqw] text-[1cqw] leading-snug text-slate-600">{text}</p></div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* Section 4: VOP 108/2024 */}
-      <section id="vop" className="bg-[#002b4e] relative overflow-hidden text-white pt-6 pb-28">
-        <div id="dark-particles-vop" className="absolute inset-0 z-0"></div>
-        <div className="max-w-7xl mx-auto px-6 relative z-10 pt-10">
-          <div className="grid lg:grid-cols-2 gap-10 sm:gap-14 lg:gap-20 items-center">
-            <div className="space-y-10 order-2 lg:order-2 text-left">
-              <div className="text-center mb-8">
-                <h3 className="text-xl sm:text-3xl font-bold text-white mb-2">
-                  Čo od nás dostanete?
-                </h3>
-                <div className="w-20 h-1 bg-brand-orange mx-auto rounded-full"></div>
+      <section aria-labelledby="home-complyo-title" className="relative overflow-hidden bg-[#002b4e] px-6 py-10 text-white sm:py-12 lg:hidden">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_55%_80%,#125679,transparent_70%)]" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-7 lg:grid-cols-[1fr_1.4fr_1fr]">
+          <div>
+            <p className="border-l-2 border-brand-orange pl-3 text-xs font-bold uppercase tracking-widest text-orange-300">Naša platforma</p>
+            <h2 id="home-complyo-title" className="mt-2 text-4xl font-black italic tracking-tight text-brand-orange">Complyo</h2>
+            <p className="mt-2 text-xl font-black leading-snug">Školenia a evidencia povinností bez zbytočnej administratívy.</p>
+            <p className="mt-3 text-sm leading-relaxed text-white/80">Online platforma pre školenia a elektronické oboznamovanie zamestnancov.</p>
+            <button type="button" onClick={() => onNavigate('trainings_info', '/skolenia')} className="mt-5 rounded-xl bg-brand-orange px-5 py-3 text-sm font-bold text-white hover:bg-orange-600">Spoznať Complyo</button>
+          </div>
+          <div className="relative mx-auto w-full max-w-xl rounded-2xl">
+            <div className="mx-auto w-[94%] rounded-t-2xl border-4 border-slate-400 bg-slate-900 p-1.5 shadow-2xl">
+              <img src="/complyo-platform-preview.webp" alt="Náhľad platformy Complyo" loading="lazy" className="block h-auto w-full rounded-md" />
+            </div>
+            <div aria-hidden="true" className="h-2.5 rounded-b-[50%] bg-gradient-to-b from-slate-300 via-slate-100 to-slate-500" />
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            {[
+              { Icon: GraduationCap, title: 'Online školenia', text: 'Dostupné odkiaľkoľvek.' },
+              { Icon: Clock, title: 'Automatické pripomienky', text: 'Prehľad termínov na jednom mieste.' },
+              { Icon: FileCheck2, title: 'Certifikáty a evidencia', text: 'Doklady o absolvovaní vždy poruke.' },
+              { Icon: Users, title: 'Správa zamestnancov', text: 'Školenia celého tímu v jednom systéme.' },
+            ].map(({ Icon, title, text }) => (
+              <li key={title} className="flex items-center gap-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-brand-orange"><Icon size={21} aria-hidden="true" /></span>
+                <div><h3 className="text-sm font-bold">{title}</h3><p className="text-xs leading-relaxed text-white/75">{text}</p></div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="home-trust-title" className="relative overflow-hidden bg-white px-6 pb-12 pt-10 sm:pt-14">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_100%_40%,#fff5e8,transparent_27%),radial-gradient(ellipse_at_8%_100%,#e8f4ff,transparent_32%)]" />
+        <div className="relative mx-auto max-w-7xl">
+          <div className="grid items-start gap-8 lg:grid-cols-[1fr_2fr] lg:gap-10">
+            <div>
+              <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[.19em] text-slate-600 sm:gap-4 sm:text-sm">
+                <span aria-hidden="true" className="h-px w-6 shrink-0 bg-brand-orange xl:w-10" />
+                Prečo LORD’S BENISON?
+                <span aria-hidden="true" className="h-px w-6 shrink-0 bg-brand-orange xl:w-10" />
+              </p>
+              <h2 id="home-trust-title" className="mt-5 text-3xl font-black leading-[1.08] tracking-tight text-brand-navy sm:text-4xl">Kompletný súlad s legislatívou <em className="block text-brand-orange">bez zbytočných rizík</em></h2>
+              <p className="mt-5 max-w-md leading-relaxed text-slate-600">Získajte istotu, že vaše podnikanie spĺňa aktuálne požiadavky v oblastiach GDPR, AML a e-commerce. Postaráme sa o dokumentáciu, procesy aj praktickú implementáciu.</p>
+            </div>
+            <div className="lg:pt-5">
+              <div className="grid gap-4 sm:grid-cols-3 sm:divide-x sm:divide-slate-200">
+                <div className="flex items-center gap-3"><Users size={34} className="shrink-0 text-brand-orange" aria-hidden="true" /><div><strong className="block text-2xl font-black text-brand-orange lg:text-3xl">5 000+</strong><span className="text-slate-600">klientov</span></div></div>
+                <div className="flex items-center gap-3 sm:pl-4"><Trophy size={34} className="shrink-0 text-brand-orange" aria-hidden="true" /><div><strong className="block text-2xl font-black text-brand-orange lg:text-3xl">10+ rokov</strong><span className="text-slate-600">praxe</span></div></div>
+                <a href="https://www.google.com/search?q=LORD%27S+BENISON+s.r.o.+Reviews" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 font-bold text-brand-navy hover:underline sm:pl-4">
+                  <img src="/google_icons.webp" alt="" className="h-9 w-9 shrink-0 object-contain" />
+                  <span>Google recenzie <strong className="flex items-center gap-1 text-lg text-orange-700">5 / 5 <Star size={18} fill="currentColor" className="text-brand-orange" aria-hidden="true" /></strong></span>
+                </a>
               </div>
-              <div className="grid gap-4 sm:gap-6">
+              <ul className="mt-7 grid gap-5 border-t border-slate-200 pt-6 sm:grid-cols-3">
                 {[
-                  { t: "Obchodné podmienky & Reklamačný poriadok", d: "Podľa nového zákona č. 108/2024 Z. z. od 1.7.2024." },
-                  { t: "Individuálny a hlavne ľudský prístup", d: "Náš prístup je jedinečný tak, ako každý náš klient." },
-                  { t: "Všetky formuláre a súčasti VOP", d: "Všetky dôležité informačné povinnosti a formuláre v cene." },
-                  { t: "Dodanie do 7 pracovných dní", d: "Rýchle a precízne spracovanie dokumentov." },
-                  { t: "Platba až po kompletnom dodaní", d: "Dôvera na oboch stranách - platíte až po odovzdaní diela." }
-                ].map((item, i) => (
-                  <div key={i} className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.02] px-4 py-4 text-left transition-all hover:border-brand-orange/30 hover:bg-white/[0.04] sm:px-5 sm:py-5">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-brand-orange/20 bg-brand-orange/[0.06] text-[10px] font-black tracking-wider text-brand-orange">
-                      {String(i + 1).padStart(2, '0')}
-                    </div>
-                    <div className="text-left">
-                      <h4 className="text-sm font-bold leading-snug text-left sm:text-base">{item.t}</h4>
-                      <p className="mt-1 text-xs font-medium leading-relaxed text-white/40 text-left break-words [overflow-wrap:anywhere] hyphens-auto sm:hyphens-none sm:text-[13px]">{item.d}</p>
-                    </div>
-                  </div>
+                  { Icon: Target, title: 'Riešenia na mieru', text: 'Prispôsobené vašej firme a odvetviu.' },
+                  { Icon: RefreshCw, title: 'Aktualizácia a podpora', text: 'Sledujeme zmeny legislatívy a držíme vás v súlade.' },
+                  { Icon: Handshake, title: 'Ľudský a férový prístup', text: 'Odbornosť, zrozumiteľnosť a dlhodobá spolupráca.' },
+                ].map(({ Icon, title, text }) => (
+                  <li key={title}>
+                    <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#edf4f9] text-brand-orange"><Icon size={28} aria-hidden="true" /></span>
+                    <h3 className="mt-3 text-lg font-black leading-tight text-brand-navy">{title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">{text}</p>
+                  </li>
                 ))}
-              </div>
-
-              <DidYouKnowCard onClick={() => onNavigate('vop', '/vop')} showMoreInfo={false}>
-                Zákon ukladá presné znenie objednávkového tlačidla a prináša nové informačné povinnosti. Neriskujte pokuty od SOI kopírovaním cudzích VOP!
-              </DidYouKnowCard>
+              </ul>
             </div>
-
-            <div className="space-y-8 order-1 lg:order-1 text-left">
-              <div className="space-y-5 text-left">
-                <div className="flex items-center gap-3 mb-6">
-                <div className="w-1 h-8 bg-gradient-to-b from-brand-orange to-orange-400 rounded-full"></div>
-                <div className="flex-1">
-                  <span className="text-brand-orange font-medium text-sm uppercase tracking-wider block leading-tight">Obchodné podmienky pre e-shop</span>
-                </div>
-              </div>
-                <h2 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-black leading-[1.05] tracking-tighter text-left">
-                  Nové VOP podľa <br/>
-                  <span className="text-brand-orange text-left">zák. 108/2024 Z.z.</span>
-                </h2>
-                <p className="text-base sm:text-xl text-white/50 font-medium leading-relaxed text-left break-words [overflow-wrap:anywhere] hyphens-auto sm:hyphens-none">
-                  Postrehli ste úpravu spojenú s novým zákonom o ochrane spotrebiteľa? Od 1.7.2024 už neplatia niektoré známe predpisy, významnú novelu získal aj Občiansky zákonník.
-                </p>
-              </div>
-
-              <div className="bg-white/5 p-10 md:p-12 rounded-[3.5rem] border border-white/10 relative overflow-hidden group shadow-2xl text-left">
-                  <h3 className="text-2xl font-black mb-4 text-left">
-                    Skontrolujeme vám Web bezplatne
-                    
-                  </h3>
-                  <p className="text-white/50 font-medium mb-6 text-sm text-left">
-                    Nie ste si istý, či Váš web alebo e-shop spĺňa všetky byrokratické povinnosti? Radi sa na to pozrieme! Výsledky dostanete do 48 hodín, je to bezplatné a nezáväzne.
-                  </p>
-                  
-                  <div className="space-y-3 mb-8 text-left">
-                    <div className="flex items-center gap-3 text-white/70 font-medium text-sm">
-                      <Globe size={18} className="text-brand-orange" />
-                      <span>všetko spolu vybavíme online</span>
-                    </div>
-                    <div className="flex items-center gap-3 text-white/70 font-medium text-sm">
-                      <Coffee size={18} className="text-brand-orange" />
-                      <span>...alebo dáme kávu?</span>
-                    </div>
-                  </div>
-                  
-                  <div className="space-y-4 mb-10 text-left border-t border-white/10 pt-6">
-                    <div className="flex items-center gap-4 text-white/70 font-bold tracking-tight text-left"><Phone size={18} className="text-brand-orange" /> +421 948 225 713</div>
-                    <div className="flex items-center gap-4 text-white/70 font-bold tracking-tight text-left"><Mail size={18} className="text-brand-orange" /> sluzby@lordsbenison.eu</div>
-                  </div>
-                  
-                  <button onClick={() => onNavigate('vop', '/vop')} className="w-full bg-brand-orange text-white py-6 rounded-2xl font-bold uppercase text-xs tracking-wider hover:scale-[1.02] transition-all">Cenová ponuka VOP</button>
-              </div>
-
+          </div>
+          <div className="consultation-banner mt-16 lg:mt-[72px]">
+            <svg aria-hidden="true" className="consultation-banner__waves" viewBox="0 0 1280 112" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="consultation-wave" x2="1" y2=".25" gradientUnits="objectBoundingBox">
+                  <stop stopColor="#477a9a" stopOpacity="0" />
+                  <stop offset=".76" stopColor="#477a9a" stopOpacity=".17" />
+                  <stop offset="1" stopColor="#6597b6" stopOpacity=".08" />
+                </linearGradient>
+              </defs>
+              <path fill="url(#consultation-wave)" d="M302 112C486 119 568 76 717 58c172-22 250 26 370 10 92-12 138-52 193-48v92Z" />
+              <path fill="url(#consultation-wave)" opacity=".75" d="M552 112c152-5 212-51 339-42 130 10 177 44 281 17 42-11 77-29 108-38v63Z" />
+              <g fill="#b3d5eb" opacity=".23">
+                <circle cx="1053" cy="27" r="1" />
+                <circle cx="1090" cy="40" r=".7" />
+                <circle cx="1195" cy="22" r="1" />
+                <circle cx="1229" cy="39" r=".8" />
+                <circle cx="1248" cy="64" r="1.1" />
+              </g>
+            </svg>
+            <span className="consultation-banner__icon" aria-hidden="true">
+              <Headset size={31} strokeWidth={1.7} />
+            </span>
+            <div className="consultation-banner__copy">
+              <h3>Neviete, ktoré povinnosti sa vás týkajú?</h3>
+              <p>Spoločne to prejdeme a pripravíme pre vás ten správny postup.</p>
             </div>
+            <button type="button" onClick={() => onNavigate('contact', '/kontakt')} className="consultation-banner__button">
+              Dohodnúť konzultáciu <ArrowRight size={19} aria-hidden="true" />
+            </button>
+            <svg aria-hidden="true" className="consultation-banner__art" viewBox="1693 200 278 263">
+              <defs>
+                <clipPath id="consultation-checklist-clip">
+                  <path d="M1746 218c3-10 14-18 25-16l153 23c13 3 23 16 21 32l-18 63c10 9 23 14 35 17 8 2 9 8 7 17l-7 32c-7 34-39 64-67 74-11 4-21 1-28-9l-154-24c-7-1-10-6-11-11-7-5-9-12-6-22Z" />
+                </clipPath>
+              </defs>
+              <image href="/konzultacia-checklist.png" width="2172" height="724" clipPath="url(#consultation-checklist-clip)" />
+            </svg>
           </div>
         </div>
       </section>
 
       {/* Testimonials Carousel */}
-      <section className="bg-white py-16 relative overflow-hidden text-left -mt-2 sm:-mt-10">
+      <section className="relative overflow-hidden bg-white pb-12 pt-6 text-left sm:pb-16 sm:pt-8">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-20 space-y-4">
-             <div className="flex items-center gap-3 mb-6 justify-center">
-                <div className="w-1 h-8 bg-gradient-to-b from-brand-orange to-orange-400 rounded-full"></div>
-                <div className="flex-1 max-w-fit">
-                  <span className="text-brand-orange font-medium text-sm uppercase tracking-wider block leading-tight">Referencie</span>
-                </div>
-              </div>
-             <h2 className="text-4xl md:text-5xl font-black text-brand-navy tracking-tighter">Dôvera našich klientov</h2>
-             <div className="w-48 h-0.5 bg-gradient-to-r from-transparent via-brand-orange/60 to-transparent rounded-full mx-auto"></div>
+          <div className="mb-7 text-center sm:mb-9">
+            <p className="flex items-center justify-center gap-4 text-xs font-bold uppercase tracking-[.19em] text-slate-600 sm:text-sm">
+              <span aria-hidden="true" className="h-px w-10 bg-brand-orange sm:w-16" />
+              Referencie
+              <span aria-hidden="true" className="h-px w-10 bg-brand-orange sm:w-16" />
+            </p>
+            <h2 className="mt-2 text-3xl font-black leading-tight tracking-tight text-brand-navy sm:text-4xl">Dôvera našich klientov</h2>
           </div>
           
           {/* Carousel Container */}
@@ -1462,61 +1380,9 @@ export const LandingPage: React.FC<{
         </div>
       </section>
 
-      {/* Footer concept: documentation, clarity and compliance */}
-      <footer id="footer-info" className="relative overflow-hidden bg-[#071326] text-white border-t border-white/5">
-        {/* Quiet editorial line-art: documents, clauses and verified steps. */}
-        <svg className="absolute inset-0 hidden h-full w-full pointer-events-none sm:block" viewBox="0 0 1600 560" preserveAspectRatio="none" aria-hidden="true">
-          <g fill="none" stroke="#6b88ae" strokeWidth="1.2" opacity=".13">
-            <path d="M0 112h310M0 292h220M1280 92h320M1370 310h230" />
-            <path d="M92 42v455M1510 54v420" strokeDasharray="3 13" />
-            <circle cx="92" cy="112" r="4" fill="#f7941d" stroke="none" opacity=".7" />
-            <circle cx="1510" cy="310" r="4" fill="#f7941d" stroke="none" opacity=".7" />
-          </g>
+      <LatestArticles />
 
-          {/* GDPR records — left edge */}
-          <g transform="translate(-28 155) rotate(-4 130 150)" fill="none" stroke="#7895ba" strokeWidth="1.4" opacity=".16">
-            <rect x="38" y="20" width="184" height="244" rx="9" />
-            <path d="M177 20v48h45M72 102h111M72 130h82M72 158h98M72 204h68" />
-            <circle cx="57" cy="102" r="5" /><circle cx="57" cy="130" r="5" /><circle cx="57" cy="158" r="5" />
-            <path d="m53 102 3 3 6-7m-9 32 3 3 6-7m-9 32 3 3 6-7" stroke="#f7941d" />
-          </g>
-
-          {/* VOP / AML documentation — right edge */}
-          <g transform="translate(1378 128) rotate(5 100 160)" fill="none" stroke="#7895ba" strokeWidth="1.4" opacity=".16">
-            <path d="M24 12h155l43 43v245H24zM179 12v43h43" />
-            <path d="M61 100h121M61 131h91M61 162h121M61 193h106" />
-            <path d="M63 245c29-29 52 27 80-3 17-18 31-6 46 4" stroke="#f7941d" opacity=".85" />
-            <path d="M61 265h128" />
-          </g>
-
-          {/* Compliance blueprint: structured process lines instead of decorative waves. */}
-          <g fill="none" stroke="#7895ba" strokeWidth="1.15" opacity=".16">
-            <path d="M0 466h116l34-28h158l28 22h118" />
-            <path d="M1145 462h112l30-26h165l31 24h117" />
-            <path d="M0 486h365M1236 486h364" strokeDasharray="5 12" />
-            <path d="M245 438v-28h48M1355 436v-30h-49" />
-          </g>
-          <g fill="#f7941d" opacity=".5">
-            <circle cx="150" cy="438" r="3" /><circle cx="336" cy="460" r="3" />
-            <circle cx="1287" cy="436" r="3" /><circle cx="1483" cy="460" r="3" />
-          </g>
-
-          {/* Faint review marks and a contractual signature detail. */}
-          <g transform="translate(1040 350)" fill="none" stroke="#7895ba" strokeWidth="1.2" opacity=".12">
-            <path d="M0 0h118v66H0zM14 17h68M14 31h91M14 45h48" />
-            <path d="M137 15h76M137 31h58M137 47h84" />
-            <circle cx="228" cy="31" r="19" />
-            <path d="m218 31 7 7 14-17" stroke="#f7941d" opacity=".75" />
-          </g>
-          <g transform="translate(470 427)" fill="none" stroke="#7895ba" strokeWidth="1.05" opacity=".11">
-            <path d="M0 24h120M16 7c18-20 26 30 50 3 14-15 27 8 44-7" stroke="#f7941d" opacity=".7" />
-            <path d="M143 0v31M154 0v31M165 0v31" />
-          </g>
-          <g fill="#7895ba" opacity=".27">
-            {[[302,76],[328,76],[354,76],[380,76],[302,96],[328,96],[354,96],[380,96],[1218,78],[1244,78],[1270,78],[1296,78],[1218,98],[1244,98],[1270,98],[1296,98]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r="2.3" />)}
-          </g>
-        </svg>
-
+      <footer id="footer-info" className="landing-footer relative isolate overflow-hidden border-t border-white/5 text-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-14 sm:pt-16 lg:pt-20 pb-28 sm:pb-8 relative z-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.35fr_.9fr_1fr_1fr] gap-10 lg:gap-14 pb-14">
             <div className="flex flex-col items-center text-center">
@@ -1587,66 +1453,6 @@ export const LandingPage: React.FC<{
         </div>
       </footer>
 
-      {/* Vedeli ste, že? Modal */}
-      {showVedeliSteModal && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
-          <div 
-            className="absolute inset-0 bg-black/70 backdrop-blur-md md:bg-black/60 md:backdrop-blur-sm"
-            onClick={() => setShowVedeliSteModal(false)}
-          ></div>
-          <div className="relative bg-white rounded-[1.5rem] md:rounded-[2rem] max-w-2xl w-[calc(100%-2rem)] md:w-full max-h-[95vh] md:max-h-[90vh] overflow-y-auto shadow-2xl md:mx-4">
-            <div className="sticky top-0 bg-white border-b border-slate-100 p-4 md:p-6 rounded-t-[1.5rem] md:rounded-t-[2rem]">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <img src="/question-icon.png" alt="" aria-hidden="true" className="w-10 h-10 object-contain drop-shadow-md" />
-                  <h3 className="text-lg md:text-xl font-black text-brand-navy">Vedeli ste, že?</h3>
-                </div>
-                <button 
-                  onClick={() => setShowVedeliSteModal(false)}
-                  className="w-10 h-10 md:w-8 md:h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition-colors"
-                >
-                  <X size={18} className="md:size-16 text-slate-600" />
-                </button>
-              </div>
-            </div>
-            
-            <div className="p-4 md:p-6 space-y-4">
-              <div className="space-y-4 text-slate-600 leading-relaxed text-sm md:text-base">
-                <p>
-                  <strong>Prevádzkovateľ je povinný</strong> zabezpečiť, aby spracúvanie osobných údajov prebiehalo v súlade s Nariadením GDPR a zákonom č. 18/2018 Z. z. Zároveň musí vedieť tento súlad preukázať (zásada zodpovednosti).
-                </p>
-                <p>
-                  Z tohto dôvodu vykonáva primeranú kontrolnú činnosť zameranú na overenie, či prijaté technické a organizačné opatrenia fungujú v praxi a či spracúvanie osobných údajov prebieha zákonným spôsobom.
-                </p>
-                <p>
-                  Frekvencia a rozsah kontrol sa neurčujú pevne zákonom, ale závisia najmä od rizikovosti spracúvania, typu spracúvaných údajov a prostredia prevádzkovateľa. O vykonaných kontrolách sa vedie primeraná evidencia, ktorá slúži na preukázanie súladu a prijímanie nápravných opatrení.
-                </p>
-                <p>
-                  <strong>Kontrolná činnosť preto nie je len formalitou, ale dôležitým nástrojom na zabezpečenie reálnej ochrany osobných údajov.</strong>
-                </p>
-              </div>
-              
-              <div className="pt-6 flex flex-col gap-3 md:flex-row md:gap-3">
-                <button 
-                  onClick={() => {
-                    setShowVedeliSteModal(false);
-                    scrollToForm();
-                  }}
-                  className="w-full bg-brand-orange text-white px-6 py-4 md:py-3 rounded-2xl font-bold uppercase text-sm md:text-sm tracking-wider shadow-lg shadow-orange-500/20 hover:scale-[1.02] transition-all active:scale-95 text-center"
-                >
-                  Vyžiadať konzultáciu
-                </button>
-                <button 
-                  onClick={() => setShowVedeliSteModal(false)}
-                  className="w-full bg-slate-100 text-brand-navy px-6 py-4 md:py-3 rounded-2xl font-bold uppercase text-sm md:text-sm tracking-wider hover:bg-slate-200 transition-all text-center"
-                >
-                  Zavrieť
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
       <CookieConsent showReopenButton />
     </div>

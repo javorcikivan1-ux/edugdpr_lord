@@ -1,3 +1,4 @@
+import { ServiceMenuLabel } from '../common/ServiceMenuLabel';
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   ShieldCheck, 
@@ -5,14 +6,20 @@ import {
   Mail, 
   ChevronRight, 
   CheckCircle2, 
-  FileText, 
+  FileText,
+  Headset,
+  Info,
+  Layers,
+  ClipboardList,
+  Gavel,
+  Store,
   ArrowLeft, 
   Send, 
   LogIn, 
   ChevronDown, 
   X, 
   Menu, 
-  Zap, 
+  Monitor,
   AlertCircle, 
   Search,
   RefreshCw,
@@ -94,8 +101,13 @@ const SlidingHeader: React.FC = () => {
   }, []);
 
   return (
-    <div className="overflow-hidden py-6 flex justify-center w-full">
+    <div className="w-full space-y-3 overflow-hidden py-6">
       <style>{`@keyframes vopPulse { 0%, 100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(1.06); filter: brightness(1.05); } }`}</style>
+      <p className="flex items-center justify-center gap-3 text-center text-xs font-bold uppercase tracking-[.19em] text-slate-600 sm:gap-4 sm:text-sm">
+        <span aria-hidden="true" className="h-px w-8 shrink-0 bg-brand-orange sm:w-16" />
+        Ako prebieha spolupráca
+        <span aria-hidden="true" className="h-px w-8 shrink-0 bg-brand-orange sm:w-16" />
+      </p>
       <h2 
         ref={headerRef}
         className="text-3xl md:text-5xl font-extrabold font-sans text-[#002b4e] tracking-tighter text-center"
@@ -290,7 +302,7 @@ export const VOPView: React.FC<{
                       <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 p-4 min-w-[240px] flex flex-col gap-1 overflow-hidden">
                         {link.items?.map(item => (
                           <a key={item.name} href={item.href || '#'} onClick={(e) => { if(item.action) { e.preventDefault(); item.action(); } }} className={NAV_CSS_CLASSES.DROPDOWN_ITEM} style={{ fontFamily: NAV_FONT_FAMILY }}>
-                            {item.name}
+                            <ServiceMenuLabel item={item} />
                           </a>
                         ))}
                       </div>
@@ -336,7 +348,7 @@ export const VOPView: React.FC<{
                             }} 
                             className="block w-full text-left px-3 py-2 text-white/80 hover:text-white hover:bg-white/10 rounded-xl transition-all cursor-pointer text-sm"
                           >
-                            {item.name}
+                            <ServiceMenuLabel item={item} />
                           </a>
                         ))}
                       </div>
@@ -426,7 +438,7 @@ export const VOPView: React.FC<{
                   { icon: ShoppingCart, title: 'Praktické zavedenie', text: 'Pomôžeme vám podmienky správne nasadiť priamo do e-shopu.' },
                   { icon: ShieldCheck, title: 'Aktuálna legislatíva', text: 'Sledujeme zmeny, aby bol Váš e-shop vždy v súlade s legislatívou SR.' },
                   { icon: ShieldAlert, title: 'Minimalizácia rizík', text: 'Predídete chybným ustanoveniam, podnetom a zbytočným sankciám.' },
-                  { icon: Clock, title: 'Rýchle dodanie', text: 'Kompletné podklady pripravíme spravidla do 5 pracovných dní.' },
+                  { icon: Clock, title: 'Rýchle dodanie', text: 'Kompletné podklady pripravíme spravidla do 7 dní.' },
                   { icon: Search, title: 'Kontrola e-shopu', text: 'Komplexne preveríme, či váš web spĺňa informačné a zákonné povinnosti.' }
                 ].map(({ icon: Icon, title, text }) => (
                   <div key={title} className="min-h-[175px] rounded-xl border border-white/20 bg-[#073a5d]/20 p-4 shadow-[0_14px_38px_rgba(0,0,0,.08)] transition-transform duration-300 hover:-translate-y-1">
@@ -449,117 +461,100 @@ export const VOPView: React.FC<{
       </div>
 
       {/* 2. PROCES - Centrovaný nadpis s animáciou */}
-      <section className="bg-white pt-12 pb-8 relative">
-        <div className="max-w-7xl mx-auto px-10 relative z-10">
-          <div className="mb-12">
-            <SlidingHeader />
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { n: "1", t: "Analýza e‑shopu", d: "Identifikujeme špecifiká vášho predaja a stanovíme nutný rozsah dokumentácie.", i: <Search /> },
-              { n: "2", t: "Vypracovanie VOP", d: "Do 5 pracovných dní pripravíme podklady vrátane všetkých formulárov.", i: <FileSignature /> },
-              { n: "3", t: "Implementácia", d: "Koncept spoločne doladíme a pripravíme na zverejnenie na váš web.", i: <ShoppingCart /> },
-              { n: "4", t: "Platba po dodaní", d: "U nás platíte až po úplnom dodaní diela a vašej 100% spokojnosti.", i: <HandCoins /> }
-            ].map((step, i) => (
-              <div key={i} className="bg-slate-50 border border-slate-100 p-10 rounded-[2.5rem] hover:bg-white hover:shadow-xl transition-all text-left relative group overflow-hidden">
-                <div className="text-7xl font-black text-slate-100 absolute top-2 right-4 group-hover:text-brand-orange/10 transition-colors pointer-events-none">{step.n}</div>
-                <div className="w-12 h-12 bg-brand-orange/10 rounded-xl flex items-center justify-center text-brand-orange mb-6 group-hover:bg-brand-orange group-hover:text-white transition-all">{step.i}</div>
-                <h4 className="text-lg font-bold text-brand-navy mb-3">{step.t}</h4>
-                <p className="text-slate-400 text-sm leading-relaxed">{step.d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. CO DOSTANETE */}
-      <section className="bg-slate-50 relative pt-16 pb-16">
-        <div className="absolute top-0 left-0 w-full h-12 bg-white z-20 -mt-px" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%)' }}></div>
-        <div className="max-w-7xl mx-auto px-10 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="space-y-12 text-left">
-              <div className="space-y-6">
-                <h2 className="text-3xl md:text-5xl font-black text-brand-navy tracking-tighter">Čo od nás dostanete?</h2>
-                <p className="text-lg text-slate-500 font-medium leading-relaxed">Všetky dokumenty sú spracované na mieru a zohľadňujú reálne potreby vášho podnikania.</p>
-              </div>
-              
-              <div className="grid sm:grid-cols-2 gap-4">
-                 {[
-                  { t: "Bezplatná konzultácia", d: "za účelom pochopenia Vášho biznisu" },
-                   { t: "VOP na mieru", d: "podľa zákona č. 108/2024 Z. z." },
-                   { t: "Reklamačný poriadok", d: "podľa zákona č. 40/1964 Zb." },
-                   { t: "Informačné povinnosti", d: "(najmä) v zmysle §5" },
-                   { t: "Formuláre", d: "zákonné formuláre pre spotrebiteľov" },
-                   { t: "Reklamačný protokol", d: "dokument o vybavení reklamácie" },
-                 
-                   { t: "Poučenie (príloha č. 3)", d: "o odstúpení od zmluvy" },
-                   { t: "Skontrolujeme Vám e-shop", d: "kontrola legislatívnych povinností" }
-
-                 ].map((item, idx) => (
-                   <div key={idx} className="flex gap-4 p-5 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all group">
-                     <div className="w-5 h-5 bg-brand-orange/10 rounded-full flex items-center justify-center text-brand-orange shrink-0 mt-0.5"><CheckCircle2 size={14} /></div>
-                     <div>
-                        <h4 className="font-bold text-brand-navy text-sm">{item.t}</h4>
-                        <p className="text-slate-400 text-[11px] mt-0.5 font-medium">{item.d}</p>
-                     </div>
-                   </div>
-                 ))}
-              </div>
+      <div className="service-contact vop-overview">
+        <span className="service-contact__waves" aria-hidden="true" />
+        <section className="relative pt-12 pb-14">
+          <div className="max-w-7xl mx-auto px-10 relative z-10">
+            <div className="mb-6">
+              <SlidingHeader />
             </div>
 
-            <div className="space-y-6">
-               {/* Vedeli ste, že Card */}
-               <div className="group relative bg-brand-orange/5 border border-brand-orange/20 rounded-[2.5rem] p-10 overflow-hidden shadow-sm hover:shadow-lg transition-all">
-                  <div className="absolute -top-10 -right-10 w-40 h-40 bg-brand-orange/10 rounded-full blur-3xl group-hover:bg-brand-orange/20 transition-colors"></div>
-                  <div className="relative z-10 space-y-4 text-left">
-                     <div className="flex items-center gap-3">
-                        <img src="/question-icon.png" alt="" aria-hidden="true" className="w-10 h-10 object-contain drop-shadow-md" />
-                        <span className="text-brand-orange font-bold text-xs uppercase tracking-wider">Vedeli ste, že?</span>
-                     </div>
-                     <p className="text-slate-500 text-sm leading-relaxed font-medium">
-                        SOI je veľmi aktívny dozorný orgán. Až <span className="text-brand-orange font-bold underline decoration-brand-orange/30 underline-offset-4">60% kontrolovaných e‑shopov</span> má chyby vo VOP alebo nedostatky v informačných povinnostiach. Kopírovanie z cudzích webov sa naozaj nevypláca.
-                     </p>
-                  </div>
-               </div>
-
-               {/* Pravidelné aktualizácie Card */}
-               <div className="group relative bg-brand-blue/5 border border-brand-blue/20 rounded-[2.5rem] p-10 overflow-hidden shadow-sm transition-all hover:shadow-lg">
-                  <div className="absolute -top-10 -right-10 w-40 h-40 bg-brand-blue/10 rounded-full blur-3xl group-hover:bg-brand-blue/20 transition-colors"></div>
-                  <div className="relative z-10 space-y-6 text-left">
-                     <div className="space-y-4">
-                        <div className="flex items-center gap-3">
-                           <div className="w-10 h-10 rounded-xl bg-brand-blue text-white flex items-center justify-center shadow-lg shadow-blue-500/20">
-                              <RefreshCw size={20} />
-                           </div>
-                           <span className="text-brand-blue font-bold text-xs uppercase tracking-wider">Pravidelné aktualizácie</span>
-                        </div>
-                        <p className="text-slate-600 text-sm leading-relaxed font-medium">
-                           Naši klienti sú <span className="text-brand-blue font-bold">pravidelne a bezplatne</span> informovaní o všetkých zmenách (nielen) v spotrebiteľskej legislatíve.
-                        </p>
-                     </div>
-                     
-                     <button className="w-full flex items-center justify-center gap-3 bg-white/40 backdrop-blur-sm border border-brand-blue/10 px-6 py-3 sm:px-10 sm:py-5 rounded-2xl font-bold uppercase text-xs tracking-wider text-brand-blue cursor-pointer hover:bg-white/60 transition-all" onClick={scrollToForm}>
-                        <ArrowUpRight size={16} className="text-brand-orange" /> Požiadať o cenovú ponuku
-                     </button>
-                  </div>
-               </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                { n: "1", t: "Analýza e‑shopu", d: "Identifikujeme špecifiká vášho predaja a stanovíme nutný rozsah dokumentácie.", i: <Search /> },
+                { n: "2", t: "Vypracovanie VOP", d: "Do 7 dní pripravíme podklady vrátane všetkých formulárov.", i: <FileSignature /> },
+                { n: "3", t: "Implementácia", d: "Koncept spoločne doladíme a pripravíme na zverejnenie na váš web.", i: <ShoppingCart /> },
+                { n: "4", t: "Platba po dodaní", d: "U nás platíte až po úplnom dodaní diela a vašej 100% spokojnosti.", i: <HandCoins /> }
+              ].map((step, i) => (
+                <div key={i} className="bg-white/75 border border-[#e4ebf3] p-10 rounded-[2.5rem] hover:bg-white hover:shadow-xl transition-all text-left relative group overflow-hidden">
+                  <div className="text-7xl font-black text-slate-100 absolute top-2 right-4 group-hover:text-brand-orange/10 transition-colors pointer-events-none">{step.n}</div>
+                  <div className="w-12 h-12 bg-brand-orange/10 rounded-xl flex items-center justify-center text-brand-orange mb-6 group-hover:bg-brand-orange group-hover:text-white transition-all">{step.i}</div>
+                  <h4 className="text-lg font-bold text-brand-navy mb-3">{step.t}</h4>
+                  <p className="text-slate-400 text-sm leading-relaxed">{step.d}</p>
+                </div>
+              ))}
             </div>
           </div>
+        </section>
+
+        {/* 3. CO DOSTANETE */}
+        <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10" aria-hidden="true">
+          <div className="relative h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent">
+            <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[1px] bg-brand-orange ring-4 ring-[#f8fafc]" />
+          </div>
         </div>
-      </section>
+        <section className="vop-deliverables" aria-labelledby="vop-deliverables-title">
+          <span className="service-dark-transition" aria-hidden="true" />
+          <div className="vop-deliverables__layout">
+            <div>
+              <h2 id="vop-deliverables-title" className="vop-deliverables__title">Čo od nás dostanete?</h2>
+              <p className="vop-deliverables__description">Všetky dokumenty sú spracované na mieru a zohľadňujú reálne potreby vášho podnikania.</p>
+              <ul className="vop-deliverables__list">
+                {[
+                  { Icon: Headset, title: "Bezplatná konzultácia", description: "za účelom pochopenia Vášho biznisu" },
+                  { Icon: FileText, title: "VOP na mieru", description: "podľa zákona č. 108/2024 Z. z." },
+                  { Icon: ShieldCheck, title: "Reklamačný poriadok", description: "podľa zákona č. 40/1964 Zb." },
+                  { Icon: Info, title: "Informačné povinnosti", description: "(najmä) v zmysle §5" },
+                  { Icon: Layers, title: "Formuláre", description: "zákonné formuláre pre spotrebiteľov" },
+                  { Icon: ClipboardList, title: "Reklamačný protokol", description: "dokument o vybavení reklamácie" },
+                  { Icon: Gavel, title: "Poučenie (príloha č. 3)", description: "o odstúpení od zmluvy" },
+                  { Icon: Store, title: "Skontrolujeme Vám e-shop", description: "kontrola legislatívnych povinností" },
+                ].map(({ Icon, title, description }) => (
+                  <li key={title} className="vop-deliverables__item">
+                    <span className="vop-deliverables__icon"><Icon size={25} strokeWidth={1.85} aria-hidden="true" /></span>
+                    <div>
+                      <h3>{title}</h3>
+                      <p>{description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="vop-deliverables__notes">
+              <aside className="vop-deliverables__note vop-deliverables__note--warm">
+                <h3>
+                  <img src="/question-icon.png" alt="" width={46} height={46} className="shrink-0 object-contain drop-shadow-sm" />
+                  Vedeli ste, že?
+                </h3>
+                <p>SOI je veľmi aktívny dozorný orgán. <strong>Až 60% kontrolovaných e‑shopov</strong> má chyby vo VOP alebo nedostatky v informačných povinnostiach. Kopírovanie z cudzích webov sa naozaj nevypláca.</p>
+              </aside>
+
+              <aside className="vop-deliverables__note vop-deliverables__note--cool">
+                <h3>
+                  <span className="vop-deliverables__refresh"><RefreshCw size={22} aria-hidden="true" /></span>
+                  Pravidelné aktualizácie
+                </h3>
+                <p>Naši klienti sú <strong>pravidelne a bezplatne</strong> informovaní o všetkých zmenách (nielen) v spotrebiteľskej legislatíve.</p>
+                <button type="button" className="vop-deliverables__cta" onClick={scrollToForm}>
+                  <ArrowUpRight size={17} className="shrink-0 text-brand-orange" aria-hidden="true" />
+                  Požiadať o cenovú ponuku
+                </button>
+              </aside>
+            </div>
+          </div>
+        </section>
+      </div>
 
       {/* 4. TMAVÝ BLOK - KONTROLA ESHOPU */}
-      <section id="kontrola-eshopu" className="bg-[#002b4e] relative overflow-hidden pt-24 pb-12 md:pb-24">
-        <div className="absolute top-0 left-0 w-full h-12 bg-slate-50 z-20 -mt-px" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%)' }}></div>
+      <section id="kontrola-eshopu" className="relative -mt-px overflow-hidden service-dark-background vop-audit-background pt-24 pb-12 md:pb-24">
         <div id="vop-dark-zone-particles" className="absolute inset-0 z-0"></div>
-        <div className="absolute inset-0 bg-gradient-to-br from-[#003d6d]/40 to-brand-navy/60 pointer-events-none"></div>
 
         <div className="max-w-7xl mx-auto px-10 relative z-10">
           <div className="grid lg:grid-cols-2 gap-20 items-center">
              <div className="space-y-8 text-left">
                 <div className="space-y-4">
-                  <div className="text-brand-orange font-bold text-xs uppercase tracking-wider">Audit zdarma</div>
+                  <div className="service-section-label text-brand-orange font-bold text-xs uppercase tracking-wider">Audit zdarma</div>
                   <h2 className="text-3xl md:text-5xl font-black text-white tracking-tighter leading-tight">Skontrolujeme vám <br/><span className="text-brand-orange italic">e-shop bezplatne!</span></h2>
                   <p className="text-lg text-white/50 font-medium leading-relaxed">
                     Nie ste si istý, či váš e-shop spĺňa všetky legislatívne náležitosti? Kontaktujte nás, preveríme vaše dokumenty a výsledky obdržíte do 3 pracovných dní.
@@ -567,8 +562,8 @@ export const VOPView: React.FC<{
                 </div>
                 
                 <div className="flex flex-col gap-4">
-                   <div className="flex items-center gap-4 text-white/80 font-bold"><Zap size={18} className="text-brand-orange" /> Všetko spolu vyriešime online</div>
-                   <div className="flex items-center gap-4 text-white/80 font-bold"><Coffee size={18} className="text-brand-orange" /> ...alebo sa u nás zastavte na dobrú kávu</div>
+                   <div className="flex items-center gap-4 text-white/80 font-bold"><Monitor size={21} className="shrink-0 text-brand-orange" aria-hidden="true" /> Všetko spolu vyriešime online</div>
+                   <div className="flex items-center gap-4 text-white/80 font-bold"><Coffee size={21} className="shrink-0 text-brand-orange" aria-hidden="true" /> ...alebo sa u nás zastavte na dobrú kávu</div>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-6 pt-4 border-t border-white/5">
@@ -583,16 +578,18 @@ export const VOPView: React.FC<{
                 </div>
              </div>
 
-             <div className="grid grid-cols-2 gap-4">
+             <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 {[
                   { n: "900+", l: "Ošetrených e-shopov" },
                   { n: "10+", l: "Rokov skúseností" },
                   { n: "100%", l: "Úspešné SOI kontroly" },
                   { n: "24h", l: "Odozva na dopyt" }
-                ].map((stat, i) => (
-                  <div key={i} className="bg-white/5 backdrop-blur-md border border-white/10 p-8 rounded-[2.5rem] text-center hover:bg-white/10 transition-all group">
-                     <p className="text-3xl font-black text-brand-orange mb-1">{stat.n}</p>
-                     <p className="text-xs font-bold text-white/40 uppercase tracking-wider text-center">{stat.l}</p>
+                ].map(stat => (
+                  <div key={stat.l} className="vop-audit-stat">
+                    <div className="vop-audit-stat__content">
+                      <p className="vop-audit-stat__number">{stat.n}</p>
+                      <p className="vop-audit-stat__label">{stat.l}</p>
+                    </div>
                   </div>
                 ))}
              </div>
@@ -601,22 +598,21 @@ export const VOPView: React.FC<{
       </section>
 
       {/* 5. FORMULÁR */}
-      <section id="vop-formular" className="bg-white relative overflow-hidden">
-         <div className="absolute top-0 left-0 w-full h-12 bg-[#002b4e] z-20 -mt-px" style={{ clipPath: 'polygon(0 0, 100% 0, 0 100%)' }}></div>
-         
-         <div className="max-w-7xl mx-auto px-10 relative z-10 pt-14 pb-20">
-            <div className="grid lg:grid-cols-2 gap-20 items-center">
-               <div className="space-y-8 text-left">
+      <section id="vop-formular" className="service-contact">
+         <span className="service-contact__waves" aria-hidden="true" />
+         <div className="service-contact__wrap">
+            <div className="service-contact__grid">
+               <div className="service-contact__intro">
                   <div className="space-y-4">
-                    <div className="text-brand-orange font-bold text-xs uppercase tracking-wider">Ozvite sa nám</div>
+                    <p className="service-contact__label">Ozvite sa nám</p>
                     <h2 className="text-3xl md:text-5xl font-black text-brand-navy tracking-tighter leading-tight">VOP sú dôležitou <br/><span className="text-brand-orange italic">súčasťou kúpnej zmluvy</span></h2>
-                    <p className="text-lg text-slate-500 font-medium leading-relaxed max-w-md">
+                    <p className="service-contact__description">
                       Zverte ich vypracovanie odborníkom. Stačí pár riadkov a obratom vám navrhneme riešenie šité na mieru – rýchlo a zrozumiteľne.
                     </p>
                     
                     {/* Google hodnotenie a popis */}
                     <div className="pt-4 space-y-4">
-                      <p className="text-lg text-slate-500 font-medium leading-relaxed">Dôverujú nám stovky e-shopov, ktoré úspešne chránime pred pokutami.</p>
+                      <p className="service-contact__description">Dôverujú nám stovky e-shopov, ktoré úspešne chránime pred pokutami.</p>
                       
                       <div className="inline-flex items-center gap-3 bg-white/70 backdrop-blur-sm border border-slate-200 rounded-2xl px-4 py-2 shadow-sm hover:shadow-md hover:bg-white transition-all cursor-pointer">
                         <div className="flex items-center gap-2">

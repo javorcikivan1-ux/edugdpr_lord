@@ -77,6 +77,7 @@ const resolveInitialRouteFromPath = (path: string): { view: string; params: Rout
     '/aml_dotaznik_uctovna_kancelaria': 'aml_questionnaire',
     '/aml_dotaznik_realitna_kancelaria': 'aml_real_estate_questionnaire',
     '/aml_cenova_ponuka': 'aml_pricing_questionnaire',
+    '/legalsync-info': 'legalsync_info',
     '/blog': 'blog',
     '/trainings-info': 'trainings_info',
     '/skolenia': 'trainings_info',
@@ -129,6 +130,7 @@ const MainApp: React.FC<{ initialUrlPathname?: string }> = ({ initialUrlPathname
       'aml_questionnaire': '/aml_dotaznik_uctovna_kancelaria',
       'aml_real_estate_questionnaire': '/aml_dotaznik_realitna_kancelaria',
       'aml_pricing_questionnaire': '/aml_cenova_ponuka',
+      'legalsync_info': '/legalsync-info',
       'blog': '/blog',
       'blog_article': params?.blogSlug ? `/blog/${params.blogSlug}` : '/blog',
       'trainings_info': '/trainings-info',
@@ -402,6 +404,7 @@ const MainApp: React.FC<{ initialUrlPathname?: string }> = ({ initialUrlPathname
           '/aml_dotaznik_uctovna_kancelaria': 'aml_questionnaire',
           '/aml_dotaznik_realitna_kancelaria': 'aml_real_estate_questionnaire',
           '/aml_cenova_ponuka': 'aml_pricing_questionnaire',
+          '/legalsync-info': 'legalsync_info',
           '/blog': 'blog',
           '/trainings-info': 'trainings_info',
           '/skolenia': 'trainings_info',
@@ -527,6 +530,14 @@ const MainApp: React.FC<{ initialUrlPathname?: string }> = ({ initialUrlPathname
           </div>
         </div>
       </div>
+    );
+  }
+
+  if (currentView === 'legalsync_info') {
+    return (
+      <main className="grid min-h-screen place-items-center bg-white px-6 text-center text-[#002b4e]">
+        <h1 className="text-2xl font-bold">Na stránke pracujeme.</h1>
+      </main>
     );
   }
 

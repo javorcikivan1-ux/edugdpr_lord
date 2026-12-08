@@ -4,6 +4,7 @@ export const appRoutes = new Set([
   '/gdpr',
   '/vop',
   '/aml',
+  '/legalsync-info',
   '/aml_dotaznik_realitna_kancelaria',
   '/aml_cenova_ponuka',
   '/blog',

@@ -1,3 +1,4 @@
+import { privacyLawArticle } from '../lib/privacyLawArticle'
 import { renderToString } from 'react-dom/server'
 import { escapeInject, dangerouslySkipEscape } from 'vike/server'
 import { AuthProvider } from '../features/AuthService'
@@ -8,10 +9,18 @@ import App from '../index'
 
 export function render(pageContext: any) {
   const urlPathname = pageContext?.urlPathname || '/'
+  const isPrivacyLawArticle = urlPathname === `/blog/${privacyLawArticle.slug}`
   const isForbidden = pageContext?.abortStatusCode === 403
   const isNotFound = pageContext?.is404 || pageContext?.abortStatusCode === 404
   const isErrorPage = isForbidden || isNotFound || pageContext?.errorWhileRendering
-  const canonicalUrl = `https://www.edugdpr.sk${urlPathname === '/' ? '' : urlPathname}`
+  const siteUrl = 'https://www.edugdpr.sk'
+  const canonicalPath = urlPathname === '/trainings-info' ? '/skolenia' : urlPathname
+  const canonicalUrl = new URL(canonicalPath, siteUrl).href
+  const isGoAmlArticle = urlPathname === '/blog/aml-od-1-juna-2026-goaml-kuv'
+  const shareImage = isPrivacyLawArticle
+    ? siteUrl + privacyLawArticle.image
+    : siteUrl + (isGoAmlArticle ? '/blog/aml-od-1-juna-2026.png' : '/og-image.jpg')
+  const hasArticleImage = isPrivacyLawArticle || isGoAmlArticle
   const pageMetaMap: Record<string, { title: string; description: string; ogTitle?: string }> = {
     '/': {
       title: 'GDPR služby pre firmy a živnostníkov | VOP a AML',
@@ -28,9 +37,9 @@ export function render(pageContext: any) {
       ogTitle: 'GDPR školenie zamestnancov | Complyo'
     },
     '/gdpr': {
-      title: 'GDPR dokumentácia na mieru pre firmy a živnostníkov | Ochrana osobných údajov',
-      description: 'Potrebujete GDPR dokumentáciu? Zistite, koho sa GDPR týka a zabezpečte ochranu osobných údajov vo firme alebo e-shope. Riešenie na mieru bez zbytočných rizík.',
-      ogTitle: 'GDPR dokumentácia na mieru pre firmy a živnostníkov'
+      title: 'GDPR 2027: nový zákon a aktualizácia GDPR dokumentácie',
+      description: 'Potrebujete GDPR dokumentáciu pre firmu alebo e-shop? Zistite, čo zahŕňa aktualizácia podľa zmien v GDPR, a vyžiadajte si cenovú ponuku na mieru.',
+      ogTitle: 'Nový zákon o ochrane osobných údajov a GDPR dokumentácia'
     },
     '/vop': {
       title: 'VOP pre e-shop a služby | Obchodné podmienky podľa zákona 108/2024',
@@ -38,8 +47,8 @@ export function render(pageContext: any) {
       ogTitle: 'Obchodné podmienky (VOP) pre e-shop | Zákon 108/2024'
     },
     '/aml': {
-      title: 'AML dokumentácia a program vlastnej činnosti | Zákon AML',
-      description: 'AML dokumentácia a program vlastnej činnosti podľa zákona. Pomôžeme vám nastaviť AML povinnosti v praxi.'
+      title: 'AML dokumentácia a povinná registrácia do goAML',
+      description: 'Kto potrebuje AML dokumentáciu a kedy sa registrovať do goAML? Prehľad pre účtovníkov, realitné kancelárie a ďalšie povinné osoby. Program vlastnej činnosti na mieru.'
     },
     '/aml_dotaznik_uctovna_kancelaria': {
       title: 'AML dotazník pre účtovnú kanceláriu | LORD\'S BENISON',
@@ -56,6 +65,10 @@ export function render(pageContext: any) {
     '/kontakt': {
       title: 'Kontakt | GDPR poradenstvo a dokumentácia',
       description: 'Kontaktujte nás pre GDPR poradenstvo, dokumentáciu alebo školenia. Rýchla a profesionálna pomoc pre firmy a živnostníkov.'
+    },
+    [`/blog/${privacyLawArticle.slug}`]: {
+      title: `${privacyLawArticle.title} | LORD'S BENISON`,
+      description: 'Nový GDPR zákon na Slovensku od roku 2027: zmeny v dozore nad cookies, oznamovaní zodpovednej osoby a kontrolách. Prehľad pre firmy a e-shopy.',
     },
     '/blog': {
       title: 'Blog | LORD\'S BENISON',
@@ -79,7 +92,7 @@ export function render(pageContext: any) {
     },
     '/blog/aml-od-1-juna-2026-goaml-kuv': {
       title: 'Novela zákona AML od 1. júna 2026: goAML a KÚV | Blog',
-      description: 'Novela zákona AML od 1. júna 2026 prináša zmeny v zákone AML, registráciu do goAML, overovanie KÚV a úpravu AML dokumentácie.'
+      description: 'Koho sa týka povinná registrácia do goAML? Prehľad novely AML od júna 2026, overovania konečných užívateľov výhod a zmien v programe vlastnej činnosti.'
     }
   }
   const meta = isErrorPage
@@ -88,6 +101,44 @@ export function render(pageContext: any) {
         description: isForbidden ? 'Požadovaná cesta nie je dostupná.' : isNotFound ? 'Požadovaná stránka sa nenašla.' : 'Pri spracovaní požiadavky nastala chyba.'
       }
     : pageMetaMap[urlPathname] || pageMetaMap['/']
+  const noindex = isErrorPage || !Object.hasOwn(pageMetaMap, urlPathname) ||
+    ['/aml_dotaznik_uctovna_kancelaria', '/aml_dotaznik_realitna_kancelaria', '/aml_cenova_ponuka'].includes(urlPathname)
+  const article = isPrivacyLawArticle ? {
+    headline: privacyLawArticle.title,
+    author: privacyLawArticle.author,
+    datePublished: '2026-12-08',
+  } : isGoAmlArticle ? {
+    headline: 'AML od 1. júna 2026: Nestačí mať smernicu. Povinné osoby sa musia registrovať do goAML a KÚV už nemožno overiť iba cez register',
+    author: 'Mgr. Ivan Javorčík',
+    datePublished: '2026-06-01',
+  } : null
+  const structuredData = article && !isErrorPage ? {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': canonicalUrl + '#article',
+        mainEntityOfPage: canonicalUrl,
+        headline: article.headline,
+        description: meta.description,
+        datePublished: article.datePublished,
+        inLanguage: 'sk',
+        image: shareImage,
+        author: { '@type': 'Person', name: article.author.replace(/^Mgr\. /, ''), honorificPrefix: 'Mgr.' },
+        publisher: { '@type': 'Organization', name: "LORD'S BENISON", url: siteUrl },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Blog', item: siteUrl + '/blog' },
+          { '@type': 'ListItem', position: 2, name: article.headline, item: canonicalUrl },
+        ],
+      },
+    ],
+  } : null
+  const structuredDataTag = structuredData
+    ? dangerouslySkipEscape('<script type="application/ld+json">' + JSON.stringify(structuredData).replace(/</g, '\\u003c') + '</script>')
+    : ''
   const html = isErrorPage ? renderToString(
     <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: '32px', background: '#f8fafc', color: '#002b4e', fontFamily: 'Inter, system-ui, -apple-system, sans-serif', textAlign: 'center' }}>
       <main>
@@ -129,18 +180,19 @@ export function render(pageContext: any) {
     <meta property="og:title" content="${meta.ogTitle || meta.title}">
     <meta property="og:description" content="${meta.description}">
     <meta property="og:url" content="${canonicalUrl}">
-    <meta property="og:type" content="website">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image" content="https://www.edugdpr.sk/og-image.jpg">
+    <meta property="og:type" content="${article && !isErrorPage ? 'article' : 'website'}">
+    <meta property="og:image:width" content="${hasArticleImage ? '1672' : '1200'}">
+    <meta property="og:image:height" content="${hasArticleImage ? '941' : '630'}">
+    <meta property="og:image" content="${shareImage}">
     
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${meta.ogTitle || meta.title}">
     <meta name="twitter:description" content="${meta.description}">
-    <meta name="twitter:image" content="https://www.edugdpr.sk/og-image.jpg">
+    <meta name="twitter:image" content="${shareImage}">
     
-    <meta name="robots" content="${['/aml_dotaznik_uctovna_kancelaria','/aml_dotaznik_realitna_kancelaria','/aml_cenova_ponuka'].includes(urlPathname) ? 'noindex, nofollow, noarchive' : 'index, follow'}">
+    <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
     <link rel="canonical" href="${canonicalUrl}">
+    ${structuredDataTag}
     <link rel="icon" type="image/png" href="/favicon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">

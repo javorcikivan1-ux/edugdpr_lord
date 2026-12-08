@@ -1,3 +1,4 @@
+import { ServiceMenuLabel } from '../common/ServiceMenuLabel';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { getPublishedTrainings } from '../lib/supabase';
@@ -62,6 +63,7 @@ export const TrainingsInfoView: React.FC<{
 }> = ({ onBack, onNavigate, onAuth, onRegister }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [showDemoNotice, setShowDemoNotice] = useState(false);
   const [showExpertInfo, setShowExpertInfo] = useState(false);
   const [showCameraInfo, setShowCameraInfo] = useState(false);
   const [showTotalInfo, setShowTotalInfo] = useState(false);
@@ -84,13 +86,15 @@ export const TrainingsInfoView: React.FC<{
   const onboardingRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: onboardingProgress } = useScroll({
     target: onboardingRef,
-    offset: ["start start", "end end"]
+    offset: ["start 10%", "end 65%"]
   });
 
-  // Apply different scroll behavior for desktop vs mobile
-  const isDesktop = typeof window === 'undefined' ? true : window.innerWidth >= 768; // md breakpoint
-  const onboardingX = useTransform(onboardingProgress, [0, isDesktop ? 0.75 : 0.85], ["0%", isDesktop ? "-50%" : "-75%"]);
-  const springOnboardingX = useSpring(onboardingX, { stiffness: 150, damping: 25, restDelta: 0.001 });
+  const onboardingTravel = useTransform(onboardingProgress, [0, 0.98], [0, 1]);
+  const springOnboardingTravel = useSpring(onboardingTravel, { stiffness: 150, damping: 25, restDelta: 0.001 });
+  const onboardingX = useTransform(springOnboardingTravel, progress => {
+    const distance = progress * 100;
+    return `calc(${distance}vw - ${distance}%)`;
+  });
   const onboardingPathLength = useSpring(onboardingProgress, { stiffness: 150, damping: 25 });
 
   const onboardingSteps = [
@@ -373,7 +377,7 @@ export const TrainingsInfoView: React.FC<{
                       <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 p-4 min-w-[240px] flex flex-col gap-1 overflow-hidden">
                         {link.items?.map(item => (
                           <button key={item.name} onClick={item.action} className={NAV_CSS_CLASSES.DROPDOWN_ITEM}>
-                            {item.name}
+                            <ServiceMenuLabel item={item} />
                           </button>
                         ))}
                       </div>
@@ -422,7 +426,7 @@ export const TrainingsInfoView: React.FC<{
                             }} 
                             className="block w-full text-left px-3 py-2 text-white/80 hover:text-white hover:bg-white/10 rounded-xl transition-all cursor-pointer text-sm"
                           >
-                            {item.name}
+                            <ServiceMenuLabel item={item} />
                           </button>
                         ))}
                       </div>
@@ -487,7 +491,7 @@ export const TrainingsInfoView: React.FC<{
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row gap-3 pt-4">
-                <button onClick={onRegister} className="flex-1 bg-brand-orange text-white px-6 py-3 rounded-2xl font-bold uppercase text-xs tracking-wider shadow-xl shadow-orange-500/20 hover:scale-[1.02] transition-all active:scale-95">Zaregistrovať sa</button>
+                <button onClick={onRegister} className="flex-1 bg-brand-orange text-white px-3 py-3 rounded-2xl font-bold uppercase text-xs tracking-wider shadow-xl shadow-orange-500/20 hover:scale-[1.02] transition-all active:scale-95">Zaregistrovať sa</button>
                 <button onClick={() => {
                   const element = document.getElementById('co-budete-mat-jednoduchsie');
                   if (element) {
@@ -499,12 +503,37 @@ export const TrainingsInfoView: React.FC<{
                       behavior: 'smooth'
                     });
                   }
-                }} className="flex-1 bg-white/10 backdrop-blur-md text-white border border-white/20 px-6 py-3 rounded-2xl font-bold uppercase text-xs tracking-wider hover:bg-white/20 transition-all">zistiť viac</button>
+                }} className="flex-1 bg-white/10 backdrop-blur-md text-white border border-white/20 px-3 py-3 rounded-2xl font-bold uppercase text-xs tracking-wider hover:bg-white/20 transition-all">zistiť viac</button>
+                <button type="button" onClick={() => setShowDemoNotice(true)} className="flex-1 rounded-2xl border border-brand-orange/60 px-3 py-3 text-xs font-bold uppercase tracking-wider text-orange-300 transition-colors hover:bg-white/10">
+                  Vyskúšať DEMO
+                </button>
+              </div>
+              <div role="status" className="!mt-0">
+                {showDemoNotice && (
+                  <p className="mt-3 rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm text-white">
+                    Na demo účte zatiaľ pracujeme. Prosíme o chvíľku strpenia.
+                  </p>
+                )}
               </div>
             </div>
             <div className="relative group perspective-1000 hidden lg:block -mt-8">
               <div className="bg-white rounded-[2.25rem] shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-700 border border-white/10 overflow-hidden">
-                <img src="/complyo/complyo-konzultacia.png" alt="Complyo konzultácia a digitálna GDPR legislatíva" className="w-full h-full object-cover" />
+                <picture>
+                  <source
+                    media="(min-width: 1024px)"
+                    srcSet="/complyo/complyo-konzultacia-640.webp 640w, /complyo/complyo-konzultacia-1100.webp 1100w"
+                    sizes="(min-width: 1280px) 550px, calc(50vw - 56px)"
+                  />
+                  <img
+                    src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                    alt="Complyo konzultácia a digitálna GDPR legislatíva"
+                    width={1672}
+                    height={941}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="block h-auto w-full object-cover"
+                  />
+                </picture>
               </div>
               <div className="text-center mt-16">
                 <p className="text-brand-orange text-xl font-bold italic tracking-tight drop-shadow-lg whitespace-nowrap">"...objavte spôsob, ako mať GDPR povinnosti pod kontrolou."</p>
@@ -736,10 +765,10 @@ export const TrainingsInfoView: React.FC<{
 
       {/* New Sticky Onboarding Tracker Section */}
       <section id="features" ref={onboardingRef} className="relative h-[300vh] bg-white">
-        <div className="sticky top-[10vh] h-screen flex flex-col justify-center overflow-hidden bg-white z-10">
+        <div className="sticky top-[10vh] z-10 flex flex-col gap-5 overflow-hidden bg-white pb-7 pt-7 md:gap-6 md:pb-9 md:pt-8">
           
           {/* Header inside sticky */}
-          <div className="absolute top-12 left-0 w-full text-center px-4">
+          <div className="w-full px-4 text-center">
             <h2 className="text-3xl md:text-5xl font-black text-brand-navy leading-tight tracking-tighter">
               Ako začať s <span className="text-brand-orange italic">Complyo</span>
             </h2>
@@ -747,7 +776,7 @@ export const TrainingsInfoView: React.FC<{
           </div>
 
           {/* Pathway Progress Bar - "Cestička" */}
-          <div className="absolute top-1/2 left-0 w-full -translate-y-[180px] px-12 z-20 hidden md:block">
+          <div className="z-20 hidden w-full px-12 md:block">
             <div className="max-w-7xl mx-auto relative h-1 bg-slate-100 rounded-full">
               <motion.div 
                 className="absolute top-0 left-0 h-full bg-brand-orange rounded-full"
@@ -774,8 +803,8 @@ export const TrainingsInfoView: React.FC<{
           {/* Horizontal Moving Content */}
           <div className="relative flex items-center">
             <motion.div 
-              style={{ x: springOnboardingX }} 
-              className="flex gap-6 px-[5vw] md:px-[25vw]"
+              style={{ x: onboardingX }}
+              className="flex w-max shrink-0 gap-6 pl-[5vw] pr-[5vw] md:pl-[25vw]"
             >
               {onboardingSteps.map((step, index) => (
                 <div
@@ -821,7 +850,7 @@ export const TrainingsInfoView: React.FC<{
           </div>
 
           {/* Scroll Indicator */}
-          <div className="absolute bottom-20 md:bottom-28 left-0 w-full flex flex-col items-center gap-3 text-slate-400">
+          <div className="flex w-full flex-col items-center gap-3 text-slate-400">
             <div className="flex items-center gap-4">
               <span className="text-xs font-medium uppercase tracking-widest">Scrollujte pre posun</span>
               <div className="w-16 h-1 bg-slate-100 rounded-full relative overflow-hidden">
@@ -836,8 +865,8 @@ export const TrainingsInfoView: React.FC<{
       </section>
 
       {/* Why Section with Slanted Entry */}
-      <div className="bg-slate-50 relative pt-16 lg:pt-32 pb-24 overflow-hidden text-left">
-        <div className="absolute top-0 left-0 w-full h-16 bg-white z-20 -mt-px" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%)' }}></div>
+      <div className="bg-slate-50 relative pt-12 lg:pt-[72px] pb-24 overflow-hidden text-left">
+        <div className="absolute top-0 left-0 w-full h-8 bg-white z-20 -mt-px md:h-10" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%)' }}></div>
         <div className="max-w-7xl mx-auto px-10 relative z-10">
           <div className="grid lg:grid-cols-12 gap-20 items-start text-left">
             <div className="lg:col-span-5 space-y-8">

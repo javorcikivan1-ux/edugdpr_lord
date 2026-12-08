@@ -1,6 +1,10 @@
+import { ServiceMenuLabel } from '../common/ServiceMenuLabel';
 import React, { useState, useEffect, useRef } from 'react';
+import { useFormSpotlight } from '../lib/useFormSpotlight';
 import { 
   ShieldCheck,
+  CalendarDays,
+  ClipboardCheck,
   Phone, 
   Mail, 
   ChevronRight, 
@@ -8,7 +12,6 @@ import {
   FileText, 
   ArrowLeft, 
   Send, 
-  Globe, 
   LogIn, 
   ChevronDown, 
   X, 
@@ -18,14 +21,12 @@ import {
   Search,
   RefreshCw,
   Users,
-  Target,
   MousePointer2,
   Building2,
   Info,
   ShieldAlert,
   ArrowUpRight,
   Database,
-  Camera,
   Settings,
   TrendingUp,
   GraduationCap
@@ -70,6 +71,12 @@ export const GDPRView: React.FC<{
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [showVedeliSteModal, setShowVedeliSteModal] = useState(false);
   const particlesInitRef = useRef(false);
+  const lawNoticeRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const notice = lawNoticeRef.current;
+    if (notice && !notice.open) notice.showModal();
+  }, []);
 
   useEffect(() => {
     setIsLoaded(true);
@@ -189,6 +196,7 @@ export const GDPRView: React.FC<{
     }
   };
 
+  const spotlightForm = useFormSpotlight('gdpr-consultation-card');
   const scrollToForm = () => {
     const el = document.getElementById('kontaktny-formular');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -198,6 +206,46 @@ export const GDPRView: React.FC<{
 
   return (
     <div className="marketing-page min-h-screen bg-white font-sans overflow-x-hidden selection:bg-brand-orange/30">
+      <dialog
+        ref={lawNoticeRef}
+        aria-labelledby="gdpr-law-notice-title"
+        className="m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-xl overflow-y-auto rounded-3xl border border-white/15 bg-white p-0 text-brand-navy shadow-2xl backdrop:bg-[#001d35]/65 backdrop:backdrop-blur-sm"
+      >
+        <div className="relative overflow-hidden bg-gradient-to-br from-[#001d35] via-[#002b4e] to-[#075274] px-6 pb-7 pt-7 text-white sm:px-8">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border-[28px] border-white/5 ring-1 ring-white/10" />
+          <form method="dialog" className="absolute right-4 top-4">
+            <button type="submit" className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-xl hover:bg-white/20" aria-label="Zavrieť upozornenie">×</button>
+          </form>
+          <p className="inline-flex rounded-full border border-orange-300/35 bg-orange-300/10 px-3 py-1 text-sm font-medium leading-snug text-orange-100">Dôležitá legislatívna zmena</p>
+          <h2 id="gdpr-law-notice-title" className="relative mt-4 max-w-md text-3xl font-black leading-tight tracking-tight sm:text-4xl">
+            Nový zákon o ochrane osobných údajov
+          </h2>
+          <p className="relative mt-2 text-sm font-bold text-orange-200">Od 1. januára 2027</p>
+        </div>
+        <div className="px-6 pb-6 pt-5 sm:px-8 sm:pb-8">
+        <p className="text-sm leading-relaxed text-slate-700">
+          Národná rada SR 2. decembra 2026 schválila <strong className="font-bold text-brand-navy">nový zákon o ochrane osobných údajov</strong>, ktorý má v plnom rozsahu nahradiť doterajší zákon o ochrane osobných údajov. Nariadenie GDPR zostáva naďalej v platnosti.
+        </p>
+        <p className="mt-4 border-l-2 border-brand-orange pl-3 text-sm leading-relaxed text-slate-700">
+          <strong className="mb-1 block text-base text-brand-navy">Je vaša firma pripravená na zmenu?</strong>
+          Preveríme, ako sa nový zákon dotkne vášho podnikania a ktoré dokumenty a interné postupy bude potrebné aktualizovať.
+        </p>
+        <p className="mt-4 text-sm leading-relaxed text-slate-700">
+          Neodkladajte prípravu na poslednú chvíľu, ozvite sa nám a pripravíme Vám riešenie na mieru.
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            lawNoticeRef.current?.close();
+            spotlightForm();
+          }}
+          className="mt-4 w-full rounded-xl bg-brand-orange px-5 py-3.5 text-xs font-black uppercase tracking-wide text-white shadow-[0_10px_22px_rgba(255,145,20,0.28)] transition-all hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-[0_14px_28px_rgba(255,145,20,0.34)]"
+        >
+          Chcem preveriť svoje GDPR
+        </button>
+        <p className="mt-3 text-center text-xs text-slate-600">Konzultácia je bezplatná a nezáväzná.</p>
+        </div>
+      </dialog>
       
       {/* Navigation */}
       <div className={`fixed inset-x-0 z-[2000] flex justify-center transition-all duration-700 ${scrolled ? 'lg:top-4 lg:px-6 top-0 px-0' : 'top-0 px-0'}`}>
@@ -264,7 +312,7 @@ export const GDPRView: React.FC<{
                       <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 p-4 min-w-[240px] flex flex-col gap-1 overflow-hidden">
                         {link.items?.map(item => (
                           <a key={item.name} href={item.href || '#'} onClick={(e) => { if(item.action) { e.preventDefault(); item.action(); } }} className={NAV_CSS_CLASSES.DROPDOWN_ITEM} style={{ fontFamily: NAV_FONT_FAMILY }}>
-                            {item.name}
+                            <ServiceMenuLabel item={item} />
                           </a>
                         ))}
                       </div>
@@ -311,7 +359,7 @@ export const GDPRView: React.FC<{
                             }} 
                             className="block w-full text-left px-3 py-2 text-white/80 hover:text-white hover:bg-white/10 rounded-xl transition-all cursor-pointer text-sm"
                           >
-                            {item.name}
+                            <ServiceMenuLabel item={item} />
                           </a>
                         ))}
                       </div>
@@ -367,7 +415,7 @@ export const GDPRView: React.FC<{
                 <span className="mt-2.5 h-0.5 w-10 bg-brand-orange"></span>
                 <div>
                   <span className="block text-xs font-bold uppercase tracking-[0.22em] text-white/85">Ochrana osobných údajov</span>
-                  <span className="mt-1.5 block text-[11px] uppercase tracking-[0.18em] text-brand-orange">Zákon 18/2018 Z. z.</span>
+                  <span className="mt-1.5 block text-[11px] tracking-[0.18em] text-brand-orange">nový zákon od 1. januára 2027</span>
                 </div>
               </div>
               <h1 className="max-w-xl text-4xl font-black leading-[1.03] tracking-[-0.04em] text-white sm:text-5xl lg:text-[3.35rem]">
@@ -445,13 +493,61 @@ export const GDPRView: React.FC<{
 
       {/* 2. DOKUMENTÁCIA BEZ STAROSTÍ */}
       <section className="relative bg-white py-20 lg:py-28">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(247,148,29,.07),transparent_28%)]"></div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(247,148,29,.07),transparent_28%)]"></div>
+        <span aria-hidden="true" className="gdpr-documentation-waves" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10">
+          <section id="novy-zakon-gdpr-2027" aria-labelledby="gdpr-2027-title" className="mb-14 text-slate-700 lg:mb-20">
+            <p className="text-sm font-bold uppercase tracking-wider text-orange-700">Dôležitá legislatívna zmena</p>
+            <h2 id="gdpr-2027-title" className="mt-3 text-3xl font-black tracking-tight text-brand-navy md:text-4xl">GDPR v roku 2027: Nový zákon o ochrane osobných údajov</h2>
+            <div className="mt-5 inline-flex items-center gap-3 rounded-xl bg-[#fff0db] px-4 py-3">
+              <CalendarDays className="shrink-0 text-orange-700" size={22} aria-hidden="true" />
+              <div>
+                <p className="text-sm text-slate-700">Účinnosť</p>
+                <time dateTime="2027-01-01" className="font-bold text-orange-800">1. január 2027</time>
+              </div>
+            </div>
+            <div className="mt-5 max-w-4xl space-y-3 leading-relaxed">
+              <p>Slovensko čaká významná zmena v oblasti ochrany osobných údajov. Národná rada SR 2. decembra 2026 schválila nový zákon o ochrane osobných údajov, ktorý má od 1. januára 2027 v plnom rozsahu nahradiť doterajší zákon o ochrane osobných údajov.</p>
+              <p><strong>Európske nariadenie GDPR zostáva v platnosti.</strong> Mení sa však vnútroštátna právna úprava ochrany osobných údajov.</p>
+            </div>
+            <div className="mt-7 grid gap-4 lg:grid-cols-[3fr_2fr]">
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+                <h3 className="text-xl font-bold text-brand-navy">Čo znamená nový zákon pre vaše podnikanie?</h3>
+                <p className="mt-3 leading-relaxed">Príchod nového zákona o ochrane osobných údajov je dôvodom na preverenie aktuálnosti vášho GDPR. Pozornosť venujte najmä týmto oblastiam:</p>
+                <ul className="mt-5 space-y-4">
+                  {[
+                    { icon: FileText, title: 'GDPR dokumentácia', text: 'Jej aktuálnosť a súlad s novou právnou úpravou.' },
+                    { icon: Users, title: 'Ochrana osobných údajov zákazníkov a zamestnancov', text: 'Správnosť informačných povinností a pravidiel spracúvania údajov.' },
+                    { icon: ClipboardCheck, title: 'Interné smernice a procesy', text: 'Ich súlad s legislatívou a reálnym fungovaním vašej spoločnosti.' },
+                    { icon: ShieldCheck, title: 'Zodpovednosť prevádzkovateľa', text: 'Schopnosť preukázať dodržiavanie zákonných požiadaviek.' },
+                  ].map(({ icon: Icon, title, text }) => (
+                    <li key={title} className="flex items-start gap-3">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange-50 text-orange-700"><Icon size={19} aria-hidden="true" /></span>
+                      <div><strong className="block text-brand-navy">{title}</strong><p className="mt-1 text-sm leading-relaxed">{text}</p></div>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 leading-relaxed">Nečakajte, kým nový zákon nadobudne účinnosť. Včasnou prípravou môžete predísť zbytočným nákladom a právnym rizikám.</p>
+              </div>
+              <div className="flex flex-col items-start rounded-2xl bg-[#082c46] p-5 text-slate-100 sm:p-6">
+                <ShieldCheck className="mb-4 text-brand-orange" size={30} aria-hidden="true" />
+                <h3 className="text-2xl font-bold text-white">Je vaša firma pripravená na GDPR v roku 2027?</h3>
+                <p className="mt-3 leading-relaxed">Nový zákon o ochrane osobných údajov je dôvodom na preverenie aktuálnosti vašej GDPR dokumentácie a interných postupov.</p>
+                <p className="mt-3 leading-relaxed">Posúdime vašu existujúcu dokumentáciu, identifikujeme potrebné zmeny a zabezpečíme jej aktualizáciu podľa novej právnej úpravy – bez zbytočného prepracovávania dokumentov a nadbytočných nákladov.</p>
+                <p className="mb-5 mt-4 font-bold text-white">Pripravte svoje podnikanie na novú legislatívu včas.</p>
+                <button type="button" onClick={scrollToForm} className="mt-auto w-full rounded-xl bg-brand-orange px-5 py-3 text-sm font-bold text-white hover:bg-orange-600">Chcem preveriť svoje GDPR →</button>
+              </div>
+            </div>
+          </section>
+          <div aria-hidden="true" className="relative mb-10 h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent lg:mb-14">
+            <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[1px] bg-brand-orange ring-4 ring-white" />
+          </div>
           <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
             <div className="space-y-6 text-left">
               <h2 className="text-3xl md:text-4xl font-black text-brand-navy tracking-tighter">Podnikajte bez starostí</h2>
               <p className="text-lg text-slate-500 font-medium leading-relaxed">
-                S nami získate funkčný systém ochrany údajov, ktorý vás ochráni pred pokutami a zabezpečí preukázateľný súlad s platnou GDPR legislatívou.
+                S nami získate <strong className="font-bold text-brand-navy">funkčný systém ochrany údajov, ktorý vás ochráni pred pokutami</strong> a zabezpečí preukázateľný súlad s platnou GDPR legislatívou.
+                {' '}Očakávate precíznosť, individuálny prístup a „veci“ dotiahnuté do konca? V tom prípade sme možno práve my tá správna voľba.
               </p>
               
               <div className="grid gap-4">
@@ -484,9 +580,7 @@ export const GDPRView: React.FC<{
                         <span className="text-brand-orange font-black text-sm uppercase">Vedeli ste, že?</span>
                      </div>
                      <p className="text-slate-500 text-sm leading-relaxed font-medium">
-                        Každý prevádzkovateľ je podľa zákona č. 18/2018 Z. z. povinný aspoň raz ročne vykonať internú kontrolu spracúvania osobných údajov na každom organizačnom úseku a vyhotoviť o tom protokol o bezpečnosti? Táto kontrolná činnosť nie je len formalita – 
-                        predstavuje základný zmysel celej dokumentácie. Ak sa nevykonáva, dokumentácia neplní svoj primárny účel a to preukázať 
-                        <span> zákonné spracúvanie osobných údajov.</span>
+                        Prevádzkovateľ musí podľa nariadenia GDPR a zákona o ochrane osobných údajov vedieť preukázať súlad spracúvania s právnymi predpismi. Primeraná interná kontrola pomáha overiť, či prijaté opatrenia fungujú v praxi.
                      </p>
                      <div className="flex items-center gap-2 text-brand-orange text-sm font-medium">
                         <span className="underline decoration-brand-orange/30 underline-offset-4">Kliknite pre viac informácií</span>
@@ -512,7 +606,7 @@ export const GDPRView: React.FC<{
                      </div>
                      <button 
                         onClick={scrollToForm}
-                        className="w-full bg-brand-blue hover:bg-brand-navy text-white py-3 sm:py-5 rounded-2xl font-bold uppercase text-xs tracking-wider transition-all flex items-center justify-center gap-3 group/btn shadow-xl shadow-blue-500/10"
+                        className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-xl bg-brand-blue px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-brand-navy group/btn"
                      >
                         Požiadať o konzultáciu <ArrowUpRight size={16} className="group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
                      </button>
@@ -524,13 +618,18 @@ export const GDPRView: React.FC<{
       </section>
 
       {/* 3. AUDIT SEKCIA */}
-      <section id="audit" className="relative border-y border-slate-100 bg-slate-50">
-        <div className="relative z-10 mx-auto max-w-7xl space-y-10 px-6 py-20 text-center sm:px-10 lg:py-24">
+      <section id="audit" aria-labelledby="gdpr-audit-title" className="relative border-y border-slate-100 bg-[#fbfcfd]"
+        style={{ backgroundImage: 'radial-gradient(ellipse at 0% 40%, rgba(116, 179, 225, .09), transparent 40%), radial-gradient(ellipse at 100% 65%, rgba(248, 169, 79, .08), transparent 38%)' }}>
+        <div className="relative z-10 mx-auto max-w-7xl space-y-7 px-6 pb-[60px] pt-10 text-center sm:px-10 lg:pb-[76px] lg:pt-14">
            <div className="max-w-3xl mx-auto space-y-3">
-              <div className="text-brand-orange font-black text-[10px] uppercase tracking-[0.4em]">Bezplatný audit gdpr</div>
-              <h2 className="text-3xl md:text-5xl font-black text-brand-navy tracking-tighter">Naozaj ste v súlade s GDPR?</h2>
+              <p className="flex items-center justify-center gap-4 text-xs font-bold uppercase tracking-[.19em] text-slate-600 sm:text-sm">
+                <span aria-hidden="true" className="h-px w-8 shrink-0 bg-brand-orange sm:w-16" />
+                Bezplatný audit GDPR
+                <span aria-hidden="true" className="h-px w-8 shrink-0 bg-brand-orange sm:w-16" />
+              </p>
+              <h2 id="gdpr-audit-title" className="text-3xl md:text-5xl font-black text-brand-navy tracking-tighter">Naozaj ste v súlade s GDPR?</h2>
               <p className="text-lg text-slate-500 font-medium leading-relaxed">
-                Máte GDPR dokumentáciu vypracovanú už dlhšie? Práve to môže byť problém. Legislatíva aj vaše procesy sa vyvíjajú a staršie dokumenty už nemusia zodpovedať realite. Využite náš bezplatný audit a overte si, či je vaše podnikanie správne chránené.
+                Chcete mať istotu, že vaša GDPR dokumentácia spĺňa aktuálne legislatívne požiadavky? Pri bezplatnom audite preveríme dokumentáciu aj to, ako osobné údaje spracúvate v praxi. Ak zistíme nedostatky, vysvetlíme vám, čo treba upraviť a ktoré kroky majú prednosť.
               </p>
            </div>
 
@@ -543,122 +642,93 @@ export const GDPRView: React.FC<{
                 "Cenová ponuka na mieru",
                 "Audit je nezáväzny a bezplatný"
               ].map((txt, i) => (
-                <div key={i} className="flex items-center gap-4 rounded-2xl border border-slate-200/70 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-orange/10 text-xs font-black text-brand-orange">✓</div>
+                <div key={i} className="flex items-center gap-4 rounded-2xl border border-slate-200/70 bg-white px-4 py-3.5 shadow-sm">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-orange/10 text-xs font-black text-brand-orange">✓</div>
                   <span className="font-bold text-brand-navy text-sm">{txt}</span>
                 </div>
               ))}
            </div>
-           <button onClick={scrollToForm} className="bg-brand-blue text-white px-6 py-3 sm:px-12 sm:py-5 rounded-2xl font-bold uppercase text-xs tracking-wider shadow-xl shadow-blue-500/20 hover:bg-brand-navy transition-all active:scale-95">Vyžiadať bezplatný audit</button>
+           <button type="button" onClick={scrollToForm} className="min-h-12 rounded-xl bg-brand-orange px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-orange-600">
+             Vyžiadať bezplatný audit
+           </button>
         </div>
       </section>
 
-      {/* 4 & 5. ZJEDNOTENÝ TMAVÝ BLOK (PROCES + FAKTY) */}
-      <div className="bg-[#002b4e] relative overflow-hidden">
-        <div id="gdpr-dark-zone-particles" className="absolute inset-0 z-0"></div>
-        <div className="absolute inset-0 bg-gradient-to-br from-[#003d6d]/40 to-brand-navy/60 pointer-events-none"></div>
-        
-        <div className="relative z-10 mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-24">
-          {/* Fakty o GDPR - monolitický prechod */}
-             <div className="grid lg:grid-cols-2 gap-16 items-start">
-
-             <div className="space-y-10 text-left relative z-10">
-                <div className="space-y-5">
-                  <style>{`@keyframes gdprKohoPulse { 0%, 100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(1.04); filter: brightness(1.05); } }`}</style>
-                  <h3 className="text-3xl md:text-4xl font-black text-brand-orange tracking-tighter leading-tight inline-block" style={isKohoPulsing ? { animation: 'gdprKohoPulse 1200ms ease-in-out 1' } : undefined}>Koho sa GDPR týka?</h3>
-                  <p className="text-white/40 font-medium italic border-l-4 border-brand-orange/30 pl-8 text-lg leading-relaxed">
-                    "...v súčasnej dobe je takmer nemožné predstaviť si podnikateľa, ktorý nespracúva žiadne osobné údaje."
-                  </p>
-                </div>
-                
-                <div className="space-y-4 rounded-3xl border border-white/10 bg-white/[0.055] p-7 shadow-2xl backdrop-blur-sm md:space-y-6 md:p-9">
-                  <div className="space-y-3">
-                    <h4 className="text-brand-orange font-bold text-sm md:text-base leading-tight">GDPR sa vzťahuje na firmy a živnostníkov</h4>
-                    <p className="text-white/60 text-sm leading-relaxed font-medium">
-                      ktorí spracúvajú osobné údaje, bez ohľadu na veľkosť alebo odvetvie. V praxi ide o väčšinu podnikateľov.
-                    </p>
-                    <p className="text-white/60 text-sm leading-relaxed font-medium">
-                      Bežné činnosti ako prevádzka webovej stránky, evidencia zákazníkov, komunikácia e-mailom alebo používanie kamerového systému predstavujú spracúvanie osobných údajov a zakladajú súvisiace povinnosti podľa Nariadenia GDPR a zákona č. 18/2018 Z. z.
-                    </p>
-                  </div>
-                  
-                  <div className="space-y-3">
-                    <h4 className="text-brand-orange font-bold text-sm md:text-base leading-tight">GDPR nie je jednorazová záležitosť</h4>
-                    <p className="text-white/60 text-sm leading-relaxed font-medium">
-                      Vypracovanie dokumentácie je len prvým krokom. Dôležité je, aby spracúvanie osobných údajov prebiehalo v súlade s právnymi predpismi aj v praxi.
-                    </p>
-                    <p className="text-white/60 text-sm leading-relaxed font-medium">
-                      Dokumentácia musí odrážať skutočný spôsob spracúvania osobných údajov v organizácii. Ak nezodpovedá reálnemu stavu alebo sa v praxi nepoužíva, nemusí byť pri kontrole považovaná za dostatočnú.
-                    </p>
-                    <p className="text-white/60 text-sm leading-relaxed font-medium">
-                      V prípade zistených nedostatkov môže dozorný orgán uložiť opatrenia na nápravu alebo sankcie.
-                    </p>
-                  </div>
-                </div>
+      <section className="gdpr-audience relative isolate overflow-hidden text-white" aria-labelledby="gdpr-audience-title">
+        <div id="gdpr-dark-zone-particles" className="pointer-events-none absolute inset-0 opacity-30"></div>
+        <div className="relative mx-auto grid max-w-7xl items-start gap-7 px-6 py-11 sm:px-10 lg:grid-cols-2 lg:gap-8 lg:py-14 min-[1100px]:grid-cols-[1.15fr_1fr] min-[1100px]:gap-9">
+          <div>
+            <h2 id="gdpr-audience-title" className="inline-block text-[clamp(1.9rem,3.45vw,2.9rem)] font-black leading-[1.08] tracking-tight" style={isKohoPulsing ? { animation: 'gdprKohoPulse 1200ms ease-in-out 1' } : undefined}>
+              Koho sa <em className="text-brand-orange">GDPR</em> týka?
+            </h2>
+            <blockquote className="mt-4 border-l-[3px] border-brand-orange pl-4 text-base italic leading-relaxed text-slate-300 sm:pl-6 sm:text-lg">
+              "...v súčasnej dobe je takmer nemožné predstaviť si podnikateľa, ktorý nespracúva žiadne osobné údaje."
+            </blockquote>
+            <div className="mt-5 space-y-5 lg:mt-6">
+              <div className="space-y-1.5 text-sm leading-[1.5] text-slate-200 sm:text-[15px]">
+                  <p><strong className="font-bold text-white">GDPR sa vzťahuje na firmy a živnostníkov</strong>{' '}ktorí spracúvajú osobné údaje, bez ohľadu na veľkosť alebo odvetvie. V praxi ide o väčšinu podnikateľov. Bežné činnosti ako prevádzka webovej stránky, evidencia zákazníkov, komunikácia e-mailom alebo používanie kamerového systému predstavujú spracúvanie osobných údajov a zakladajú súvisiace povinnosti podľa Nariadenia GDPR a zákona o ochrane osobných údajov.</p>
               </div>
-
-             <div className="relative z-10 space-y-6">
-               <div className="rounded-3xl border border-white/10 bg-white/[0.055] p-6 shadow-2xl backdrop-blur-sm md:p-8">
-                 <h4 className="text-2xl font-bold text-white tracking-tight leading-tight">GDPR sa týka aj vás, ak…</h4>
-                 <div className="mt-6 space-y-3">
-                   <div className="flex flex-col items-center gap-3 p-4 sm:p-4 sm:flex-row sm:items-center sm:gap-4 rounded-2xl bg-white/5 border border-white/10">
-                     <div className="w-10 h-10 rounded-2xl bg-brand-orange/20 text-brand-orange flex items-center justify-center shrink-0"><Globe size={18} /></div>
-                     <div className="text-white/70 text-sm font-medium leading-relaxed text-center sm:text-left">prevádzkujete webovú stránku alebo e-shop</div>
-                   </div>
-                   <div className="flex flex-col items-center gap-3 p-4 sm:p-4 sm:flex-row sm:items-center sm:gap-4 rounded-2xl bg-white/5 border border-white/10">
-                     <div className="w-10 h-10 rounded-2xl bg-brand-orange/20 text-brand-orange flex items-center justify-center shrink-0"><Users size={18} /></div>
-                     <div className="text-white/70 text-sm font-medium leading-relaxed text-center sm:text-left">ste zamestnávateľom alebo spolupracujete so SZČO </div>
-                   </div>
-                   <div className="flex flex-col items-center gap-3 p-4 sm:p-4 sm:flex-row sm:items-center sm:gap-4 rounded-2xl bg-white/5 border border-white/10">
-                     <div className="w-10 h-10 rounded-2xl bg-brand-orange/20 text-brand-orange flex items-center justify-center shrink-0"><FileText size={18} /></div>
-                     <div className="text-white/70 text-sm font-medium leading-relaxed text-center sm:text-left">evidujete zákazníkov, klientov alebo obchodných partnerov</div>
-                   </div>
-                   <div className="flex flex-col items-center gap-3 p-4 sm:p-4 sm:flex-row sm:items-center sm:gap-4 rounded-2xl bg-white/5 border border-white/10">
-                     <div className="w-10 h-10 rounded-2xl bg-brand-orange/20 text-brand-orange flex items-center justify-center shrink-0"><Mail size={18} /></div>
-                     <div className="text-white/70 text-sm font-medium leading-relaxed text-center sm:text-left">komunikujete e-mailom alebo spracúvate kontaktné údaje</div>
-                   </div>
-                   <div className="flex flex-col items-center gap-3 p-4 sm:p-4 sm:flex-row sm:items-center sm:gap-4 rounded-2xl bg-white/5 border border-white/10">
-                     <div className="w-10 h-10 rounded-2xl bg-brand-orange/20 text-brand-orange flex items-center justify-center shrink-0"><Target size={18} /></div>
-                     <div className="text-white/70 text-sm font-medium leading-relaxed text-center sm:text-left">využívate marketing, newsletter alebo databázy kontaktov</div>
-                   </div>
-                   <div className="flex flex-col items-center gap-3 p-4 sm:p-4 sm:flex-row sm:items-center sm:gap-4 rounded-2xl bg-white/5 border border-white/10">
-                     <div className="w-10 h-10 rounded-2xl bg-brand-orange/20 text-brand-orange flex items-center justify-center shrink-0"><Camera size={18} /></div>
-                     <div className="text-white/70 text-sm font-medium leading-relaxed text-center sm:text-left">používate kamerové, dochádzkové alebo GPS systémy</div>
-                   </div>
-                 </div>
-               </div>
-             </div>
+              <div className="space-y-1.5 text-sm leading-[1.5] text-slate-200 sm:text-[15px]">
+                  <h3 className="text-base font-bold leading-snug tracking-tight text-white sm:text-lg">GDPR nie je jednorazová záležitosť</h3>
+                  <p>Vypracovanie dokumentácie je len prvým krokom. Dôležité je, aby spracúvanie osobných údajov prebiehalo v súlade s právnymi predpismi aj v praxi.</p>
+                  <p>Dokumentácia musí odrážať skutočný spôsob spracúvania osobných údajov v organizácii. Ak nezodpovedá reálnemu stavu alebo sa v praxi nepoužíva, nemusí byť pri kontrole považovaná za dostatočnú.</p>
+              </div>
+            </div>
+          </div>
+          <div className="rounded-[20px] border border-white/[.08] bg-white/[.045] px-4 py-5 sm:px-5 sm:py-6 lg:mt-5">
+            <h3 className="text-xl font-bold leading-tight tracking-tight sm:text-2xl">GDPR sa týka aj vás, ak…</h3>
+            <ul className="mt-4 space-y-2.5">
+              {[
+                'prevádzkujete webovú stránku alebo e-shop',
+                'ste zamestnávateľom alebo spolupracujete so SZČO',
+                'evidujete zákazníkov, klientov alebo obchodných partnerov',
+                'komunikujete e-mailom alebo spracúvate kontaktné údaje',
+                'využívate marketing, newsletter alebo databázy kontaktov',
+                'používate kamerové, dochádzkové alebo GPS systémy',
+              ].map(text => (
+                <li key={text} className="flex min-h-[40px] items-center gap-2.5 rounded-lg bg-white/[.035] px-2.5 py-1.5 text-[13px] leading-snug text-slate-100 min-[1100px]:whitespace-nowrap min-[1240px]:text-sm">
+                  <CheckCircle2 size={16} strokeWidth={1.7} className="shrink-0 text-brand-orange" aria-hidden="true" />
+                  <span>{text}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* 6. FORMULÁR - Closer to previous section */}
-      <section id="kontaktny-formular" className="relative overflow-hidden bg-[#f8fafc]">
-         <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_25%,rgba(247,148,29,.08),transparent_25%)]"></div>
-         <div className="relative z-10 mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:py-24">
-            <div className="grid lg:grid-cols-2 gap-20 items-center">
-               <div className="space-y-8 text-left">
+      <section id="kontaktny-formular" className="service-contact">
+         <span className="service-contact__waves" aria-hidden="true" />
+         <div className="service-contact__wrap">
+            <div className="service-contact__grid">
+               <div className="service-contact__intro">
                   <div className="space-y-4">
-                    <div className="text-brand-orange font-black text-[10px] uppercase tracking-[0.4em]">ozvite sa nám</div>
+                    <p className="service-contact__label">Ozvite sa nám</p>
                     <h2 className="text-3xl md:text-5xl font-black text-brand-navy tracking-tighter leading-tight">GDPR nemusí byť <br/><span className="text-brand-orange italic">záťaž</span></h2>
-                    <p className="text-lg text-slate-500 font-medium leading-relaxed max-w-md">
+                    <p className="service-contact__description">
                       Zverte to odborníkom. Stačí pár riadkov a obratom vám navrhneme riešenie šité na mieru pre váš biznis.
                     </p>
                   </div>
                   
-                  <div className="flex flex-col gap-5">
-                    <div className="group cursor-pointer" onClick={() => window.location.href="tel:+421948225713"}>
-                      <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">telefónne číslo</p>
-                      <p className="text-xl font-black text-brand-navy group-hover:text-brand-orange transition-colors">+421 948 225 713</p>
-                    </div>
-                    <div className="group cursor-pointer" onClick={() => window.location.href="mailto:sluzby@lordsbenison.eu"}>
-                      <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">e-mail</p>
-                      <p className="text-xl font-black text-brand-navy group-hover:text-brand-orange transition-colors">sluzby@lordsbenison.eu</p>
-                    </div>
+                  <div className="service-contact__channels">
+                    <a href="tel:+421948225713" className="service-contact__channel">
+                      <span className="service-contact__icon"><Phone size={24} aria-hidden="true" /></span>
+                      <span>
+                        <span className="service-contact__channel-label">Telefónne číslo</span>
+                        <strong>+421 948 225 713</strong>
+                      </span>
+                    </a>
+                    <a href="mailto:sluzby@lordsbenison.eu" className="service-contact__channel">
+                      <span className="service-contact__icon"><Mail size={24} aria-hidden="true" /></span>
+                      <span>
+                        <span className="service-contact__channel-label">E-mail</span>
+                        <strong>sluzby@lordsbenison.eu</strong>
+                      </span>
+                    </a>
                   </div>
                </div>
 
-               <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_30px_80px_-30px_rgba(0,43,78,0.28)] md:p-10">
+               <div id="gdpr-consultation-card" className="scroll-mt-24 relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_30px_80px_-30px_rgba(0,43,78,0.28)] md:p-10">
                   <form className="space-y-4 font-sans" onSubmit={handleSubmit}>
                     <input
                       type="text"
@@ -845,7 +915,7 @@ export const GDPRView: React.FC<{
             <div className="p-4 md:p-6 space-y-4">
               <div className="space-y-4 text-slate-600 leading-relaxed text-sm md:text-base">
                 <p>
-                  <strong>Prevádzkovateľ je povinný</strong> zabezpečiť, aby spracúvanie osobných údajov prebiehalo v súlade s Nariadením GDPR a zákonom č. 18/2018 Z. z. Zároveň musí vedieť tento súlad preukázať (zásada zodpovednosti).
+                  <strong>Prevádzkovateľ je povinný</strong> zabezpečiť, aby spracúvanie osobných údajov prebiehalo v súlade s Nariadením GDPR a zákonom o ochrane osobných údajov. Zároveň musí vedieť tento súlad preukázať (zásada zodpovednosti).
                 </p>
                 <p>
                   Z tohto dôvodu vykonáva primeranú kontrolnú činnosť zameranú na overenie, či prijaté technické a organizačné opatrenia fungujú v praxi a či spracúvanie osobných údajov prebieha zákonným spôsobom.
