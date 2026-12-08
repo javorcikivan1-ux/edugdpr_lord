@@ -4,9 +4,11 @@ export const appRoutes = new Set([
   '/gdpr',
   '/vop',
   '/aml',
-  '/legalsync-info',
+  '/aml_dotaznik_uctovna_kancelaria',
   '/aml_dotaznik_realitna_kancelaria',
   '/aml_cenova_ponuka',
+  '/legalsync',
+  '/legalsync-info',
   '/blog',
   '/trainings-info',
   '/skolenia',
@@ -25,7 +27,8 @@ export const appRoutes = new Set([
   '/historia',
   '/admin/editor-skoleni',
   '/admin/dopyty-nakup',
-  '/admin/klienti'
+  '/admin/klienti',
+  '/admin/legalsync'
 ]);
 
 export const dynamicRoutePatterns = [

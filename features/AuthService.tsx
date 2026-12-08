@@ -24,7 +24,7 @@ export interface AuthState {
 const AuthContext = createContext<{
   state: AuthState;
   login: (email: string, password: string) => Promise<boolean>;
-  logout: () => void;
+  logout: () => Promise<void>;
   isAdmin: () => boolean;
   isCompanyAdmin: () => boolean;
   isEmployee: () => boolean;
@@ -74,6 +74,31 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     };
   };
 
+  const resolveComplyoUser = async (authUser: any): Promise<User | null> => {
+    const meta = authUser.user_metadata || {};
+    if (meta.role === 'SUPER_ADMIN' || authUser.email === 'sluzby@lordsbenison.eu' || meta.role === 'COMPANY') {
+      return mapUser(authUser);
+    }
+
+    const { data: employee, error } = await supabase
+      .from('employees')
+      .select('id, company_token')
+      .eq('id', authUser.id)
+      .maybeSingle();
+
+    if (error || !employee?.company_token) return null;
+    return mapUser(authUser);
+  };
+
+  const applySupabaseUser = async (authUser: any | null) => {
+    if (!authUser) {
+      setState({ user: null, isAuthenticated: false, loading: false, error: null });
+      return;
+    }
+    const complyoUser = await resolveComplyoUser(authUser);
+    setState({ user: complyoUser, isAuthenticated: Boolean(complyoUser), loading: false, error: null });
+  };
+
   const checkUser = async () => {
     try {
       // DEMO režim má prioritu pred Supabase session
@@ -84,7 +109,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
       const { data: { session } } = await supabase.auth.getSession();
       if (session?.user) {
-        setState({ user: mapUser(session.user), isAuthenticated: true, loading: false, error: null });
+        await applySupabaseUser(session.user);
       } else {
         setState({ user: null, isAuthenticated: false, loading: false, error: null });
       }
@@ -107,11 +132,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     // V DEMO režime nechceme, aby Supabase onAuthStateChange prepisoval lokálny demo stav.
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       if (isDemoMode()) return;
-      if (session?.user) {
-        setState({ user: mapUser(session.user), isAuthenticated: true, loading: false, error: null });
-      } else {
-        setState({ user: null, isAuthenticated: false, loading: false, error: null });
-      }
+      window.setTimeout(() => void applySupabaseUser(session?.user || null), 0);
     });
 
     // Sync demo role / zapnutie-vypnutie dema v rámci tej istej karty

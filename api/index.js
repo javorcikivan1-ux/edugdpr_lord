@@ -26,6 +26,7 @@ const publicRoutes = new Set([
   '/gdpr',
   '/vop',
   '/aml',
+  '/legalsync',
   '/legalsync-info',
   '/aml_dotaznik_uctovna_kancelaria',
   '/aml_dotaznik_realitna_kancelaria',
@@ -48,7 +49,8 @@ const publicRoutes = new Set([
   '/historia',
   '/admin/editor-skoleni',
   '/admin/dopyty-nakup',
-  '/admin/klienti'
+  '/admin/klienti',
+  '/admin/legalsync'
 ])
 
 const dynamicRoutePatterns = [

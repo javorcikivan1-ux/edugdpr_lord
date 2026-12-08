@@ -1,0 +1,1 @@
+import{o as e,t}from"../chunks/chunk-CCT-s9aZ.js";var n=e(),r={Page:()=>(0,n.jsx)(t,{})};export{r as default};

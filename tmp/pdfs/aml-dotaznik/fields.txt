@@ -1,0 +1,1613 @@
+PAGES 17
+FIELDS 209
+1. company_name | type=/Tx | value=
+2. ico | type=/Tx | value=
+3. q2 | type=/Ch | value=Vyberte
+4. address | type=/Tx | value=
+5. q2_other | type=/Tx | value=
+6. representative_name | type=/Tx | value=
+7. company_email | type=/Tx | value=
+8. company_phone | type=/Tx | value=
+9. contact_name | type=/Tx | value=
+10. contact_email | type=/Tx | value=
+11. contact_phone | type=/Tx | value=
+12. q5__0 | type=/Btn | value=/Off
+13. q5__1 | type=/Btn | value=/Off
+14. q5__2 | type=/Btn | value=/Off
+15. q5__3 | type=/Btn | value=/Off
+16. q5__4 | type=/Btn | value=/Off
+17. q5__5 | type=/Btn | value=/Off
+18. q5__6 | type=/Btn | value=/Off
+19. q5__7 | type=/Btn | value=/Off
+20. q5__8 | type=/Btn | value=/Off
+21. q5__9 | type=/Btn | value=/Off
+22. q5__10 | type=/Btn | value=/Off
+23. q5__11 | type=/Btn | value=/Off
+24. q5__12 | type=/Btn | value=/Off
+25. q5__13 | type=/Btn | value=/Off
+26. q5__14 | type=/Btn | value=/Off
+27. q5__15 | type=/Btn | value=/Off
+28. q5__16 | type=/Btn | value=/Off
+29. q5__17 | type=/Btn | value=/Off
+30. q5__18 | type=/Btn | value=/Off
+31. q5__19 | type=/Btn | value=/Off
+32. q5_other | type=/Tx | value=
+33. client_count | type=/Tx | value=
+34. q10__0 | type=/Btn | value=/Off
+35. q10__1 | type=/Btn | value=/Off
+36. q10__2 | type=/Btn | value=/Off
+37. q10__3 | type=/Btn | value=/Off
+38. q10__4 | type=/Btn | value=/Off
+39. q10__5 | type=/Btn | value=/Off
+40. q10__6 | type=/Btn | value=/Off
+41. q10__7 | type=/Btn | value=/Off
+42. q10__8 | type=/Btn | value=/Off
+43. q10__9 | type=/Btn | value=/Off
+44. q10__10 | type=/Btn | value=/Off
+45. q10__11 | type=/Btn | value=/Off
+46. q10__12 | type=/Btn | value=/Off
+47. q10__13 | type=/Btn | value=/Off
+48. q10__14 | type=/Btn | value=/Off
+49. q10__15 | type=/Btn | value=/Off
+50. q10__16 | type=/Btn | value=/Off
+51. q10__17 | type=/Btn | value=/Off
+52. q10__18 | type=/Btn | value=/Off
+53. q10__19 | type=/Btn | value=/Off
+54. q10_other | type=/Tx | value=
+55. foreign_links | type=/Btn | value=None
+56. foreign_countries__0__country | type=/Tx | value=
+57. foreign_countries__0__link | type=/Tx | value=
+58. foreign_countries__0__area | type=/Tx | value=
+59. foreign_countries__0__scope | type=/Tx | value=
+60. foreign_countries__1__country | type=/Tx | value=
+61. foreign_countries__1__link | type=/Tx | value=
+62. foreign_countries__1__area | type=/Tx | value=
+63. foreign_countries__1__scope | type=/Tx | value=
+64. employee_count | type=/Tx | value=
+65. external_count | type=/Tx | value=
+66. employees_aml | type=/Btn | value=None
+67. q14 | type=/Btn | value=None
+68. q14_other | type=/Tx | value=
+69. q16 | type=/Btn | value=None
+70. branches__0__name | type=/Tx | value=
+71. branches__0__address | type=/Tx | value=
+72. branches__0__country | type=/Tx | value=
+73. branches__0__manager | type=/Tx | value=
+74. branches__1__name | type=/Tx | value=
+75. branches__1__address | type=/Tx | value=
+76. branches__1__country | type=/Tx | value=
+77. branches__1__manager | type=/Tx | value=
+78. q78 | type=/Tx | value=
+79. aml_existing_system | type=/Btn | value=None
+80. q24__0 | type=/Btn | value=/Off
+81. q24__1 | type=/Btn | value=/Off
+82. q24__2 | type=/Btn | value=/Off
+83. q24__3 | type=/Btn | value=/Off
+84. q24__4 | type=/Btn | value=/Off
+85. q24__5 | type=/Btn | value=/Off
+86. q24_other | type=/Tx | value=
+87. kuv_process | type=/Tx | value=
+88. q25__0 | type=/Btn | value=/Off
+89. q25__1 | type=/Btn | value=/Off
+90. q25__2 | type=/Btn | value=/Off
+91. q25__3 | type=/Btn | value=/Off
+92. q25__4 | type=/Btn | value=/Off
+93. q25__5 | type=/Btn | value=/Off
+94. q25__6 | type=/Btn | value=/Off
+95. q25__7 | type=/Btn | value=/Off
+96. q25__8 | type=/Btn | value=/Off
+97. q25_other | type=/Tx | value=
+98. q26 | type=/Tx | value=
+99. q27 | type=/Tx | value=
+100. q29 | type=/Tx | value=
+101. risk_assigned | type=/Btn | value=None
+102. q30 | type=/Btn | value=None
+103. q30_detail | type=/Tx | value=
+104. enhanced | type=/Btn | value=None
+105. enhanced_detail | type=/Tx | value=
+106. q31 | type=/Btn | value=None
+107. q33_detail | type=/Tx | value=
+108. q34 | type=/Tx | value=
+109. q35 | type=/Btn | value=None
+110. q36 | type=/Btn | value=None
+111. q37 | type=/Btn | value=None
+112. q37_detail | type=/Tx | value=
+113. refusal_stage__0 | type=/Btn | value=/Off
+114. refusal_stage__1 | type=/Btn | value=/Off
+115. ownership_flags__0 | type=/Btn | value=/Off
+116. ownership_flags__1 | type=/Btn | value=/Off
+117. ownership_flags__2 | type=/Btn | value=/Off
+118. ownership_flags__3 | type=/Btn | value=/Off
+119. ownership_flags__4 | type=/Btn | value=/Off
+120. ownership_flags__5 | type=/Btn | value=/Off
+121. ownership_note | type=/Tx | value=
+122. q63 | type=/Btn | value=None
+123. pep_resolution | type=/Tx | value=
+124. q64 | type=/Btn | value=None
+125. q64_detail | type=/Tx | value=
+126. sanctions_resolution | type=/Tx | value=
+127. risk_matrix__third_party | type=/Btn | value=None
+128. risk_matrix__no_business_link | type=/Btn | value=None
+129. risk_matrix__related_loans | type=/Btn | value=None
+130. risk_matrix__advances | type=/Btn | value=None
+131. risk_matrix__minimal_operations | type=/Btn | value=None
+132. risk_matrix__cash | type=/Btn | value=None
+133. risk_matrix__foreign_payments | type=/Btn | value=None
+134. risk_matrix__complex_ownership | type=/Btn | value=None
+135. risk_matrix__profile_mismatch | type=/Btn | value=None
+136. risk_note | type=/Tx | value=
+137. crypto_clients | type=/Btn | value=None
+138. crypto_use__0 | type=/Btn | value=/Off
+139. crypto_use__1 | type=/Btn | value=/Off
+140. crypto_use__2 | type=/Btn | value=/Off
+141. crypto_use__3 | type=/Btn | value=/Off
+142. crypto_use__4 | type=/Btn | value=/Off
+143. crypto_use_other | type=/Tx | value=
+144. q44_detail | type=/Tx | value=
+145. q57 | type=/Btn | value=None
+146. q57_detail | type=/Tx | value=
+147. q58__0 | type=/Btn | value=/Off
+148. q58__1 | type=/Btn | value=/Off
+149. q58__2 | type=/Btn | value=/Off
+150. q58__3 | type=/Btn | value=/Off
+151. q58__4 | type=/Btn | value=/Off
+152. q58__5 | type=/Btn | value=/Off
+153. q58__6 | type=/Btn | value=/Off
+154. q58__7 | type=/Btn | value=/Off
+155. q58__8 | type=/Btn | value=/Off
+156. q58__9 | type=/Btn | value=/Off
+157. q58__10 | type=/Btn | value=/Off
+158. q58__11 | type=/Btn | value=/Off
+159. q58__12 | type=/Btn | value=/Off
+160. q58_other | type=/Tx | value=
+161. fsj_registration | type=/Btn | value=None
+162. q69 | type=/Btn | value=None
+163. q70 | type=/Btn | value=None
+164. payment_controls | type=/Tx | value=
+165. q71 | type=/Btn | value=None
+166. q71_detail | type=/Tx | value=
+167. aml_first | type=/Tx | value=
+168. aml_last | type=/Tx | value=
+169. aml_role | type=/Tx | value=
+170. aml_phone | type=/Tx | value=
+171. aml_email | type=/Tx | value=
+172. aml_statutory | type=/Btn | value=None
+173. aml_deputy | type=/Btn | value=None
+174. deputy_first | type=/Tx | value=
+175. deputy_last | type=/Tx | value=
+176. deputy_role | type=/Tx | value=
+177. deputy_phone | type=/Tx | value=
+178. deputy_email | type=/Tx | value=
+179. systems | type=/Tx | value=
+180. q85__0 | type=/Btn | value=/Off
+181. q85__1 | type=/Btn | value=/Off
+182. q85__2 | type=/Btn | value=/Off
+183. q85__3 | type=/Btn | value=/Off
+184. q85__4 | type=/Btn | value=/Off
+185. q85__5 | type=/Btn | value=/Off
+186. q85__6 | type=/Btn | value=/Off
+187. q85_other | type=/Tx | value=
+188. q89 | type=/Btn | value=None
+189. q90 | type=/Btn | value=None
+190. q90_detail | type=/Tx | value=
+191. remediation | type=/Tx | value=
+192. q91 | type=/Btn | value=None
+193. q91_detail | type=/Tx | value=
+194. documents_available__0 | type=/Btn | value=/Off
+195. documents_available__1 | type=/Btn | value=/Off
+196. documents_available__2 | type=/Btn | value=/Off
+197. documents_available__3 | type=/Btn | value=/Off
+198. documents_available__4 | type=/Btn | value=/Off
+199. documents_available__5 | type=/Btn | value=/Off
+200. documents_available__6 | type=/Btn | value=/Off
+201. documents_available__7 | type=/Btn | value=/Off
+202. documents_available__8 | type=/Btn | value=/Off
+203. documents_available__9 | type=/Btn | value=/Off
+204. attachments_note | type=/Tx | value=
+205. additional_context | type=/Tx | value=
+206. confirmed | type=/Btn | value=/Off
+207. filled_by | type=/Tx | value=
+208. filled_role | type=/Tx | value=
+209. filled_date | type=/Tx | value=
+---FIELD METADATA---
+company_name | tooltip=Prečo je údaj potrebný:
+Potrebujeme jednoznačne určiť povinnú osobu a prispôsobiť jej program veľkosti, štruktúre a činnosti. Názov, sídlo alebo miesto podnikania a IČO sa používajú aj pri hlásení NOO. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na individualizáciu dokumentácie.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 17 ods. 3 písm. a) zákona č. 297/2008 Z. z. | options=None
+ico | tooltip=Prečo je údaj potrebný:
+Potrebujeme jednoznačne určiť povinnú osobu a prispôsobiť jej program veľkosti, štruktúre a činnosti. Názov, sídlo alebo miesto podnikania a IČO sa používajú aj pri hlásení NOO. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na individualizáciu dokumentácie.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 17 ods. 3 písm. a) zákona č. 297/2008 Z. z. | options=None
+q2 | tooltip=Prečo je údaj potrebný:
+Potrebujeme jednoznačne určiť povinnú osobu a prispôsobiť jej program veľkosti, štruktúre a činnosti. Názov, sídlo alebo miesto podnikania a IČO sa používajú aj pri hlásení NOO. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na individualizáciu dokumentácie.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 17 ods. 3 písm. a) zákona č. 297/2008 Z. z. | options=[['Vyberte', 'Vyberte možnosť'], ['v0', 'SZČO'], ['v1', 's.r.o.'], ['v2', 'a.s.'], ['v3', 'Iná']]
+address | tooltip=Prečo je údaj potrebný:
+Potrebujeme jednoznačne určiť povinnú osobu a prispôsobiť jej program veľkosti, štruktúre a činnosti. Názov, sídlo alebo miesto podnikania a IČO sa používajú aj pri hlásení NOO. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na individualizáciu dokumentácie.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 17 ods. 3 písm. a) zákona č. 297/2008 Z. z. | options=None
+q2_other | tooltip=Iné – uveďte vlastnú odpoveď | options=None
+representative_name | tooltip=Štatutárny orgán | options=None
+company_email | tooltip=E-mail | options=None
+company_phone | tooltip=Telefón | options=None
+contact_name | tooltip=Kontaktná osoba | options=None
+contact_email | tooltip=E-mail kontaktnej osoby | options=None
+contact_phone | tooltip=Telefón kontaktnej osoby | options=None
+q5__0 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5__1 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5__2 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5__3 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5__4 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5__5 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5__6 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5__7 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5__8 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5__9 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5__10 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5__11 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5__12 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5__13 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5__14 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5__15 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5__16 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5__17 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5__18 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5__19 | tooltip=Prečo je údaj potrebný:
+Rozsah služieb ovplyvňuje riziko: spracovanie podkladov, disponovanie účtom či manipulácia s hotovosťou vytvárajú rozdielne situácie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na prispôsobenie programu predmetu činnosti a určenie rizík.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. a) až c) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+q5_other | tooltip=Iné – uveďte vlastnú odpoveď | options=None
+client_count | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na určenie reálneho rozsahu činnosti a primerané nastavenie zodpovedností, kontrol a AML procesov. Neexistuje univerzálny počet klientov určujúci rovnaký postup pre každého.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20a ods. 1 a 2 zákona č. 297/2008 Z. z. | options=None
+q10__0 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10__1 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10__2 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10__3 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10__4 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10__5 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10__6 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10__7 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10__8 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10__9 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10__10 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10__11 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10__12 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10__13 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10__14 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10__15 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10__16 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10__17 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10__18 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10__19 | tooltip=Prečo je údaj potrebný:
+Typ klienta a jeho podnikanie sú vstupmi do povinného hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rizikový profil klientely a primerané opatrenia. Samotné odvetvie automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; príloha č. 2 zákona č. 297/2008 Z. z. | options=None
+q10_other | tooltip=Iné – uveďte vlastnú odpoveď | options=None
+foreign_links | tooltip=Prečo je údaj potrebný:
+Geografická oblasť je súčasťou hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na geografické rizikové faktory. Pri osobách usadených vo vysokorizikových krajinách sa uplatňuje zvýšená starostlivosť; samotná zahraničná väzba nie je automaticky vysoké riziko.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 12 ods. 1 a ods. 2 písm. d) zákona č. 297/2008 Z. z.; príloha č. 2 bod 3 zákona č. 297/2008 Z. z. | options=None
+foreign_countries__0__country | tooltip=Krajina | options=None
+foreign_countries__0__link | tooltip=Druh väzby | options=None
+foreign_countries__0__area | tooltip=Územie | options=None
+foreign_countries__0__scope | tooltip=Rozsah alebo podiel väzby | options=None
+foreign_countries__1__country | tooltip=Krajina | options=None
+foreign_countries__1__link | tooltip=Druh väzby | options=None
+foreign_countries__1__area | tooltip=Územie | options=None
+foreign_countries__1__scope | tooltip=Rozsah alebo podiel väzby | options=None
+employee_count | tooltip=Prečo je údaj potrebný:
+Program má zohľadňovať veľkosť a organizačnú štruktúru. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na priradenie AML úloh, oznamovania, školení a kontroly jednotlivým pracovným pozíciám. Mená všetkých pracovníkov na tento účel nepotrebujeme.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. e), i), j) a k) zákona č. 297/2008 Z. z.; § 20 ods. 3 zákona č. 297/2008 Z. z. | options=None
+external_count | tooltip=Prečo je údaj potrebný:
+Program má zohľadňovať veľkosť a organizačnú štruktúru. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na priradenie AML úloh, oznamovania, školení a kontroly jednotlivým pracovným pozíciám. Mená všetkých pracovníkov na tento účel nepotrebujeme.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. e), i), j) a k) zákona č. 297/2008 Z. z.; § 20 ods. 3 zákona č. 297/2008 Z. z. | options=None
+employees_aml | tooltip=Prečo je údaj potrebný:
+Program má zohľadňovať veľkosť a organizačnú štruktúru. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na priradenie AML úloh, oznamovania, školení a kontroly jednotlivým pracovným pozíciám. Mená všetkých pracovníkov na tento účel nepotrebujeme.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. e), i), j) a k) zákona č. 297/2008 Z. z.; § 20 ods. 3 zákona č. 297/2008 Z. z. | options=None
+q14 | tooltip=Prečo je údaj potrebný:
+Program má zohľadňovať veľkosť a organizačnú štruktúru. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na priradenie AML úloh, oznamovania, školení a kontroly jednotlivým pracovným pozíciám. Mená všetkých pracovníkov na tento účel nepotrebujeme.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. e), i), j) a k) zákona č. 297/2008 Z. z.; § 20 ods. 3 zákona č. 297/2008 Z. z. | options=None
+q14_other | tooltip=Iné – uveďte vlastnú odpoveď | options=None
+q16 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rozdelenie zodpovedností medzi pracoviskami a prispôsobenie programu organizačnej štruktúre. Pri zahraničných pobočkách treba posúdiť aj osobitné pravidlá.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20a ods. 3 zákona č. 297/2008 Z. z.; § 21 ods. 4 zákona č. 297/2008 Z. z. | options=None
+branches__0__name | tooltip=Názov | options=None
+branches__0__address | tooltip=Adresa | options=None
+branches__0__country | tooltip=Krajina | options=None
+branches__0__manager | tooltip=Zodpovedná pozícia | options=None
+branches__1__name | tooltip=Názov | options=None
+branches__1__address | tooltip=Adresa | options=None
+branches__1__country | tooltip=Krajina | options=None
+branches__1__manager | tooltip=Zodpovedná pozícia | options=None
+q78 | tooltip=Prečo je údaj potrebný:
+Program má zohľadňovať veľkosť a organizačnú štruktúru. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na priradenie AML úloh, oznamovania, školení a kontroly jednotlivým pracovným pozíciám. Mená všetkých pracovníkov na tento účel nepotrebujeme.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. e), i), j) a k) zákona č. 297/2008 Z. z.; § 20 ods. 3 zákona č. 297/2008 Z. z. | options=None
+aml_existing_system | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na rozlíšenie tvorby nového systému od aktualizácie existujúcich postupov. Povinná osoba musí mať aktuálny program a primerané hodnotenie rizík.
+
+Právny základ:
+§ 20 ods. 1 a 2 zákona č. 297/2008 Z. z.; § 20a ods. 1 a 2 zákona č. 297/2008 Z. z. | options=None
+q24__0 | tooltip=Prečo je údaj potrebný:
+Základná starostlivosť zahŕňa identifikáciu klienta a overenie jeho identifikácie. Zisťujeme dnešný postup, aby sme vedeli určiť potrebné úpravy. Samotná kópia dokladu alebo údaj v registri nemusí pokrývať celý postup. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. a) zákona č. 297/2008 Z. z.; § 7 zákona č. 297/2008 Z. z.; § 8 zákona č. 297/2008 Z. z. | options=None
+q24__1 | tooltip=Prečo je údaj potrebný:
+Základná starostlivosť zahŕňa identifikáciu klienta a overenie jeho identifikácie. Zisťujeme dnešný postup, aby sme vedeli určiť potrebné úpravy. Samotná kópia dokladu alebo údaj v registri nemusí pokrývať celý postup. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. a) zákona č. 297/2008 Z. z.; § 7 zákona č. 297/2008 Z. z.; § 8 zákona č. 297/2008 Z. z. | options=None
+q24__2 | tooltip=Prečo je údaj potrebný:
+Základná starostlivosť zahŕňa identifikáciu klienta a overenie jeho identifikácie. Zisťujeme dnešný postup, aby sme vedeli určiť potrebné úpravy. Samotná kópia dokladu alebo údaj v registri nemusí pokrývať celý postup. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. a) zákona č. 297/2008 Z. z.; § 7 zákona č. 297/2008 Z. z.; § 8 zákona č. 297/2008 Z. z. | options=None
+q24__3 | tooltip=Prečo je údaj potrebný:
+Základná starostlivosť zahŕňa identifikáciu klienta a overenie jeho identifikácie. Zisťujeme dnešný postup, aby sme vedeli určiť potrebné úpravy. Samotná kópia dokladu alebo údaj v registri nemusí pokrývať celý postup. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. a) zákona č. 297/2008 Z. z.; § 7 zákona č. 297/2008 Z. z.; § 8 zákona č. 297/2008 Z. z. | options=None
+q24__4 | tooltip=Prečo je údaj potrebný:
+Základná starostlivosť zahŕňa identifikáciu klienta a overenie jeho identifikácie. Zisťujeme dnešný postup, aby sme vedeli určiť potrebné úpravy. Samotná kópia dokladu alebo údaj v registri nemusí pokrývať celý postup. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. a) zákona č. 297/2008 Z. z.; § 7 zákona č. 297/2008 Z. z.; § 8 zákona č. 297/2008 Z. z. | options=None
+q24__5 | tooltip=Prečo je údaj potrebný:
+Základná starostlivosť zahŕňa identifikáciu klienta a overenie jeho identifikácie. Zisťujeme dnešný postup, aby sme vedeli určiť potrebné úpravy. Samotná kópia dokladu alebo údaj v registri nemusí pokrývať celý postup. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. a) zákona č. 297/2008 Z. z.; § 7 zákona č. 297/2008 Z. z.; § 8 zákona č. 297/2008 Z. z. | options=None
+q24_other | tooltip=Iné – uveďte vlastnú odpoveď | options=None
+kuv_process | tooltip=Prečo je údaj potrebný:
+Starostlivosť zahŕňa identifikáciu KÚV a primerané overenie zo spoľahlivých zdrojov vrátane vlastníckej a riadiacej štruktúry. Pri overovaní sa nemožno spoliehať výlučne na register právnických osôb. KÚV je fyzická osoba, ktorá klienta v konečnom dôsledku vlastní alebo kontroluje. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. b) zákona č. 297/2008 Z. z.; § 6a zákona č. 297/2008 Z. z. | options=None
+q25__0 | tooltip=Prečo je údaj potrebný:
+Starostlivosť zahŕňa identifikáciu KÚV a primerané overenie zo spoľahlivých zdrojov vrátane vlastníckej a riadiacej štruktúry. Pri overovaní sa nemožno spoliehať výlučne na register právnických osôb. KÚV je fyzická osoba, ktorá klienta v konečnom dôsledku vlastní alebo kontroluje. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. b) zákona č. 297/2008 Z. z.; § 6a zákona č. 297/2008 Z. z. | options=None
+q25__1 | tooltip=Prečo je údaj potrebný:
+Starostlivosť zahŕňa identifikáciu KÚV a primerané overenie zo spoľahlivých zdrojov vrátane vlastníckej a riadiacej štruktúry. Pri overovaní sa nemožno spoliehať výlučne na register právnických osôb. KÚV je fyzická osoba, ktorá klienta v konečnom dôsledku vlastní alebo kontroluje. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. b) zákona č. 297/2008 Z. z.; § 6a zákona č. 297/2008 Z. z. | options=None
+q25__2 | tooltip=Prečo je údaj potrebný:
+Starostlivosť zahŕňa identifikáciu KÚV a primerané overenie zo spoľahlivých zdrojov vrátane vlastníckej a riadiacej štruktúry. Pri overovaní sa nemožno spoliehať výlučne na register právnických osôb. KÚV je fyzická osoba, ktorá klienta v konečnom dôsledku vlastní alebo kontroluje. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. b) zákona č. 297/2008 Z. z.; § 6a zákona č. 297/2008 Z. z. | options=None
+q25__3 | tooltip=Prečo je údaj potrebný:
+Starostlivosť zahŕňa identifikáciu KÚV a primerané overenie zo spoľahlivých zdrojov vrátane vlastníckej a riadiacej štruktúry. Pri overovaní sa nemožno spoliehať výlučne na register právnických osôb. KÚV je fyzická osoba, ktorá klienta v konečnom dôsledku vlastní alebo kontroluje. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. b) zákona č. 297/2008 Z. z.; § 6a zákona č. 297/2008 Z. z. | options=None
+q25__4 | tooltip=Prečo je údaj potrebný:
+Starostlivosť zahŕňa identifikáciu KÚV a primerané overenie zo spoľahlivých zdrojov vrátane vlastníckej a riadiacej štruktúry. Pri overovaní sa nemožno spoliehať výlučne na register právnických osôb. KÚV je fyzická osoba, ktorá klienta v konečnom dôsledku vlastní alebo kontroluje. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. b) zákona č. 297/2008 Z. z.; § 6a zákona č. 297/2008 Z. z. | options=None
+q25__5 | tooltip=Prečo je údaj potrebný:
+Starostlivosť zahŕňa identifikáciu KÚV a primerané overenie zo spoľahlivých zdrojov vrátane vlastníckej a riadiacej štruktúry. Pri overovaní sa nemožno spoliehať výlučne na register právnických osôb. KÚV je fyzická osoba, ktorá klienta v konečnom dôsledku vlastní alebo kontroluje. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. b) zákona č. 297/2008 Z. z.; § 6a zákona č. 297/2008 Z. z. | options=None
+q25__6 | tooltip=Prečo je údaj potrebný:
+Starostlivosť zahŕňa identifikáciu KÚV a primerané overenie zo spoľahlivých zdrojov vrátane vlastníckej a riadiacej štruktúry. Pri overovaní sa nemožno spoliehať výlučne na register právnických osôb. KÚV je fyzická osoba, ktorá klienta v konečnom dôsledku vlastní alebo kontroluje. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. b) zákona č. 297/2008 Z. z.; § 6a zákona č. 297/2008 Z. z. | options=None
+q25__7 | tooltip=Prečo je údaj potrebný:
+Starostlivosť zahŕňa identifikáciu KÚV a primerané overenie zo spoľahlivých zdrojov vrátane vlastníckej a riadiacej štruktúry. Pri overovaní sa nemožno spoliehať výlučne na register právnických osôb. KÚV je fyzická osoba, ktorá klienta v konečnom dôsledku vlastní alebo kontroluje. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. b) zákona č. 297/2008 Z. z.; § 6a zákona č. 297/2008 Z. z. | options=None
+q25__8 | tooltip=Prečo je údaj potrebný:
+Starostlivosť zahŕňa identifikáciu KÚV a primerané overenie zo spoľahlivých zdrojov vrátane vlastníckej a riadiacej štruktúry. Pri overovaní sa nemožno spoliehať výlučne na register právnických osôb. KÚV je fyzická osoba, ktorá klienta v konečnom dôsledku vlastní alebo kontroluje. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. b) zákona č. 297/2008 Z. z.; § 6a zákona č. 297/2008 Z. z. | options=None
+q25_other | tooltip=Iné – uveďte vlastnú odpoveď | options=None
+q26 | tooltip=Prečo je údaj potrebný:
+Povinná osoba zisťuje, či klient alebo KÚV je PEP. Pri PEP sa uplatňuje zvýšená starostlivosť vrátane príslušného schválenia, zisťovania pôvodu majetku a prostriedkov a podrobnejšieho monitorovania. PEP automaticky neznamená podozrivého klienta ani NOO. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 6 zákona č. 297/2008 Z. z.; § 10 ods. 1 písm. d) zákona č. 297/2008 Z. z.; § 12 ods. 1 a ods. 2 písm. c) zákona č. 297/2008 Z. z. | options=None
+q27 | tooltip=Prečo je údaj potrebný:
+V základnej starostlivosti sa zisťuje, či klient alebo KÚV je sankcionovanou osobou. Program obsahuje systém zisťovania PEP a sankcionovaných osôb. Sankčný režim súvisí aj so zákonom č. 289/2016 Z. z.; nie každá zahraničná väzba je sankčné riziko. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. d) zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. l) zákona č. 297/2008 Z. z. | options=None
+q29 | tooltip=Prečo je údaj potrebný:
+Starostlivosť zahŕňa priebežné monitorovanie vzťahu, porovnávanie obchodov s profilom klienta a aktualizáciu údajov a dokumentov. Zisťujeme dnešnú prax, nie klientovo právne posúdenie. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. g) zákona č. 297/2008 Z. z.; § 14 zákona č. 297/2008 Z. z. | options=None
+risk_assigned | tooltip=Prečo je údaj potrebný:
+Povinná osoba identifikuje, posudzuje a aktualizuje riziká podľa vlastnej činnosti a klientov. Zisťujeme existujúci spôsob hodnotenia; zákon nepredpisuje konkrétnu trojstupňovú škálu. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 20a ods. 1 a 2 zákona č. 297/2008 Z. z.; § 10 ods. 4 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. c) zákona č. 297/2008 Z. z. | options=None
+q30 | tooltip=Prečo je údaj potrebný:
+Starostlivosť zahŕňa priebežné monitorovanie vzťahu, porovnávanie obchodov s profilom klienta a aktualizáciu údajov a dokumentov. Zisťujeme dnešnú prax, nie klientovo právne posúdenie. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. g) zákona č. 297/2008 Z. z.; § 14 zákona č. 297/2008 Z. z. | options=None
+q30_detail | tooltip=Prosím, stručne popíšte. | options=None
+enhanced | tooltip=Prečo je údaj potrebný:
+Pri vyššom riziku sa vykonáva zvýšená starostlivosť. Podľa okolností sa prijímajú ďalšie opatrenia a schvaľovanie; zisťujeme existujúci postup pre jeho úpravu. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 12 ods. 1 a 2 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. b) zákona č. 297/2008 Z. z. | options=None
+enhanced_detail | tooltip=Prečo je údaj potrebný:
+Pri vyššom riziku sa vykonáva zvýšená starostlivosť. Podľa okolností sa prijímajú ďalšie opatrenia a schvaľovanie; zisťujeme existujúci postup pre jeho úpravu. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 12 ods. 1 a 2 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. b) zákona č. 297/2008 Z. z. | options=None
+q31 | tooltip=Prečo je údaj potrebný:
+Spôsob získania klienta a distribučný kanál ovplyvňujú riziko. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na opatrenia pri prijímaní klienta vrátane diaľkového vzťahu bez primeraných bezpečnostných opatrení.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; príloha č. 2 bod 2 písm. c) zákona č. 297/2008 Z. z. | options=None
+q33_detail | tooltip=Prečo je údaj potrebný:
+Spôsob získania klienta a distribučný kanál ovplyvňujú riziko. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na opatrenia pri prijímaní klienta vrátane diaľkového vzťahu bez primeraných bezpečnostných opatrení.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; príloha č. 2 bod 2 písm. c) zákona č. 297/2008 Z. z. | options=None
+q34 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na nastavenie AML kontroly v reálnom toku účtovných dokladov a dostupných informácií.
+
+Právny základ:
+§ 10 ods. 1 písm. g) zákona č. 297/2008 Z. z.; § 14 zákona č. 297/2008 Z. z.; § 20 ods. 1 zákona č. 297/2008 Z. z. | options=None
+q35 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na praktické nastavenie prijímania klienta a dokumentovania obchodného vzťahu. Písomnú zmluvu tu neposudzujeme ako samostatnú všeobecnú AML zákonnú požiadavku.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z. | options=None
+q36 | tooltip=Prečo je údaj potrebný:
+Základná starostlivosť zahŕňa získanie a vyhodnotenie účelu a plánovanej povahy vzťahu a povahy podnikania klienta. Zisťujeme, ktoré informácie sa reálne získavajú pri prijatí. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 10 ods. 1 písm. c) zákona č. 297/2008 Z. z. | options=None
+q37 | tooltip=Prečo je údaj potrebný:
+Pri nemožnosti vykonať zákonom určenú starostlivosť alebo odmietnutí preukázať, v mene koho klient koná, zákon upravuje odmietnutie či ukončenie a posúdenie NOO. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na realizovateľný postup podľa skúseností.
+
+Právny základ:
+§ 15 zákona č. 297/2008 Z. z. | options=None
+q37_detail | tooltip=Prosím, stručne popíšte. | options=None
+refusal_stage__0 | tooltip=Prečo je údaj potrebný:
+Pri nemožnosti vykonať zákonom určenú starostlivosť alebo odmietnutí preukázať, v mene koho klient koná, zákon upravuje odmietnutie či ukončenie a posúdenie NOO. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na realizovateľný postup podľa skúseností.
+
+Právny základ:
+§ 15 zákona č. 297/2008 Z. z. | options=None
+refusal_stage__1 | tooltip=Prečo je údaj potrebný:
+Pri nemožnosti vykonať zákonom určenú starostlivosť alebo odmietnutí preukázať, v mene koho klient koná, zákon upravuje odmietnutie či ukončenie a posúdenie NOO. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na realizovateľný postup podľa skúseností.
+
+Právny základ:
+§ 15 zákona č. 297/2008 Z. z. | options=None
+ownership_flags__0 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na nastavenie zisťovania KÚV a posúdenie neobvyklej alebo nadmerne zložitej vlastníckej štruktúry. Zložitosť je faktor na ďalšie posúdenie, nie automatický záver o NOO.
+
+Právny základ:
+§ 10 ods. 1 písm. b) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z.; príloha č. 2 bod 1 písm. g) zákona č. 297/2008 Z. z. | options=None
+ownership_flags__1 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na nastavenie zisťovania KÚV a posúdenie neobvyklej alebo nadmerne zložitej vlastníckej štruktúry. Zložitosť je faktor na ďalšie posúdenie, nie automatický záver o NOO.
+
+Právny základ:
+§ 10 ods. 1 písm. b) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z.; príloha č. 2 bod 1 písm. g) zákona č. 297/2008 Z. z. | options=None
+ownership_flags__2 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na nastavenie zisťovania KÚV a posúdenie neobvyklej alebo nadmerne zložitej vlastníckej štruktúry. Zložitosť je faktor na ďalšie posúdenie, nie automatický záver o NOO.
+
+Právny základ:
+§ 10 ods. 1 písm. b) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z.; príloha č. 2 bod 1 písm. g) zákona č. 297/2008 Z. z. | options=None
+ownership_flags__3 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na nastavenie zisťovania KÚV a posúdenie neobvyklej alebo nadmerne zložitej vlastníckej štruktúry. Zložitosť je faktor na ďalšie posúdenie, nie automatický záver o NOO.
+
+Právny základ:
+§ 10 ods. 1 písm. b) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z.; príloha č. 2 bod 1 písm. g) zákona č. 297/2008 Z. z. | options=None
+ownership_flags__4 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na nastavenie zisťovania KÚV a posúdenie neobvyklej alebo nadmerne zložitej vlastníckej štruktúry. Zložitosť je faktor na ďalšie posúdenie, nie automatický záver o NOO.
+
+Právny základ:
+§ 10 ods. 1 písm. b) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z.; príloha č. 2 bod 1 písm. g) zákona č. 297/2008 Z. z. | options=None
+ownership_flags__5 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na nastavenie zisťovania KÚV a posúdenie neobvyklej alebo nadmerne zložitej vlastníckej štruktúry. Zložitosť je faktor na ďalšie posúdenie, nie automatický záver o NOO.
+
+Právny základ:
+§ 10 ods. 1 písm. b) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z.; príloha č. 2 bod 1 písm. g) zákona č. 297/2008 Z. z. | options=None
+ownership_note | tooltip=Stručne spresnite vlastnícku štruktúru alebo úlohu komunikujúcej osoby. | options=None
+q63 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na primerané nastavenie procesu pre PEP podľa skúseností kancelárie. PEP automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 1 písm. d) zákona č. 297/2008 Z. z.; § 12 ods. 2 písm. c) zákona č. 297/2008 Z. z. | options=None
+pep_resolution | tooltip=Ako bol prípad riešený? | options=None
+q64 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na nastavenie sankčného preverovania a riešenia konkrétneho typu väzby. Nežiada sa identita klienta a samotná zahraničná väzba nestačí na záver o sankciách.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 1 písm. d) zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. l) zákona č. 297/2008 Z. z. | options=None
+q64_detail | tooltip=Prosím, stručne popíšte. | options=None
+sanctions_resolution | tooltip=Ako bola sankčná väzba preverovaná a riešená? | options=None
+risk_matrix__third_party | tooltip=Prečo je údaj potrebný:
+Platby od neznámych alebo nepridružených tretích osôb sú faktorom potenciálne vyššieho rizika. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na indikátory a monitoring.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; príloha č. 2 bod 2 písm. d) zákona č. 297/2008 Z. z. | options=None
+risk_matrix__no_business_link | tooltip=Prečo je údaj potrebný:
+Hodnota a spôsob obchodov patria do hodnotenia rizík; monitoring porovnáva obchody so známym profilom klienta. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na individuálne rizikové indikátory. Samotný výskyt okolnosti automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 1 písm. g) zákona č. 297/2008 Z. z.; § 4 zákona č. 297/2008 Z. z.; § 14 ods. 1 až 4 zákona č. 297/2008 Z. z. | options=None
+risk_matrix__related_loans | tooltip=Prečo je údaj potrebný:
+Hodnota a spôsob obchodov patria do hodnotenia rizík; monitoring porovnáva obchody so známym profilom klienta. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na individuálne rizikové indikátory. Samotný výskyt okolnosti automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 1 písm. g) zákona č. 297/2008 Z. z.; § 4 zákona č. 297/2008 Z. z.; § 14 ods. 1 až 4 zákona č. 297/2008 Z. z. | options=None
+risk_matrix__advances | tooltip=Prečo je údaj potrebný:
+Hodnota a spôsob obchodov patria do hodnotenia rizík; monitoring porovnáva obchody so známym profilom klienta. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na individuálne rizikové indikátory. Samotný výskyt okolnosti automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 1 písm. g) zákona č. 297/2008 Z. z.; § 4 zákona č. 297/2008 Z. z.; § 14 ods. 1 až 4 zákona č. 297/2008 Z. z. | options=None
+risk_matrix__minimal_operations | tooltip=Prečo je údaj potrebný:
+Hodnota a spôsob obchodov patria do hodnotenia rizík; monitoring porovnáva obchody so známym profilom klienta. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na individuálne rizikové indikátory. Samotný výskyt okolnosti automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 1 písm. g) zákona č. 297/2008 Z. z.; § 4 zákona č. 297/2008 Z. z.; § 14 ods. 1 až 4 zákona č. 297/2008 Z. z. | options=None
+risk_matrix__cash | tooltip=Prečo je údaj potrebný:
+Intenzívne používanie hotovosti je faktor potenciálne vyššieho rizika. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na profil klientely, rizikové indikátory a primeraný monitoring.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; príloha č. 2 bod 1 písm. f) zákona č. 297/2008 Z. z. | options=None
+risk_matrix__foreign_payments | tooltip=Prečo je údaj potrebný:
+Geografická oblasť je súčasťou hodnotenia rizík. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na geografické rizikové faktory. Pri osobách usadených vo vysokorizikových krajinách sa uplatňuje zvýšená starostlivosť; samotná zahraničná väzba nie je automaticky vysoké riziko.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 12 ods. 1 a ods. 2 písm. d) zákona č. 297/2008 Z. z.; príloha č. 2 bod 3 zákona č. 297/2008 Z. z. | options=None
+risk_matrix__complex_ownership | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na nastavenie zisťovania KÚV a posúdenie neobvyklej alebo nadmerne zložitej vlastníckej štruktúry. Zložitosť je faktor na ďalšie posúdenie, nie automatický záver o NOO.
+
+Právny základ:
+§ 10 ods. 1 písm. b) zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z.; príloha č. 2 bod 1 písm. g) zákona č. 297/2008 Z. z. | options=None
+risk_matrix__profile_mismatch | tooltip=Prečo je údaj potrebný:
+Hodnota a spôsob obchodov patria do hodnotenia rizík; monitoring porovnáva obchody so známym profilom klienta. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na individuálne rizikové indikátory. Samotný výskyt okolnosti automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; § 10 ods. 1 písm. g) zákona č. 297/2008 Z. z.; § 4 zákona č. 297/2008 Z. z.; § 14 ods. 1 až 4 zákona č. 297/2008 Z. z. | options=None
+risk_note | tooltip=Doplňujúca poznámka k rizikovým situáciám | options=None
+crypto_clients | tooltip=Prečo je údaj potrebný:
+Pri hodnotení rizík sa zohľadňujú aj nové produkty, postupy a technológie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na posúdenie spôsobu používania kryptoaktív. Samotné používanie kryptoaktív automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+crypto_use__0 | tooltip=Prečo je údaj potrebný:
+Pri hodnotení rizík sa zohľadňujú aj nové produkty, postupy a technológie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na posúdenie spôsobu používania kryptoaktív. Samotné používanie kryptoaktív automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+crypto_use__1 | tooltip=Prečo je údaj potrebný:
+Pri hodnotení rizík sa zohľadňujú aj nové produkty, postupy a technológie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na posúdenie spôsobu používania kryptoaktív. Samotné používanie kryptoaktív automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+crypto_use__2 | tooltip=Prečo je údaj potrebný:
+Pri hodnotení rizík sa zohľadňujú aj nové produkty, postupy a technológie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na posúdenie spôsobu používania kryptoaktív. Samotné používanie kryptoaktív automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+crypto_use__3 | tooltip=Prečo je údaj potrebný:
+Pri hodnotení rizík sa zohľadňujú aj nové produkty, postupy a technológie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na posúdenie spôsobu používania kryptoaktív. Samotné používanie kryptoaktív automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+crypto_use__4 | tooltip=Prečo je údaj potrebný:
+Pri hodnotení rizík sa zohľadňujú aj nové produkty, postupy a technológie. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na posúdenie spôsobu používania kryptoaktív. Samotné používanie kryptoaktív automaticky neznamená NOO.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z. | options=None
+crypto_use_other | tooltip=Iné – uveďte vlastnú odpoveď | options=None
+q44_detail | tooltip=Prečo je údaj potrebný:
+Intenzívne používanie hotovosti je faktor potenciálne vyššieho rizika. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na profil klientely, rizikové indikátory a primeraný monitoring.
+
+Právny základ:
+§ 20a ods. 1 zákona č. 297/2008 Z. z.; príloha č. 2 bod 1 písm. f) zákona č. 297/2008 Z. z. | options=None
+q57 | tooltip=Prečo je údaj potrebný:
+Program má obsahovať konkrétne formy NOO relevantné pre danú činnosť. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na indikátory a posudzovanie. Okolnosť sama osebe neznamená NOO. Uveďte iba anonymizovaný typ situácie.
+
+Právny základ:
+§ 20 ods. 2 písm. a) a d) zákona č. 297/2008 Z. z.; § 4 zákona č. 297/2008 Z. z.; § 14 zákona č. 297/2008 Z. z. | options=None
+q57_detail | tooltip=Prosím, stručne popíšte. | options=None
+q58__0 | tooltip=Prečo je údaj potrebný:
+Program má obsahovať konkrétne formy NOO relevantné pre danú činnosť. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na indikátory a posudzovanie. Okolnosť sama osebe neznamená NOO. Uveďte iba anonymizovaný typ situácie.
+
+Právny základ:
+§ 20 ods. 2 písm. a) a d) zákona č. 297/2008 Z. z.; § 4 zákona č. 297/2008 Z. z.; § 14 zákona č. 297/2008 Z. z. | options=None
+q58__1 | tooltip=Prečo je údaj potrebný:
+Program má obsahovať konkrétne formy NOO relevantné pre danú činnosť. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na indikátory a posudzovanie. Okolnosť sama osebe neznamená NOO. Uveďte iba anonymizovaný typ situácie.
+
+Právny základ:
+§ 20 ods. 2 písm. a) a d) zákona č. 297/2008 Z. z.; § 4 zákona č. 297/2008 Z. z.; § 14 zákona č. 297/2008 Z. z. | options=None
+q58__2 | tooltip=Prečo je údaj potrebný:
+Program má obsahovať konkrétne formy NOO relevantné pre danú činnosť. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na indikátory a posudzovanie. Okolnosť sama osebe neznamená NOO. Uveďte iba anonymizovaný typ situácie.
+
+Právny základ:
+§ 20 ods. 2 písm. a) a d) zákona č. 297/2008 Z. z.; § 4 zákona č. 297/2008 Z. z.; § 14 zákona č. 297/2008 Z. z. | options=None
+q58__3 | tooltip=Prečo je údaj potrebný:
+Program má obsahovať konkrétne formy NOO relevantné pre danú činnosť. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na indikátory a posudzovanie. Okolnosť sama osebe neznamená NOO. Uveďte iba anonymizovaný typ situácie.
+
+Právny základ:
+§ 20 ods. 2 písm. a) a d) zákona č. 297/2008 Z. z.; § 4 zákona č. 297/2008 Z. z.; § 14 zákona č. 297/2008 Z. z. | options=None
+q58__4 | tooltip=Prečo je údaj potrebný:
+Program má obsahovať konkrétne formy NOO relevantné pre danú činnosť. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na indikátory a posudzovanie. Okolnosť sama osebe neznamená NOO. Uveďte iba anonymizovaný typ situácie.
+
+Právny základ:
+§ 20 ods. 2 písm. a) a d) zákona č. 297/2008 Z. z.; § 4 zákona č. 297/2008 Z. z.; § 14 zákona č. 297/2008 Z. z. | options=None
+q58__5 | tooltip=Prečo je údaj potrebný:
+Program má obsahovať konkrétne formy NOO relevantné pre danú činnosť. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na indikátory a posudzovanie. Okolnosť sama osebe neznamená NOO. Uveďte iba anonymizovaný typ situácie.
+
+Právny základ:
+§ 20 ods. 2 písm. a) a d) zákona č. 297/2008 Z. z.; § 4 zákona č. 297/2008 Z. z.; § 14 zákona č. 297/2008 Z. z. | options=None
+q58__6 | tooltip=Prečo je údaj potrebný:
+Program má obsahovať konkrétne formy NOO relevantné pre danú činnosť. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na indikátory a posudzovanie. Okolnosť sama osebe neznamená NOO. Uveďte iba anonymizovaný typ situácie.
+
+Právny základ:
+§ 20 ods. 2 písm. a) a d) zákona č. 297/2008 Z. z.; § 4 zákona č. 297/2008 Z. z.; § 14 zákona č. 297/2008 Z. z. | options=None
+q58__7 | tooltip=Prečo je údaj potrebný:
+Program má obsahovať konkrétne formy NOO relevantné pre danú činnosť. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na indikátory a posudzovanie. Okolnosť sama osebe neznamená NOO. Uveďte iba anonymizovaný typ situácie.
+
+Právny základ:
+§ 20 ods. 2 písm. a) a d) zákona č. 297/2008 Z. z.; § 4 zákona č. 297/2008 Z. z.; § 14 zákona č. 297/2008 Z. z. | options=None
+q58__8 | tooltip=Prečo je údaj potrebný:
+Program má obsahovať konkrétne formy NOO relevantné pre danú činnosť. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na indikátory a posudzovanie. Okolnosť sama osebe neznamená NOO. Uveďte iba anonymizovaný typ situácie.
+
+Právny základ:
+§ 20 ods. 2 písm. a) a d) zákona č. 297/2008 Z. z.; § 4 zákona č. 297/2008 Z. z.; § 14 zákona č. 297/2008 Z. z. | options=None
+q58__9 | tooltip=Prečo je údaj potrebný:
+Program má obsahovať konkrétne formy NOO relevantné pre danú činnosť. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na indikátory a posudzovanie. Okolnosť sama osebe neznamená NOO. Uveďte iba anonymizovaný typ situácie.
+
+Právny základ:
+§ 20 ods. 2 písm. a) a d) zákona č. 297/2008 Z. z.; § 4 zákona č. 297/2008 Z. z.; § 14 zákona č. 297/2008 Z. z. | options=None
+q58__10 | tooltip=Prečo je údaj potrebný:
+Program má obsahovať konkrétne formy NOO relevantné pre danú činnosť. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na indikátory a posudzovanie. Okolnosť sama osebe neznamená NOO. Uveďte iba anonymizovaný typ situácie.
+
+Právny základ:
+§ 20 ods. 2 písm. a) a d) zákona č. 297/2008 Z. z.; § 4 zákona č. 297/2008 Z. z.; § 14 zákona č. 297/2008 Z. z. | options=None
+q58__11 | tooltip=Prečo je údaj potrebný:
+Program má obsahovať konkrétne formy NOO relevantné pre danú činnosť. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na indikátory a posudzovanie. Okolnosť sama osebe neznamená NOO. Uveďte iba anonymizovaný typ situácie.
+
+Právny základ:
+§ 20 ods. 2 písm. a) a d) zákona č. 297/2008 Z. z.; § 4 zákona č. 297/2008 Z. z.; § 14 zákona č. 297/2008 Z. z. | options=None
+q58__12 | tooltip=Prečo je údaj potrebný:
+Program má obsahovať konkrétne formy NOO relevantné pre danú činnosť. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na indikátory a posudzovanie. Okolnosť sama osebe neznamená NOO. Uveďte iba anonymizovaný typ situácie.
+
+Právny základ:
+§ 20 ods. 2 písm. a) a d) zákona č. 297/2008 Z. z.; § 4 zákona č. 297/2008 Z. z.; § 14 zákona č. 297/2008 Z. z. | options=None
+q58_other | tooltip=Iné – uveďte vlastnú odpoveď | options=None
+fsj_registration | tooltip=Prečo je údaj potrebný:
+Od 1. júna 2026 zákon vyžaduje registráciu v informačnom systéme Policajného zboru na prijímanie a analýzu hlásení NOO. Nová povinná osoba sa registruje do 30 dní od vzniku tohto postavenia. Pre osoby existujúce k 1. júnu 2026 sa uplatňuje prechodný termín 30. novembra 2026. Ide o právny stav tejto verzie formulára. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 21 ods. 2 zákona č. 297/2008 Z. z.; § 36d ods. 1 zákona č. 297/2008 Z. z. | options=None
+q69 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na posúdenie transakčných oprávnení, prístupu k informáciám a možnosti ovplyvniť operáciu. Rozlišujeme náhľad, prípravu a autorizáciu platieb.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z.; § 16 zákona č. 297/2008 Z. z. | options=None
+q70 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na posúdenie transakčných oprávnení, prístupu k informáciám a možnosti ovplyvniť operáciu. Rozlišujeme náhľad, prípravu a autorizáciu platieb.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z.; § 16 zákona č. 297/2008 Z. z. | options=None
+payment_controls | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na posúdenie transakčných oprávnení, prístupu k informáciám a možnosti ovplyvniť operáciu. Rozlišujeme náhľad, prípravu a autorizáciu platieb.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z.; § 16 zákona č. 297/2008 Z. z. | options=None
+q71 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na posúdenie transakčných oprávnení, prístupu k informáciám a možnosti ovplyvniť operáciu. Rozlišujeme náhľad, prípravu a autorizáciu platieb.
+
+Právny základ:
+§ 20 ods. 1 zákona č. 297/2008 Z. z.; § 20a ods. 1 zákona č. 297/2008 Z. z.; § 16 zákona č. 297/2008 Z. z. | options=None
+q71_detail | tooltip=Prosím, stručne popíšte. | options=None
+aml_first | tooltip=Meno | options=None
+aml_last | tooltip=Priezvisko | options=None
+aml_role | tooltip=Prečo je údaj potrebný:
+Pracovné zaradenie určenej AML osoby je povinnou náležitosťou programu. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 20 ods. 2 písm. h) zákona č. 297/2008 Z. z. | options=None
+aml_phone | tooltip=Prečo je údaj potrebný:
+Telefón nie je povinnou náležitosťou programu v § 20 ods. 2 písm. h), ale telefonický kontakt na určenú osobu je súčasťou hlásenia NOO. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na funkčný proces ohlásenia.
+
+Právny základ:
+§ 17 ods. 3 písm. e) zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. h) zákona č. 297/2008 Z. z. | options=None
+aml_email | tooltip=E-mail | options=None
+aml_statutory | tooltip=Prečo je údaj potrebný:
+Ak určenou osobou nie je štatutárny orgán alebo jeho člen, zákon stanovuje vedúce postavenie, vedomosti, rozhodovacie oprávnenia, priamu komunikáciu s orgánmi a prístup k podkladom. Zisťujeme príslušnú podmienku skutočného nastavenia. Ide o zisťovanie plnenia uvedenej zákonnej povinnosti, nie o zákonnú povinnosť vyplniť tento dotazník.
+
+Právny základ:
+§ 20 ods. 2 písm. h) zákona č. 297/2008 Z. z. | options=None
+aml_deputy | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na kontinuitu AML procesu počas neprítomnosti. § 20 ods. 2 písm. h) výslovne nevyžaduje uviesť zástupcu. Ide o praktické nastavenie, nie automatickú povinnú náležitosť programu.
+
+Právny základ:
+§ 20 ods. 2 písm. h) zákona č. 297/2008 Z. z. | options=None
+deputy_first | tooltip=Meno zástupcu | options=None
+deputy_last | tooltip=Priezvisko zástupcu | options=None
+deputy_role | tooltip=Pracovné zaradenie zástupcu | options=None
+deputy_phone | tooltip=Telefón zástupcu | options=None
+deputy_email | tooltip=E-mail zástupcu | options=None
+systems | tooltip=Prečo je údaj potrebný:
+Zákon nepredpisuje konkrétny IT systém ani elektronickú zložku. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na dostupnosť dokumentácie pre AML osobu, uchovávanie a vnútornú kontrolu.
+
+Právny základ:
+§ 19 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. g) a h) zákona č. 297/2008 Z. z. | options=None
+q85__0 | tooltip=Prečo je údaj potrebný:
+Program má upravovať uchovávanie údajov. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na realizovateľné nastavenie evidencie, lehôt a zodpovedností. Opíšte dnešnú prax; správnu zákonnú lehotu stanoví dokumentácia.
+
+Právny základ:
+§ 19 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. g) zákona č. 297/2008 Z. z. | options=None
+q85__1 | tooltip=Prečo je údaj potrebný:
+Program má upravovať uchovávanie údajov. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na realizovateľné nastavenie evidencie, lehôt a zodpovedností. Opíšte dnešnú prax; správnu zákonnú lehotu stanoví dokumentácia.
+
+Právny základ:
+§ 19 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. g) zákona č. 297/2008 Z. z. | options=None
+q85__2 | tooltip=Prečo je údaj potrebný:
+Program má upravovať uchovávanie údajov. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na realizovateľné nastavenie evidencie, lehôt a zodpovedností. Opíšte dnešnú prax; správnu zákonnú lehotu stanoví dokumentácia.
+
+Právny základ:
+§ 19 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. g) zákona č. 297/2008 Z. z. | options=None
+q85__3 | tooltip=Prečo je údaj potrebný:
+Program má upravovať uchovávanie údajov. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na realizovateľné nastavenie evidencie, lehôt a zodpovedností. Opíšte dnešnú prax; správnu zákonnú lehotu stanoví dokumentácia.
+
+Právny základ:
+§ 19 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. g) zákona č. 297/2008 Z. z. | options=None
+q85__4 | tooltip=Prečo je údaj potrebný:
+Program má upravovať uchovávanie údajov. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na realizovateľné nastavenie evidencie, lehôt a zodpovedností. Opíšte dnešnú prax; správnu zákonnú lehotu stanoví dokumentácia.
+
+Právny základ:
+§ 19 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. g) zákona č. 297/2008 Z. z. | options=None
+q85__5 | tooltip=Prečo je údaj potrebný:
+Program má upravovať uchovávanie údajov. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na realizovateľné nastavenie evidencie, lehôt a zodpovedností. Opíšte dnešnú prax; správnu zákonnú lehotu stanoví dokumentácia.
+
+Právny základ:
+§ 19 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. g) zákona č. 297/2008 Z. z. | options=None
+q85__6 | tooltip=Prečo je údaj potrebný:
+Program má upravovať uchovávanie údajov. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na realizovateľné nastavenie evidencie, lehôt a zodpovedností. Opíšte dnešnú prax; správnu zákonnú lehotu stanoví dokumentácia.
+
+Právny základ:
+§ 19 zákona č. 297/2008 Z. z.; § 20 ods. 2 písm. g) zákona č. 297/2008 Z. z. | options=None
+q85_other | tooltip=Iné – uveďte vlastnú odpoveď | options=None
+q89 | tooltip=Prečo je údaj potrebný:
+Predchádzajúca kontrola nie je povinnou náležitosťou programu. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na zistenie vytknutých nedostatkov, ich nápravy a otvorených úloh.
+
+Právny základ:
+§ 20 ods. 1 a ods. 2 písm. k) zákona č. 297/2008 Z. z. | options=None
+q90 | tooltip=Prečo je údaj potrebný:
+Predchádzajúca kontrola nie je povinnou náležitosťou programu. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na zistenie vytknutých nedostatkov, ich nápravy a otvorených úloh.
+
+Právny základ:
+§ 20 ods. 1 a ods. 2 písm. k) zákona č. 297/2008 Z. z. | options=None
+q90_detail | tooltip=Prečo je údaj potrebný:
+Predchádzajúca kontrola nie je povinnou náležitosťou programu. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na zistenie vytknutých nedostatkov, ich nápravy a otvorených úloh.
+
+Právny základ:
+§ 20 ods. 1 a ods. 2 písm. k) zákona č. 297/2008 Z. z. | options=None
+remediation | tooltip=Prečo je údaj potrebný:
+Predchádzajúca kontrola nie je povinnou náležitosťou programu. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na zistenie vytknutých nedostatkov, ich nápravy a otvorených úloh.
+
+Právny základ:
+§ 20 ods. 1 a ods. 2 písm. k) zákona č. 297/2008 Z. z. | options=None
+q91 | tooltip=Prečo je údaj potrebný:
+Predchádzajúca kontrola nie je povinnou náležitosťou programu. Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na zistenie vytknutých nedostatkov, ich nápravy a otvorených úloh.
+
+Právny základ:
+§ 20 ods. 1 a ods. 2 písm. k) zákona č. 297/2008 Z. z. | options=None
+q91_detail | tooltip=Prosím, stručne popíšte. | options=None
+documents_available__0 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na analýzu medzier existujúceho systému a zachovanie použiteľných častí. Zaslanie všetkých uvedených dokumentov nie je jednotnou samostatnou zákonnou povinnosťou.
+
+Právny základ:
+§ 20 ods. 1 a 2 zákona č. 297/2008 Z. z.; § 20a zákona č. 297/2008 Z. z. | options=None
+documents_available__1 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na analýzu medzier existujúceho systému a zachovanie použiteľných častí. Zaslanie všetkých uvedených dokumentov nie je jednotnou samostatnou zákonnou povinnosťou.
+
+Právny základ:
+§ 20 ods. 1 a 2 zákona č. 297/2008 Z. z.; § 20a zákona č. 297/2008 Z. z. | options=None
+documents_available__2 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na analýzu medzier existujúceho systému a zachovanie použiteľných častí. Zaslanie všetkých uvedených dokumentov nie je jednotnou samostatnou zákonnou povinnosťou.
+
+Právny základ:
+§ 20 ods. 1 a 2 zákona č. 297/2008 Z. z.; § 20a zákona č. 297/2008 Z. z. | options=None
+documents_available__3 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na analýzu medzier existujúceho systému a zachovanie použiteľných častí. Zaslanie všetkých uvedených dokumentov nie je jednotnou samostatnou zákonnou povinnosťou.
+
+Právny základ:
+§ 20 ods. 1 a 2 zákona č. 297/2008 Z. z.; § 20a zákona č. 297/2008 Z. z. | options=None
+documents_available__4 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na analýzu medzier existujúceho systému a zachovanie použiteľných častí. Zaslanie všetkých uvedených dokumentov nie je jednotnou samostatnou zákonnou povinnosťou.
+
+Právny základ:
+§ 20 ods. 1 a 2 zákona č. 297/2008 Z. z.; § 20a zákona č. 297/2008 Z. z. | options=None
+documents_available__5 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na analýzu medzier existujúceho systému a zachovanie použiteľných častí. Zaslanie všetkých uvedených dokumentov nie je jednotnou samostatnou zákonnou povinnosťou.
+
+Právny základ:
+§ 20 ods. 1 a 2 zákona č. 297/2008 Z. z.; § 20a zákona č. 297/2008 Z. z. | options=None
+documents_available__6 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na analýzu medzier existujúceho systému a zachovanie použiteľných častí. Zaslanie všetkých uvedených dokumentov nie je jednotnou samostatnou zákonnou povinnosťou.
+
+Právny základ:
+§ 20 ods. 1 a 2 zákona č. 297/2008 Z. z.; § 20a zákona č. 297/2008 Z. z. | options=None
+documents_available__7 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na analýzu medzier existujúceho systému a zachovanie použiteľných častí. Zaslanie všetkých uvedených dokumentov nie je jednotnou samostatnou zákonnou povinnosťou.
+
+Právny základ:
+§ 20 ods. 1 a 2 zákona č. 297/2008 Z. z.; § 20a zákona č. 297/2008 Z. z. | options=None
+documents_available__8 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na analýzu medzier existujúceho systému a zachovanie použiteľných častí. Zaslanie všetkých uvedených dokumentov nie je jednotnou samostatnou zákonnou povinnosťou.
+
+Právny základ:
+§ 20 ods. 1 a 2 zákona č. 297/2008 Z. z.; § 20a zákona č. 297/2008 Z. z. | options=None
+documents_available__9 | tooltip=Prečo je údaj potrebný:
+Zákon nevyžaduje túto konkrétnu otázku; údaj používame ako podklad na analýzu medzier existujúceho systému a zachovanie použiteľných častí. Zaslanie všetkých uvedených dokumentov nie je jednotnou samostatnou zákonnou povinnosťou.
+
+Právny základ:
+§ 20 ods. 1 a 2 zákona č. 297/2008 Z. z.; § 20a zákona č. 297/2008 Z. z. | options=None
+attachments_note | tooltip=Poznámka k prílohám (prípadne spresnite Iné) | options=None
+additional_context | tooltip=Ďalšie osobitosti podnikania alebo požiadavky, ktoré treba zohľadniť | options=None
+confirmed | tooltip=Potvrdzujem, že uvedené údaje zodpovedajú aktuálnemu a skutočnému fungovaniu našej spoločnosti/podnikania. | options=None
+filled_by | tooltip=Meno a priezvisko vypĺňajúcej osoby | options=None
+filled_role | tooltip=Funkcia | options=None
+filled_date | tooltip=Dátum vyplnenia | options=None
+---TEXT---
+===== PAGE 1 =====
+1
+AML formulár
+O DOTAZNÍKU
+Tento dotazník slúži ako podklad na vypracovanie individuálnej AML dokumentácie, najmä programu vlastnej
+činnosti podľa § 20 zákona č. 297/2008 Z. z. o ochrane pred legalizáciou príjmov z trestnej činnosti a o ochrane
+pred financovaním terorizmu, ako aj súvisiacich interných postupov, hodnotenia rizík a formulárov.
+Prosíme o vyplnenie údajov podľa skutočného a aktuálneho fungovania Vašej spoločnosti alebo podnikateľskej
+činnosti. Ak sa určitá otázka na Vás nevzťahuje alebo požadovaný postup v súčasnosti nemáte zavedený,
+postupujte podľa možností uvedených pri danej otázke.
+Vyplnený dotazník elektronicky uložte a zašlite ako podklad na spracovanie AML dokumentácie na:
+sluzby@lordsbenison.eu
+V prípade potreby doplnenia alebo overenia niektorých údajov Vás môžeme následne kontaktovať e-mailom
+alebo telefonicky.
+Pri otázkach označených ikonou „Prečo?“ si môžete zobraziť stručné vysvetlenie významu otázky a jej súvislosti s
+AML povinnosťami.
+Prosíme, aby ste do dotazníka neuvádzali osobné údaje konkrétnych klientov ani obsah konkrétnych hlásení
+neobvyklých obchodných operácií.
+O spoločnosti
+Obchodné meno / meno a priezvisko SZČO *
+Prečo?
+IČO *
+Prečo?
+Právna forma *
+Prečo?
+Sídlo / miesto podnikania *
+Prečo?
+Vyplňte, ak pri otázke „Právna forma“ označíte „Iná“.
+Iné – uveďte vlastnú odpoveď *
+Štatutárny orgán *
+E-mail *
+Telefón
+
+===== PAGE 2 =====
+2
+AML formulár
+Kontaktná osoba *
+E-mail kontaktnej osoby *
+Telefón kontaktnej osoby
+Poskytované služby
+Aké služby poskytujete klientom? *
+Prečo?
+Vedenie jednoduchého účtovníctva
+Vedenie podvojného účtovníctva
+Vedenie daňovej evidencie
+Spracovanie miezd a personalistiky
+Spracovanie DPH
+Spracovanie daňových priznaní
+Zostavovanie účtovných závierok
+Ekonomické alebo účtovné poradenstvo
+Daňové poradenstvo, ak ste naň oprávnení
+Zakladanie alebo zmeny obchodných spoločností
+Asistencia pri prevodoch obchodných podielov
+Asistencia pri podnikateľských transakciách
+Komunikácia s bankami v mene klienta
+Vykonávanie platieb alebo zadávanie platobných
+príkazov za klienta
+Disponovanie s bankovým účtom klienta
+Manipulácia s hotovosťou klienta
+Preberanie alebo úschova finančných prostriedkov
+klienta
+Fakturácia v mene klienta
+Ekonomický reporting / controlling
+Iné
+Iné – uveďte vlastnú odpoveď *
+Vyplňte, ak pri otázke „Aké služby poskytujete klientom?“ označíte „Iné“.
+Klienti a zahraničné väzby
+Koľko máte aktívnych klientov? *
+Prečo?
+
+===== PAGE 3 =====
+3
+AML formulár
+Aké odvetvia Vaši klienti najčastejšie zastupujú? *
+Prečo?
+Maloobchod
+Veľkoobchod
+Stavebníctvo
+Doprava / logistika
+Gastro / hotely
+IT
+Marketing / reklama
+Zdravotníctvo
+Nehnuteľnosti / development
+Finančné služby
+Kryptomeny / kryptoaktíva
+Hazard
+Autoservisy / predaj vozidiel
+Obchod s drahými kovmi alebo komoditami
+Poľnohospodárstvo
+Neziskový sektor
+Import / export
+Služby
+Výroba
+Iné
+Iné – uveďte vlastnú odpoveď *
+Vyplňte, ak pri otázke „Aké odvetvia Vaši klienti najčastejšie zastupujú?“ označíte „Iné“.
+Máte zahraničné pôsobenie, klientov, vlastníkov, KÚV alebo relevantné zahraničné transakcie? *
+Prečo?
+Áno
+Nie
+Neviem
+Relevantné krajiny a druh väzby *
+Prečo?
+Vyplňte, ak máte zahraničné väzby.
+Krajina
+Druh väzby
+Územie
+Rozsah alebo podiel väzby
+Druh väzby: Naše pôsobenie / Sídlo / podnikanie klienta / Vlastník / KÚV / Významná aktivita klienta / Transakcie
+Územie: EÚ / EHP / Mimo EÚ / EHP / Neviem
+Ďalšie záznamy môžete odovzdať v samostatnej prílohe.
+Organizačná štruktúra
+Počet zamestnancov *
+Prečo?
+
+===== PAGE 4 =====
+4
+AML formulár
+Počet externých spolupracovníkov *
+Prečo?
+Máte zamestnancov, ktorí v mene Vášho subjektu vykonávajú AML úlohy, napríklad preverovanie
+klienta? *
+Prečo?
+Vyplňte, ak máte zamestnancov.
+Áno
+Nie
+Kto prijíma nového klienta a prípadne uzatvára zmluvný vzťah? *
+Prečo?
+Len konateľ / konatelia
+Aj zamestnanci
+Iné
+Iné – uveďte vlastnú odpoveď *
+Vyplňte, ak pri otázke „Kto prijíma nového klienta a prípadne uzatvára zmluvný vzťah?“ označíte „Iné“.
+Má spoločnosť viac prevádzok, pobočiek alebo pracovísk? *
+Prečo?
+Nie
+Áno
+Prevádzky, pobočky a pracoviská *
+Prečo?
+Vyplňte, ak pri otázke „Má spoločnosť viac prevádzok, pobočiek alebo pracovísk?“ označíte „Áno“.
+Názov
+Adresa
+Krajina
+Zodpovedná pozícia
+Ďalšie záznamy môžete odovzdať v samostatnej prílohe.
+Koľko osôb bude pri svojej práci vykonávať úlohy súvisiace s AML? *
+Prečo?
+
+===== PAGE 5 =====
+5
+AML formulár
+Súčasný AML systém
+Máte v súčasnosti zavedený AML systém alebo AML dokumentáciu? *
+Prečo?
+Nie
+Áno
+Čiastočne
+Ako v súčasnosti overujete identitu klienta? *
+Prečo?
+Vyplňte, ak máte úplný alebo čiastočný AML systém.
+Osobná kontrola dokladu totožnosti
+Kópia občianskeho preukazu / pasu
+Elektronická identifikácia
+Obchodný register / živnostenský register
+Register právnických osôb
+Iné
+Iné – uveďte vlastnú odpoveď *
+Vyplňte, ak máte úplný alebo čiastočný AML systém; zároveň pri otázke „Ako v súčasnosti overujete identitu klienta?“ označíte „Iné“.
+Ako zisťujete a overujete KÚV klienta? *
+Prečo?
+Vyplňte, ak máte úplný alebo čiastočný AML systém.
+Aké zdroje používate pri zisťovaní a overovaní KÚV? *
+Prečo?
+Vyplňte, ak máte úplný alebo čiastočný AML systém.
+Obchodný register
+Register partnerov verejného sektora
+Register právnických osôb
+Dokumenty od klienta
+Vlastnícka štruktúra poskytnutá klientom
+Zahraničné registre
+Platená databáza
+Vyhlásenie klienta
+Iné
+Iné – uveďte vlastnú odpoveď *
+Vyplňte, ak máte úplný alebo čiastočný AML systém; zároveň pri otázke „Aké zdroje používate pri zisťovaní a overovaní KÚV?“ označíte „Iné“.
+
+===== PAGE 6 =====
+6
+AML formulár
+Ako zisťujete, či je klient alebo KÚV politicky exponovanou osobou – PEP? *
+Prečo?
+Vyplňte, ak máte úplný alebo čiastočný AML systém.
+Ako preverujete sankcionované osoby? *
+Prečo?
+Vyplňte, ak máte úplný alebo čiastočný AML systém.
+Ako často aktualizujete údaje o klientovi? *
+Prečo?
+Vyplňte, ak máte úplný alebo čiastočný AML systém.
+Má každý klient pridelené AML riziko? *
+Prečo?
+Vyplňte, ak máte úplný alebo čiastočný AML systém.
+Áno
+Nie
+Neviem
+Vykonávate priebežný monitoring klientov a ich transakcií z pohľadu AML? *
+Prečo?
+Vyplňte, ak máte úplný alebo čiastočný AML systém.
+Nie
+Áno
+Čiastočne
+Prosím, stručne popíšte. *
+Vyplňte, ak máte úplný alebo čiastočný AML systém; zároveň pri otázke „Vykonávate priebežný monitoring klientov a ich transakcií z pohľadu AML?“ označíte
+„Áno“ alebo „Čiastočne“.
+Máte osobitný postup pre rizikovejších klientov alebo obchody? *
+Prečo?
+Vyplňte, ak máte úplný alebo čiastočný AML systém.
+Áno
+Nie
+Neviem
+
+===== PAGE 7 =====
+7
+AML formulár
+Ako postupujete a kto schvaľuje rizikovejší vzťah? *
+Prečo?
+Vyplňte, ak máte úplný alebo čiastočný AML systém; zároveň pri otázke „Máte osobitný postup pre rizikovejších klientov alebo obchody?“ označíte „Áno“.
+Prijímanie nových klientov
+Ako typicky nadväzujete obchodný vzťah s novým klientom? *
+Prečo?
+Osobne
+Na diaľku
+Kombinovane
+Popíšte spôsob vzdialenej identifikácie a nadviazania vzťahu. *
+Prečo?
+Vyplňte, ak pri otázke „Ako typicky nadväzujete obchodný vzťah s novým klientom?“ označíte „Na diaľku“ alebo „Kombinovane“.
+Aké dokumenty alebo informácie od nového klienta bežne požadujete? *
+Prečo?
+Uzatvárate s každým klientom písomnú zmluvu?
+Prečo?
+Áno
+Nie
+Nie vždy
+Poznáte pri prijatí klienta dôvod, prečo potrebuje Vaše služby a aké podnikanie vykonáva? *
+Prečo?
+Áno, vždy
+Väčšinou
+Nie vždy
+Nie
+Stalo sa Vám, že ste klienta odmietli prijať alebo ste spoluprácu ukončili z dôvodu podozrivého
+správania, netransparentnosti alebo transakcií? *
+Prečo?
+Nie
+Áno
+Prosím, stručne popíšte. *
+Vyplňte, ak pri otázke „Stalo sa Vám, že ste klienta odmietli prijať alebo ste spoluprácu ukončili z dôvodu podozrivého správania, netransparentnosti alebo
+transakcií?“ označíte „Áno“.
+
+===== PAGE 8 =====
+8
+AML formulár
+Išlo o odmietnutie prijatia alebo ukončenie spolupráce? *
+Prečo?
+Vyplňte, ak pri otázke „Stalo sa Vám, že ste klienta odmietli prijať alebo ste spoluprácu ukončili z dôvodu podozrivého správania, netransparentnosti alebo
+transakcií?“ označíte „Áno“.
+Odmietnutie prijatia
+Ukončenie spolupráce
+KÚV a vlastnícke štruktúry
+S ktorými vlastníckymi alebo zastupiteľskými situáciami sa stretávate? *
+Prečo?
+Ťažko zistiteľný skutočný vlastník / KÚV
+Trusty, nadácie alebo obdobné zahraničné štruktúry
+Za klienta komunikuje iná osoba ako konateľ, vlastník či
+zamestnanec
+Zapísaný vlastník nemusí podnikanie reálne ovládať
+Žiadna z uvedených situácií
+Neviem
+Stručne spresnite vlastnícku štruktúru alebo úlohu komunikujúcej osoby. *
+Vyplňte, ak pri otázke „S ktorými vlastníckymi alebo zastupiteľskými situáciami sa stretávate?“ označíte „Ťažko zistiteľný skutočný vlastník / KÚV“ alebo „Trusty,
+nadácie alebo obdobné zahraničné štruktúry“ alebo „Za klienta komunikuje iná osoba ako konateľ, vlastník či zamestnanec“ alebo „Zapísaný vlastník nemusí
+podnikanie reálne ovládať“.
+PEP a sankcie
+Viete o tom, že medzi Vašimi súčasnými alebo minulými klientmi bol klient alebo jeho KÚV politicky
+exponovanou osobou? *
+Prečo?
+Nie
+Áno
+Nie som si istý/á
+Ako bol prípad riešený? *
+Vyplňte, ak máte úplný alebo čiastočný AML systém; zároveň pri otázke „Viete o tom, že medzi Vašimi súčasnými alebo minulými klientmi bol klient alebo jeho
+KÚV politicky exponovanou osobou?“ označíte „Áno“.
+Stretli ste sa s klientom alebo obchodom, ktorý mal väzbu na sankcionovanú osobu alebo
+sankcionovanú krajinu? *
+Prečo?
+Nie
+Áno
+Nie som si istý/á
+
+===== PAGE 9 =====
+9
+AML formulár
+Prosím, stručne popíšte. *
+Vyplňte, ak pri otázke „Stretli ste sa s klientom alebo obchodom, ktorý mal väzbu na sankcionovanú osobu alebo sankcionovanú krajinu?“ označíte „Áno“.
+Ako bola sankčná väzba preverovaná a riešená? *
+Vyplňte, ak máte úplný alebo čiastočný AML systém; zároveň pri otázke „Stretli ste sa s klientom alebo obchodom, ktorý mal väzbu na sankcionovanú osobu alebo
+sankcionovanú krajinu?“ označíte „Áno“.
+
+===== PAGE 10 =====
+10
+AML formulár
+Transakcie a rizikové situácie
+S ktorými z nasledujúcich situácií sa pri klientoch stretávate? *
+Prečo?
+Platby tretích osôb
+Prečo?
+Nikdy
+Výnimočne
+Občas
+Často
+Neviem
+Transakcie bez zjavnej ekonomickej väzby na podnikanie
+Prečo?
+Nikdy
+Výnimočne
+Občas
+Často
+Neviem
+Pôžičky medzi prepojenými osobami
+Prečo?
+Nikdy
+Výnimočne
+Občas
+Často
+Neviem
+Vysoké alebo neobvyklé zálohy / dobropisy
+Prečo?
+Nikdy
+Výnimočne
+Občas
+Často
+Neviem
+Vysoké obraty pri minimálnej reálnej prevádzke
+Prečo?
+Nikdy
+Výnimočne
+Občas
+Často
+Neviem
+Vysoká hotovosť vrátane vkladov a výberov
+Prečo?
+Nikdy
+Výnimočne
+Občas
+Často
+Neviem
+Neobvyklé zahraničné platby
+Prečo?
+Nikdy
+Výnimočne
+Občas
+Často
+Neviem
+Viacúrovňové alebo komplikované vlastnícke štruktúry
+Prečo?
+Nikdy
+Výnimočne
+Občas
+Často
+Neviem
+Transakcie nezodpovedajúce známemu profilu klienta
+Prečo?
+Nikdy
+Výnimočne
+Občas
+Často
+Neviem
+Doplňujúca poznámka k rizikovým situáciám
+Vyplňte, ak v rizikovej matici uvediete inú odpoveď ako Nikdy.
+Máte klientov, ktorí používajú kryptoaktíva? *
+Prečo?
+Áno
+Nie
+
+===== PAGE 11 =====
+11
+AML formulár
+Na čo títo klienti používajú kryptoaktíva?
+Prečo?
+Vyplňte, ak pri otázke „Máte klientov, ktorí používajú kryptoaktíva?“ označíte „Áno“.
+Prijímajú nimi platby
+Investujú do nich
+Obchodujú s nimi
+Podnikajú v oblasti kryptoaktív
+Iné
+Iné – uveďte vlastnú odpoveď *
+Vyplňte, ak pri otázke „Máte klientov, ktorí používajú kryptoaktíva?“ označíte „Áno“; zároveň pri otázke „Na čo títo klienti používajú kryptoaktíva?“ označíte „Iné“.
+V ktorých odvetviach a v akom rozsahu klienti používajú hotovosť?
+Prečo?
+Vyplňte, ak v príslušnom riadku rizikovej matice uvediete inú odpoveď ako Nikdy.
+Neobvyklé obchodné operácie
+Stretli ste sa počas svojej praxe s transakciou alebo správaním klienta, ktoré vo Vás vyvolalo
+pochybnosť alebo podozrenie? *
+Prečo?
+Nie
+Áno
+Prosím, stručne popíšte.
+Vyplňte, ak pri otázke „Stretli ste sa počas svojej praxe s transakciou alebo správaním klienta, ktoré vo Vás vyvolalo pochybnosť alebo podozrenie?“ označíte
+„Áno“.
+
+===== PAGE 12 =====
+12
+AML formulár
+Aké ďalšie správanie vyvolalo podozrenie? *
+Prečo?
+Vyplňte, ak pri otázke „Stretli ste sa počas svojej praxe s transakciou alebo správaním klienta, ktoré vo Vás vyvolalo pochybnosť alebo podozrenie?“ označíte
+„Áno“.
+Klient odmietal vysvetliť pôvod peňazí
+Klient nechcel uviesť skutočného vlastníka
+Klient poskytoval protichodné informácie
+Účelové alebo podozrivé faktúry
+Podozrenie na fiktívne náklady alebo obchody
+Náhle výrazné zvýšenie obratu
+Klient požadoval zaúčtovať operáciu, ktorej podstatu
+nevedel vysvetliť
+Klient naliehal na neobvyklé alebo nestandardné
+zaúčtovanie
+Klient nechcel doložiť účtovné dokumenty
+Časté zmeny konateľov alebo vlastníkov
+Zahraničné spoločnosti bez zjavnej ekonomickej
+podstaty
+Iné
+Žiadna z uvedených situácií
+Iné – uveďte vlastnú odpoveď *
+Vyplňte, ak pri otázke „Stretli ste sa počas svojej praxe s transakciou alebo správaním klienta, ktoré vo Vás vyvolalo pochybnosť alebo podozrenie?“ označíte
+„Áno“; zároveň pri otázke „Aké ďalšie správanie vyvolalo podozrenie?“ označíte „Iné“.
+Je Vaša spoločnosť/podnikanie zaregistrované v systéme goAML Policajného zboru určenom na
+prijímanie a analýzu hlásení NOO? *
+Prečo?
+Áno
+Nie
+Registrácia prebieha
+Neviem
+Bankové účty a hotovosť
+Máte dispozičné oprávnenie k bankovým účtom klientov? *
+Prečo?
+Nie
+Áno, iba na náhľad
+Áno, môžeme pripravovať platby
+Áno, môžeme platby aj autorizovať
+Zadávate za klientov platobné príkazy? *
+Prečo?
+Vyplňte, ak pri otázke „Máte dispozičné oprávnenie k bankovým účtom klientov?“ označíte „Áno, môžeme pripravovať platby“ alebo „Áno, môžeme platby aj
+autorizovať“.
+Nie
+Áno
+
+===== PAGE 13 =====
+13
+AML formulár
+Kto schvaľuje a autorizuje platby a ako sú oddelené oprávnenia? *
+Prečo?
+Vyplňte, ak pri otázke „Máte dispozičné oprávnenie k bankovým účtom klientov?“ označíte „Áno, môžeme pripravovať platby“ alebo „Áno, môžeme platby aj
+autorizovať“.
+Manipulujete s hotovosťou klientov? *
+Prečo?
+Nie
+Áno
+Prosím, stručne popíšte. *
+Vyplňte, ak pri otázke „Manipulujete s hotovosťou klientov?“ označíte „Áno“.
+Zodpovedná osoba pre AML
+Vyplňte údaje osoby, ktorá bude v dokumentácii definovaná ako zodpovedná AML osoba.
+Meno *
+Priezvisko *
+Pracovné zaradenie / funkcia *
+Prečo?
+Telefón *
+Prečo?
+E-mail
+
+===== PAGE 14 =====
+14
+AML formulár
+Ide o štatutára alebo člena štatutárneho orgánu? *
+Prečo?
+Áno
+Nie
+Neviem
+Má byť pre prípad neprítomnosti určenej osoby určený aj interný zástupca?
+Prečo?
+Áno
+Nie
+Potrebujeme odporučiť vhodné nastavenie
+Meno zástupcu *
+Vyplňte, ak chcete určiť interného zástupcu.
+Priezvisko zástupcu *
+Vyplňte, ak chcete určiť interného zástupcu.
+Pracovné zaradenie zástupcu *
+Vyplňte, ak chcete určiť interného zástupcu.
+Telefón zástupcu
+Vyplňte, ak chcete určiť interného zástupcu.
+E-mail zástupcu
+Vyplňte, ak chcete určiť interného zástupcu.
+Evidencia a informačné systémy
+Aký účtovný a prípadne klientsky evidenčný systém používate? *
+Prečo?
+
+===== PAGE 15 =====
+15
+AML formulár
+Kde uchovávate AML a klientsku dokumentáciu? *
+Prečo?
+Papierový archív
+Lokálny server / počítač
+Cloud
+Dokumentový systém
+Účtovný systém
+Kombinácia
+Iné
+Iné – uveďte vlastnú odpoveď *
+Vyplňte, ak pri otázke „Kde uchovávate AML a klientsku dokumentáciu?“ označíte „Iné“.
+Kontroly
+Absolvovali ste už kontrolu týkajúcu sa AML povinností? *
+Prečo?
+Nie
+Áno
+Boli pri kontrole zistené nedostatky? *
+Prečo?
+Vyplňte, ak pri otázke „Absolvovali ste už kontrolu týkajúcu sa AML povinností?“ označíte „Áno“.
+Nie
+Áno
+Čo bolo pri kontrole vytknuté? *
+Prečo?
+Vyplňte, ak pri otázke „Absolvovali ste už kontrolu týkajúcu sa AML povinností?“ označíte „Áno“; zároveň pri otázke „Boli pri kontrole zistené nedostatky?“ označíte
+„Áno“.
+Čo bolo napravené a čo zostáva otvorené? *
+Prečo?
+Vyplňte, ak pri otázke „Absolvovali ste už kontrolu týkajúcu sa AML povinností?“ označíte „Áno“; zároveň pri otázke „Boli pri kontrole zistené nedostatky?“ označíte
+„Áno“.
+Dostali ste v minulosti odporúčanie, upozornenie alebo sankciu súvisiacu s AML? *
+Prečo?
+Nie
+Áno
+
+===== PAGE 16 =====
+16
+AML formulár
+Prosím, stručne popíšte. *
+Vyplňte, ak pri otázke „Dostali ste v minulosti odporúčanie, upozornenie alebo sankciu súvisiacu s AML?“ označíte „Áno“.
+Dokumenty a doplnenia
+Ktoré z nasledujúcich dokumentov máte k dispozícii? *
+Prečo?
+Existujúci program vlastnej činnosti
+Vlastné hodnotenie rizík
+Existujúce KYC/AML formuláre
+Interné AML postupy
+Doklady o školeniach
+Protokol z AML kontroly
+Organizačná schéma
+Vzor zmluvy s klientom
+Iné
+Žiadne z uvedených
+Poznámka k prílohám (prípadne spresnite Iné)
+Ďalšie osobitosti podnikania alebo požiadavky, ktoré treba zohľadniť
+
+===== PAGE 17 =====
+17
+AML formulár
+Kontrola a potvrdenie
+Potvrdzujem, že uvedené údaje zodpovedajú aktuálnemu a skutočnému fungovaniu našej
+spoločnosti/podnikania. *
+Potvrdzujem
+Meno a priezvisko vypĺňajúcej osoby *
+Funkcia *
+Dátum vyplnenia *
+

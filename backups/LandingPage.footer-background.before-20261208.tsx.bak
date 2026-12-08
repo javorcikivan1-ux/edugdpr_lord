@@ -1,0 +1,55 @@
+      {/* Footer concept: documentation, clarity and compliance */}
+      <footer id="footer-info" className="relative overflow-hidden bg-[#071326] text-white border-t border-white/5">
+        {/* Quiet editorial line-art: documents, clauses and verified steps. */}
+        <svg className="absolute inset-0 hidden h-full w-full pointer-events-none sm:block" viewBox="0 0 1600 560" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="#6b88ae" strokeWidth="1.2" opacity=".13">
+            <path d="M0 112h310M0 292h220M1280 92h320M1370 310h230" />
+            <path d="M92 42v455M1510 54v420" strokeDasharray="3 13" />
+            <circle cx="92" cy="112" r="4" fill="#f7941d" stroke="none" opacity=".7" />
+            <circle cx="1510" cy="310" r="4" fill="#f7941d" stroke="none" opacity=".7" />
+          </g>
+
+          {/* GDPR records — left edge */}
+          <g transform="translate(-28 155) rotate(-4 130 150)" fill="none" stroke="#7895ba" strokeWidth="1.4" opacity=".16">
+            <rect x="38" y="20" width="184" height="244" rx="9" />
+            <path d="M177 20v48h45M72 102h111M72 130h82M72 158h98M72 204h68" />
+            <circle cx="57" cy="102" r="5" /><circle cx="57" cy="130" r="5" /><circle cx="57" cy="158" r="5" />
+            <path d="m53 102 3 3 6-7m-9 32 3 3 6-7m-9 32 3 3 6-7" stroke="#f7941d" />
+          </g>
+
+          {/* VOP / AML documentation — right edge */}
+          <g transform="translate(1378 128) rotate(5 100 160)" fill="none" stroke="#7895ba" strokeWidth="1.4" opacity=".16">
+            <path d="M24 12h155l43 43v245H24zM179 12v43h43" />
+            <path d="M61 100h121M61 131h91M61 162h121M61 193h106" />
+            <path d="M63 245c29-29 52 27 80-3 17-18 31-6 46 4" stroke="#f7941d" opacity=".85" />
+            <path d="M61 265h128" />
+          </g>
+
+          {/* Compliance blueprint: structured process lines instead of decorative waves. */}
+          <g fill="none" stroke="#7895ba" strokeWidth="1.15" opacity=".16">
+            <path d="M0 466h116l34-28h158l28 22h118" />
+            <path d="M1145 462h112l30-26h165l31 24h117" />
+            <path d="M0 486h365M1236 486h364" strokeDasharray="5 12" />
+            <path d="M245 438v-28h48M1355 436v-30h-49" />
+          </g>
+          <g fill="#f7941d" opacity=".5">
+            <circle cx="150" cy="438" r="3" /><circle cx="336" cy="460" r="3" />
+            <circle cx="1287" cy="436" r="3" /><circle cx="1483" cy="460" r="3" />
+          </g>
+
+          {/* Faint review marks and a contractual signature detail. */}
+          <g transform="translate(1040 350)" fill="none" stroke="#7895ba" strokeWidth="1.2" opacity=".12">
+            <path d="M0 0h118v66H0zM14 17h68M14 31h91M14 45h48" />
+            <path d="M137 15h76M137 31h58M137 47h84" />
+            <circle cx="228" cy="31" r="19" />
+            <path d="m218 31 7 7 14-17" stroke="#f7941d" opacity=".75" />
+          </g>
+          <g transform="translate(470 427)" fill="none" stroke="#7895ba" strokeWidth="1.05" opacity=".11">
+            <path d="M0 24h120M16 7c18-20 26 30 50 3 14-15 27 8 44-7" stroke="#f7941d" opacity=".7" />
+            <path d="M143 0v31M154 0v31M165 0v31" />
+          </g>
+          <g fill="#7895ba" opacity=".27">
+            {[[302,76],[328,76],[354,76],[380,76],[302,96],[328,96],[354,96],[380,96],[1218,78],[1244,78],[1270,78],[1296,78],[1218,98],[1244,98],[1270,98],[1296,98]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r="2.3" />)}
+          </g>
+        </svg>
+

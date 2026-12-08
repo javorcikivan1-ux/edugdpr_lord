@@ -1,0 +1,35 @@
+.landing-footer {
+  background:
+    radial-gradient(ellipse at 2% 92%, rgb(34 91 135 / 41%), transparent 48%),
+    radial-gradient(ellipse at 100% 12%, rgb(30 76 117 / 41%), transparent 47%),
+    linear-gradient(113deg, #0b1c31, #0a1628 45%, #0c2036);
+}
+
+.landing-footer::before,
+.landing-footer::after {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+}
+
+.landing-footer::before {
+  inset: 0;
+  background:
+    repeating-radial-gradient(ellipse at -10% 112%, transparent 0 29px, rgb(104 167 215 / 15%) 30px, transparent 31px 43px) left bottom / 58% 100% no-repeat,
+    repeating-radial-gradient(ellipse at 113% -12%, transparent 0 34px, rgb(104 167 215 / 13%) 35px, transparent 36px 49px) right top / 58% 100% no-repeat;
+  mask-image: linear-gradient(100deg, #000, transparent 38%, transparent 64%, #000);
+}
+
+.landing-footer::after {
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 8%, rgb(108 154 197 / 25%) 39%, rgb(247 148 29 / 56%) 50%, rgb(108 154 197 / 25%) 61%, transparent 92%);
+}
+
+@media (max-width: 639px) {
+  .landing-footer::before {
+    opacity: .7;
+    mask-image: linear-gradient(180deg, #000, transparent 24%, transparent 75%, #000);
+  }
+}

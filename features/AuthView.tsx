@@ -10,15 +10,13 @@ import {
   Briefcase, User, RefreshCw, Monitor, Smartphone
 } from 'lucide-react';
 
-const LOGO_WHITE = "/biele.png";
-
 interface AuthViewProps {
   onSuccess: (role: string) => void;
   onCancel: () => void;
-  initialMode?: AuthMode;
+  initialMode?: AuthMode | 'PRODUCT_CHOICE' | 'LOGIN_PRODUCT_CHOICE';
 }
 
-type ViewMode = 'LOGIN' | 'CHOICE' | 'REGISTER_STEP1' | 'REGISTER_STEP2' | 'JOIN_STEP1' | 'JOIN_STEP2' | 'FORGOT_PASSWORD';
+type ViewMode = 'LOGIN' | 'LOGIN_PRODUCT_CHOICE' | 'PRODUCT_CHOICE' | 'CHOICE' | 'REGISTER_STEP1' | 'REGISTER_STEP2' | 'JOIN_STEP1' | 'JOIN_STEP2' | 'FORGOT_PASSWORD';
 
 export const AuthView = ({ onSuccess, onCancel, initialMode = 'LOGIN' }: AuthViewProps) => {
   const [viewMode, setViewMode] = useState<ViewMode>(initialMode as ViewMode);
@@ -104,7 +102,22 @@ export const AuthView = ({ onSuccess, onCancel, initialMode = 'LOGIN' }: AuthVie
     localStorage.removeItem('inviteCompanyToken');
     localStorage.setItem('inviteCompanyToken', 'CLEARED');
     setSuccessMsg(null); // Clear the success message to hide the modal
-    setViewMode('LOGIN');
+    setViewMode('LOGIN_PRODUCT_CHOICE');
+  };
+
+  const openLegalSyncRegistration = async () => {
+    // Registrácia musí vždy začínať čistým formulárom, aj keď v spoločnom
+    // Supabase Auth ešte existuje session z predchádzajúceho účtu.
+    try {
+      const { error: logoutError } = await supabase.auth.signOut({ scope: 'local' });
+      if (logoutError && !/session missing/i.test(logoutError.message)) throw logoutError;
+    } catch (logoutError: any) {
+      if (!/session missing/i.test(String(logoutError?.message || ''))) {
+        setError('Novú registráciu sa nepodarilo pripraviť. Skúste to znova.');
+        return;
+      }
+    }
+    window.location.assign('/legalsync?mode=register');
   };
 
   const handlePasswordReset = async (e: React.FormEvent) => {
@@ -178,7 +191,7 @@ export const AuthView = ({ onSuccess, onCancel, initialMode = 'LOGIN' }: AuthVie
       // 🔥 Skontrolovať, či používateľ má záznam v employees
       const { data: employeeData, error: employeeError } = await supabase
         .from('employees')
-        .select('id')
+        .select('id, company_token')
         .eq('id', data.user.id)
         .maybeSingle();
 
@@ -188,6 +201,13 @@ export const AuthView = ({ onSuccess, onCancel, initialMode = 'LOGIN' }: AuthVie
 
 
       // Ak zamestnanec neexistuje, skúsiť ho vytvoriť
+      let hasComplyoAccess = Boolean(
+        data.user.user_metadata?.role === 'COMPANY' ||
+        data.user.user_metadata?.role === 'SUPER_ADMIN' ||
+        data.user.email === 'sluzby@lordsbenison.eu' ||
+        employeeData?.company_token
+      );
+
       if (!employeeData) {
         
         
@@ -218,6 +238,7 @@ export const AuthView = ({ onSuccess, onCancel, initialMode = 'LOGIN' }: AuthVie
           if (insertError) {
             console.error('Error creating employee:', insertError);
           } else {
+            hasComplyoAccess = true;
             
             // Označiť pozvánku ako prijatú
             await supabase
@@ -230,6 +251,10 @@ export const AuthView = ({ onSuccess, onCancel, initialMode = 'LOGIN' }: AuthVie
               .eq('company_token', invitationData.company_token);
           }
         }
+      }
+
+      if (!hasComplyoAccess) {
+        throw new Error('Tento účet nemá aktivovaný prístup do Complyo. Prihláste sa do LegalSync alebo použite platnú pozvánku do Complyo.');
       }
 
       onSuccess(data.user.user_metadata?.role || 'EMPLOYEE');
@@ -454,12 +479,12 @@ export const AuthView = ({ onSuccess, onCancel, initialMode = 'LOGIN' }: AuthVie
       )}
       <div id="auth-tsparticles" className="absolute inset-0 z-0"></div>
       
-      <div className="relative z-10 w-full max-w-lg animate-in fade-in zoom-in duration-700">
-        <div className="bg-white/8 backdrop-blur-2xl border border-white/10 rounded-[2rem] overflow-hidden shadow-2xl p-8">
+      <div className={`relative z-10 w-full ${viewMode === 'PRODUCT_CHOICE' || viewMode === 'LOGIN_PRODUCT_CHOICE' ? 'max-w-6xl' : 'max-w-lg'}`}>
+        <div className={viewMode === 'PRODUCT_CHOICE' || viewMode === 'LOGIN_PRODUCT_CHOICE' ? 'p-2 sm:p-6' : 'bg-white/8 backdrop-blur-2xl border border-white/10 rounded-[2rem] overflow-hidden shadow-2xl p-8'}>
           {viewMode === 'LOGIN' && (
             <div className="flex justify-center mb-8">
               <div className="flex items-center cursor-pointer" onClick={onCancel}>
-                <img src={LOGO_WHITE} alt="Logo" className="h-16 w-auto object-contain" />
+                <img src="/complyo-logo-auth.png" alt="Complyo" className="h-16 w-auto max-w-[320px] object-contain drop-shadow-lg" />
               </div>
             </div>
           )}
@@ -503,7 +528,7 @@ export const AuthView = ({ onSuccess, onCancel, initialMode = 'LOGIN' }: AuthVie
                     </button>
 
                     <div className="flex justify-between items-center pt-2">
-                      <button type="button" onClick={() => setViewMode('CHOICE')} className="text-sm font-medium text-white/60 hover:text-white transition-colors">
+                      <button type="button" onClick={() => setViewMode('PRODUCT_CHOICE')} className="text-sm font-medium text-white/60 hover:text-white transition-colors">
                         Nemáte účet? <span className="text-brand-orange underline">Zaregistrujte sa</span>
                       </button>
                       <button onClick={onCancel} className="text-sm font-medium text-white/40 hover:text-white transition-colors">
@@ -511,6 +536,88 @@ export const AuthView = ({ onSuccess, onCancel, initialMode = 'LOGIN' }: AuthVie
                       </button>
                     </div>
                   </form>
+                </div>
+              )}
+
+              {viewMode === 'PRODUCT_CHOICE' && (
+                <div className="space-y-8 animate-in zoom-in duration-500">
+                  <div className="text-center">
+                    <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl">Vyberte, kam sa chcete registrovať</h2>
+                    <div className="mx-auto mt-4 flex w-64 items-center justify-center">
+                      <span className="h-px flex-1 bg-gradient-to-r from-transparent to-orange-400/80" />
+                      <span className="mx-2 h-2 w-2 rotate-45 rounded-[2px] bg-gradient-to-br from-orange-400 to-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.45)]" />
+                      <span className="h-px flex-1 bg-gradient-to-l from-transparent to-cyan-400/80" />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    <button
+                      type="button"
+                      onClick={() => setViewMode('CHOICE')}
+                      className="group relative min-h-[360px] overflow-hidden rounded-[2rem] border border-orange-200 bg-white p-7 text-left shadow-2xl transition-all hover:-translate-y-2 hover:shadow-orange-500/20 focus:outline-none focus:ring-4 focus:ring-orange-400/30 sm:p-9"
+                    >
+                      <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-orange-400 to-transparent" />
+                      <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-orange-400/10 blur-2xl" />
+                      <img src="/complyo-logo.png" alt="Complyo" className="h-20 w-auto max-w-full object-contain object-left" />
+                      <p className="mt-8 text-sm font-bold uppercase tracking-[0.14em] text-orange-500">GDPR školenia</p>
+                      <h3 className="mt-2 text-2xl font-black text-[#002b4e]">Vzdelávanie a GDPR agenda</h3>
+                      <p className="mt-3 text-base leading-relaxed text-slate-600">Školenia, zamestnanci, dokumenty a certifikáty preukázateľne na jednom mieste.</p>
+                      <span className="mt-7 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-bold text-white transition-transform group-hover:translate-x-1">Registrovať sa do Complyo <ChevronRight size={17}/></span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => void openLegalSyncRegistration()}
+                      className="group relative min-h-[360px] overflow-hidden rounded-[2rem] border border-cyan-200 bg-white p-7 text-left shadow-2xl transition-all hover:-translate-y-2 hover:shadow-cyan-500/20 focus:outline-none focus:ring-4 focus:ring-cyan-400/30 sm:p-9"
+                    >
+                      <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent" />
+                      <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-cyan-400/10 blur-2xl" />
+                      <img src="/legalsync-logo.png" alt="LegalSync" className="h-20 w-auto max-w-full object-contain object-left" />
+                      <p className="mt-8 text-sm font-bold uppercase tracking-[0.14em] text-cyan-600">Automatická správa VOP</p>
+                      <h3 className="mt-2 text-2xl font-black text-[#002b4e]">Obchodné podmienky pod kontrolou</h3>
+                      <p className="mt-3 text-base leading-relaxed text-slate-600">Aktuálne dokumenty a ich pripravovaná synchronizácia priamo s vaším e-shopom.</p>
+                      <span className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#087f8c] px-5 py-3 text-sm font-bold text-white transition-transform group-hover:translate-x-1">Registrovať sa do LegalSync <ChevronRight size={17}/></span>
+                    </button>
+                  </div>
+
+                  <div className="flex items-center justify-center gap-6 pt-1">
+                    <button type="button" onClick={() => setViewMode('LOGIN_PRODUCT_CHOICE')} className="text-sm font-medium text-white/60 hover:text-white transition-colors">
+                      Už máte účet? Prihláste sa
+                    </button>
+                    <button type="button" onClick={onCancel} className="text-sm font-medium text-white/40 hover:text-white transition-colors">Zrušiť</button>
+                  </div>
+                </div>
+              )}
+
+              {viewMode === 'LOGIN_PRODUCT_CHOICE' && (
+                <div className="space-y-8 animate-in zoom-in duration-500">
+                  <div className="text-center">
+                    <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl">Vyberte, kam sa chcete prihlásiť</h2>
+                    <div className="mx-auto mt-4 flex w-64 items-center justify-center">
+                      <span className="h-px flex-1 bg-gradient-to-r from-transparent to-orange-400/80" />
+                      <span className="mx-2 h-2 w-2 rotate-45 rounded-[2px] bg-gradient-to-br from-orange-400 to-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.45)]" />
+                      <span className="h-px flex-1 bg-gradient-to-l from-transparent to-cyan-400/80" />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    <button type="button" onClick={() => setViewMode('LOGIN')} className="group relative overflow-hidden rounded-[2rem] border border-orange-200 bg-white p-8 text-left shadow-2xl transition-all hover:-translate-y-2 hover:shadow-orange-500/20 focus:outline-none focus:ring-4 focus:ring-orange-400/30">
+                      <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-orange-400 to-transparent" />
+                      <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-orange-400/10 blur-2xl" />
+                      <img src="/complyo-logo.png" alt="Complyo" className="h-20 w-auto max-w-full object-contain object-left"/>
+                      <h3 className="mt-7 text-2xl font-black text-[#002b4e]">Prihlásiť sa do Complyo</h3>
+                      <p className="mt-2 text-slate-600">GDPR školenia, zamestnanci a certifikáty.</p>
+                      <span className="mt-6 inline-flex items-center gap-2 font-bold text-orange-500">Pokračovať <ChevronRight size={18}/></span>
+                    </button>
+                    <button type="button" onClick={() => window.location.assign('/legalsync?mode=login')} className="group relative overflow-hidden rounded-[2rem] border border-cyan-200 bg-white p-8 text-left shadow-2xl transition-all hover:-translate-y-2 hover:shadow-cyan-500/20 focus:outline-none focus:ring-4 focus:ring-cyan-400/30">
+                      <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent" />
+                      <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-cyan-400/10 blur-2xl" />
+                      <img src="/legalsync-logo.png" alt="LegalSync" className="h-20 w-auto max-w-full object-contain object-left"/>
+                      <h3 className="mt-7 text-2xl font-black text-[#002b4e]">Prihlásiť sa do LegalSync</h3>
+                      <p className="mt-2 text-slate-600">Správa e-shopov a obchodných podmienok.</p>
+                      <span className="mt-6 inline-flex items-center gap-2 font-bold text-[#087f8c]">Pokračovať <ChevronRight size={18}/></span>
+                    </button>
+                  </div>
+                  <div className="flex items-center justify-center gap-6"><button type="button" onClick={() => setViewMode('PRODUCT_CHOICE')} className="text-sm font-medium text-white/60 hover:text-white">Nemáte účet? Zaregistrujte sa</button><button type="button" onClick={onCancel} className="text-sm font-medium text-white/40 hover:text-white">Zrušiť</button></div>
                 </div>
               )}
 
@@ -553,6 +660,9 @@ export const AuthView = ({ onSuccess, onCancel, initialMode = 'LOGIN' }: AuthVie
 
               {viewMode === 'REGISTER_STEP1' && (
                 <div className="space-y-4 animate-in fade-in duration-500">
+                  <div className="flex justify-center">
+                    <img src="/complyo-logo-auth.png" alt="Complyo" className="h-14 w-auto max-w-[300px] object-contain drop-shadow-lg" />
+                  </div>
                   <div className="flex justify-center mb-4">
                     <div className="flex-1 max-w-md">
                       <div className="flex items-center justify-center mb-2">
@@ -600,6 +710,9 @@ export const AuthView = ({ onSuccess, onCancel, initialMode = 'LOGIN' }: AuthVie
 
               {viewMode === 'REGISTER_STEP2' && (
                 <div className="space-y-4 animate-in fade-in duration-500">
+                  <div className="flex justify-center">
+                    <img src="/complyo-logo-auth.png" alt="Complyo" className="h-14 w-auto max-w-[300px] object-contain drop-shadow-lg" />
+                  </div>
                   <div className="flex justify-center mb-4">
                     <div className="flex-1 max-w-md">
                       <div className="flex items-center justify-center mb-2">
@@ -705,10 +818,8 @@ export const AuthView = ({ onSuccess, onCancel, initialMode = 'LOGIN' }: AuthVie
 
               {viewMode === 'JOIN_STEP1' && (
                 <div className="space-y-4 animate-in fade-in duration-500">
-                  <div className="flex justify-center mb-8">
-                    <div className="flex items-center cursor-pointer" onClick={onCancel}>
-                      <img src={LOGO_WHITE} alt="Logo" className="h-16 w-auto object-contain" />
-                    </div>
+                  <div className="flex justify-center mb-4">
+                    <img src="/complyo-logo-auth.png" alt="Complyo" className="h-14 w-auto max-w-[300px] object-contain drop-shadow-lg" />
                   </div>
 
                   <form className="space-y-3" onSubmit={(e) => { 
@@ -748,10 +859,8 @@ export const AuthView = ({ onSuccess, onCancel, initialMode = 'LOGIN' }: AuthVie
 
               {viewMode === 'JOIN_STEP2' && (
                 <div className="space-y-4 animate-in fade-in duration-500">
-                  <div className="flex justify-center mb-8">
-                    <div className="flex items-center cursor-pointer" onClick={onCancel}>
-                      <img src={LOGO_WHITE} alt="Logo" className="h-16 w-auto object-contain" />
-                    </div>
+                  <div className="flex justify-center mb-4">
+                    <img src="/complyo-logo-auth.png" alt="Complyo" className="h-14 w-auto max-w-[300px] object-contain drop-shadow-lg" />
                   </div>
 
                   <form className="space-y-3" onSubmit={handleSubmit}>

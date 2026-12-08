@@ -1,0 +1,1 @@
+import"../chunks/chunk-BP37aC8G.js";import{o as e,s as t,t as n}from"../chunks/chunk-BM5pN1d4.js";t();var r=e(),i={Page:function(){return(0,r.jsx)(n,{})}};export{i as default};

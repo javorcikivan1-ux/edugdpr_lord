@@ -12,6 +12,8 @@ import { AMLView } from './features/AMLView';
 import AMLQuestionnaireView from './features/AMLQuestionnaireView';
 import AMLRealEstateQuestionnaireView from './features/AMLRealEstateQuestionnaireView';
 import AMLPricingQuestionnaireView from './features/AMLPricingQuestionnaireView';
+import LegalSyncApp from './features/LegalSyncApp';
+import LegalSyncAdmin from './features/LegalSyncAdmin';
 import { BlogPage } from './features/BlogPage';
 import { TrainingsInfoView } from './features/TrainingsInfoView';
 import { AdminPanel } from './features/AdminPanel';
@@ -77,7 +79,9 @@ const resolveInitialRouteFromPath = (path: string): { view: string; params: Rout
     '/aml_dotaznik_uctovna_kancelaria': 'aml_questionnaire',
     '/aml_dotaznik_realitna_kancelaria': 'aml_real_estate_questionnaire',
     '/aml_cenova_ponuka': 'aml_pricing_questionnaire',
+    '/legalsync': 'legalsync',
     '/legalsync-info': 'legalsync_info',
+    '/admin/legalsync': 'legalsync_admin',
     '/blog': 'blog',
     '/trainings-info': 'trainings_info',
     '/skolenia': 'trainings_info',
@@ -111,7 +115,7 @@ const MainApp: React.FC<{ initialUrlPathname?: string }> = ({ initialUrlPathname
   const initialRoute = resolveInitialRouteFromPath(initialPath);
   const { state, logout } = useAuth();
   const [currentView, setCurrentView] = useState<string>(initialRoute.view);
-  const [authMode, setAuthMode] = useState<'LOGIN' | 'REGISTER_COMPANY' | 'JOIN_COMPANY' | 'CHOICE' | null>(null);
+  const [authMode, setAuthMode] = useState<'LOGIN' | 'LOGIN_PRODUCT_CHOICE' | 'REGISTER_COMPANY' | 'JOIN_COMPANY' | 'CHOICE' | 'PRODUCT_CHOICE' | null>(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
@@ -130,7 +134,9 @@ const MainApp: React.FC<{ initialUrlPathname?: string }> = ({ initialUrlPathname
       'aml_questionnaire': '/aml_dotaznik_uctovna_kancelaria',
       'aml_real_estate_questionnaire': '/aml_dotaznik_realitna_kancelaria',
       'aml_pricing_questionnaire': '/aml_cenova_ponuka',
+      'legalsync': '/legalsync',
       'legalsync_info': '/legalsync-info',
+      'legalsync_admin': '/admin/legalsync',
       'blog': '/blog',
       'blog_article': params?.blogSlug ? `/blog/${params.blogSlug}` : '/blog',
       'trainings_info': '/trainings-info',
@@ -243,6 +249,16 @@ const MainApp: React.FC<{ initialUrlPathname?: string }> = ({ initialUrlPathname
           const { data: userData } = await supabase.auth.getUser();
           if (userData.user) {
             console.log('User confirmed via email:', userData.user.email);
+
+            // LegalSync používa spoločný Supabase Auth, ale nesmie vytvárať
+            // Complyo employee profil ani smerovať používateľa do /portal.
+            if (userData.user.user_metadata?.product === 'legalsync') {
+              window.location.hash = '';
+              window.history.replaceState({ view: 'legalsync' }, '', '/legalsync');
+              setCurrentView('legalsync');
+              setIsEmailConfirming(false);
+              return;
+            }
             
             // Email normalizácia pre RLS porovnávanie
             const cleanEmail = userData.user.email.trim().toLowerCase();
@@ -404,7 +420,9 @@ const MainApp: React.FC<{ initialUrlPathname?: string }> = ({ initialUrlPathname
           '/aml_dotaznik_uctovna_kancelaria': 'aml_questionnaire',
           '/aml_dotaznik_realitna_kancelaria': 'aml_real_estate_questionnaire',
           '/aml_cenova_ponuka': 'aml_pricing_questionnaire',
+          '/legalsync': 'legalsync',
           '/legalsync-info': 'legalsync_info',
+          '/admin/legalsync': 'legalsync_admin',
           '/blog': 'blog',
           '/trainings-info': 'trainings_info',
           '/skolenia': 'trainings_info',
@@ -541,6 +559,14 @@ const MainApp: React.FC<{ initialUrlPathname?: string }> = ({ initialUrlPathname
     );
   }
 
+  if (currentView === 'legalsync') {
+    return <LegalSyncApp />;
+  }
+
+  if (currentView === 'legalsync_admin') {
+    return <LegalSyncAdmin />;
+  }
+
   if (!state.isAuthenticated) {
     if (authMode) {
       return (
@@ -564,9 +590,9 @@ const MainApp: React.FC<{ initialUrlPathname?: string }> = ({ initialUrlPathname
     const handleLogin = () => {
     // Vymažeme invite token z localStorage
     localStorage.removeItem('inviteCompanyToken');
-    setAuthMode('LOGIN');
+    setAuthMode('LOGIN_PRODUCT_CHOICE');
   };
-    const handleRegister = () => setAuthMode('CHOICE');
+    const handleRegister = () => setAuthMode('PRODUCT_CHOICE');
     switch (currentView) {
       case 'contact': return <ContactView onBack={() => navigate('landing')} onNavigate={navigate} onAuth={handleLogin} onRegister={handleRegister} />;
       case 'gdpr': return <GDPRView onBack={() => navigate('landing')} onNavigate={navigate} onAuth={handleLogin} onRegister={handleRegister} />;
@@ -725,6 +751,7 @@ const Sidebar: React.FC<{
       { id: 'admin_trainings', label: 'Editor školení', icon: <Edit3 size={18} /> },
       { id: 'admin_requests', label: 'Dopyty na nákup', icon: <CreditCard size={18} /> },
       { id: 'admin_companies', label: 'Zoznam klientov', icon: <Building2 size={18} /> },
+      { id: 'legalsync_admin', label: 'LegalSync', icon: <ShieldCheck size={18} /> },
       { id: 'settings', label: 'Systém', icon: <Settings size={18} /> },
     ],
     company_admin: [
